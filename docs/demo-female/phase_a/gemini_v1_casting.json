@@ -1,0 +1,102 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "gemini_seconds": 4.59,
+  "gemini_result": {
+    "observation": "Han Seojin is depicted as a female high-school senior with dark, shoulder-length hair and striking blue eyes, wearing a standard school uniform jacket and tie. Across the panels, she manifests electrical energy around her hands and analyzes complex spatial structures with glowing geometric overlays. Her posture is consistently composed, standing with one hand in her pocket or confronting an imposing adult male visitor without backing down. Her dialogue shifts from initial internal confusion to analytical observation, defiance, and finally calm interrogation from a position of control.",
+    "inference": "Despite her youth as a high-school student, Seojin possesses an exceptionally composed, analytical, and unflappable personality. She does not panic when confronted with supernatural anomalies or threatening figures, preferring to assess situations logically and assert her autonomy. Her voice profile should reflect this sharp intellect, quiet composure, and steady self-assurance, avoiding overly theatrical aggression or teenage angst in favor of a cool, measured demeanor.",
+    "uncertainty": "It remains unclear how long she has possessed her abilities or what kind of social environment she comes from outside of school, which could subtly influence her baseline cautiousness versus her present bold assertiveness.",
+    "fragments": {
+      "voice_type": "cool and composed young female voice",
+      "pitch_range": "medium-low, steady and grounded",
+      "timbre": "clear, smooth, with a slightly detached resonance",
+      "vocal_characteristics": "crisp articulation, minimal emotional fluctuation, controlled breath support",
+      "vocal_weight": "moderate, carrying an understated quiet authority",
+      "baseline_pace": "measured and deliberate, allowing brief pauses for thought",
+      "intonation_and_manner": "flat to mildly inquisitive downward inflections, displaying calm defiance and rational inquiry",
+      "language_and_pronunciation": "standard Seoul Korean, polite yet unapologetically firm and direct"
+    },
+    "conflicts": []
+  },
+  "clean_prompt": "A cool and composed young female voice, medium-low, steady and grounded, clear, smooth, with a slightly detached resonance, crisp articulation, minimal emotional fluctuation, controlled breath support, moderate, carrying an understated quiet authority, standard Seoul Korean, polite yet unapologetically firm and direct.",
+  "adapter": {
+    "adapter_version": "e-structure-v1",
+    "prompt": "A cool and composed young female voice, medium-low, steady and grounded, clear, smooth, with a slightly detached resonance, crisp articulation, minimal emotional fluctuation, controlled breath support, moderate, carrying an understated quiet authority, standard Seoul Korean, polite yet unapologetically firm and direct.",
+    "included_fragments": {
+      "voice_type": "cool and composed young female",
+      "pitch_range": "medium-low, steady and grounded",
+      "timbre": "clear, smooth, with a slightly detached resonance",
+      "vocal_characteristics": "crisp articulation, minimal emotional fluctuation, controlled breath support",
+      "vocal_weight": "moderate, carrying an understated quiet authority",
+      "language_and_pronunciation": "standard Seoul Korean, polite yet unapologetically firm and direct"
+    },
+    "excluded": [
+      {
+        "field": "baseline_pace",
+        "value": "",
+        "reason": "adapter omitted or unsupported"
+      },
+      {
+        "field": "intonation_and_manner",
+        "value": "",
+        "reason": "adapter omitted or unsupported"
+      }
+    ],
+    "potential_conflicts": [],
+    "limitations": [
+      "Conflict and scene-word checks are heuristic, not proof of consistency.",
+      "Fields are translated via an LLM and may drift; inspect source and translated fragments."
+    ],
+    "acting_supplied": false
+  },
+  "trials": [
+    {
+      "seed": 17,
+      "dur": 4.56,
+      "f0": 222.2,
+      "max_sil": 1.1,
+      "ok": false,
+      "gen_sec": 17.38
+    },
+    {
+      "seed": 42,
+      "dur": 3.44,
+      "f0": 223.3,
+      "max_sil": 1.1,
+      "ok": false,
+      "gen_sec": 14.64
+    },
+    {
+      "seed": 101,
+      "dur": 4.32,
+      "f0": 198.3,
+      "max_sil": 1.0,
+      "ok": false,
+      "gen_sec": 17.01
+    },
+    {
+      "seed": 202,
+      "dur": 4.4,
+      "f0": 170.2,
+      "max_sil": 0.9,
+      "ok": false,
+      "gen_sec": 17.01
+    }
+  ],
+  "reference": {
+    "path": "D:\\Naver-Webtoon\\Expressive-1-Female-Gemini-V1\\assets\\refs\\seojin_gemini_v1_ref.wav",
+    "rel": "assets/refs/seojin_gemini_v1_ref.wav",
+    "text": "대체… 내 몸에 무슨 일이 일어난 거지?",
+    "seed": 42,
+    "sr": 24000,
+    "max_internal_silence": 1.1,
+    "gate_pass": false,
+    "sha256": "84b5da04b556296b85da2a318cf0a1646efafeb5a2a399c488ab1ddc273c2a08",
+    "acoustics": {
+      "duration_sec": 3.44,
+      "rms_db": -20.55,
+      "peak": 0.4719,
+      "f0_median_hz": 223.3,
+      "voiced_frames": 144
+    }
+  }
+}

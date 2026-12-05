@@ -1,0 +1,54 @@
+[
+  {
+    "id": "C1_NEUTRAL_S400",
+    "label": "후보 1 · 차갑고 건조한 저음 (V3_S400 neutral, s=0.85)",
+    "emo": "neutral",
+    "scale": 0.85,
+    "seed": 202,
+    "tries": 4,
+    "gate_pass": true,
+    "f0_median_hz": 123.1,
+    "duration_sec": 1.55,
+    "solo_path": "D:\\Naver-Webtoon\\webtoon-release-v3-expressive\\audition_15_02\\C1_NEUTRAL_S400.wav",
+    "pair_path": "D:\\Naver-Webtoon\\webtoon-release-v3-expressive\\audition_15_02\\C1_NEUTRAL_S400_pair.wav"
+  },
+  {
+    "id": "C2_SAD_LOW_S400",
+    "label": "후보 2 · 묵직하고 서늘한 저음 (V3_S400 sad, s=0.65)",
+    "emo": "sad",
+    "scale": 0.65,
+    "seed": 202,
+    "tries": 4,
+    "gate_pass": true,
+    "f0_median_hz": 104.8,
+    "duration_sec": 1.44,
+    "solo_path": "D:\\Naver-Webtoon\\webtoon-release-v3-expressive\\audition_15_02\\C2_SAD_LOW_S400.wav",
+    "pair_path": "D:\\Naver-Webtoon\\webtoon-release-v3-expressive\\audition_15_02\\C2_SAD_LOW_S400_pair.wav"
+  },
+  {
+    "id": "C3_ANGRY_LOW",
+    "label": "후보 3 · 억누른 저음 분노 (V3_S400 angry, s=0.50)",
+    "emo": "angry",
+    "scale": 0.5,
+    "seed": 202,
+    "tries": 4,
+    "gate_pass": true,
+    "f0_median_hz": 113.7,
+    "duration_sec": 1.74,
+    "solo_path": "D:\\Naver-Webtoon\\webtoon-release-v3-expressive\\audition_15_02\\C3_ANGRY_LOW.wav",
+    "pair_path": "D:\\Naver-Webtoon\\webtoon-release-v3-expressive\\audition_15_02\\C3_ANGRY_LOW_pair.wav"
+  },
+  {
+    "id": "C4_NEUTRAL_S600",
+    "label": "후보 4 · 더 깊은 저음 공명 (V3_S600 neutral, s=0.70)",
+    "emo": "neutral",
+    "scale": 0.7,
+    "seed": 202,
+    "tries": 4,
+    "gate_pass": true,
+    "f0_median_hz": 124.0,
+    "duration_sec": 1.55,
+    "solo_path": "D:\\Naver-Webtoon\\webtoon-release-v3-expressive\\audition_15_02\\C4_NEUTRAL_S600.wav",
+    "pair_path": "D:\\Naver-Webtoon\\webtoon-release-v3-expressive\\audition_15_02\\C4_NEUTRAL_S600_pair.wav"
+  }
+]

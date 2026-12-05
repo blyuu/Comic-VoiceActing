@@ -1,0 +1,126 @@
+{
+  "version": "EXP-V42-COMBINED-001",
+  "label": "v4.2 Baseline (기존 버전)",
+  "lines": {
+    "n01": {
+      "status": "ready",
+      "url": "./assets/audio_v42/n01.wav",
+      "speaker": "한서진",
+      "scene_emotion": "narration"
+    },
+    "n05": {
+      "status": "ready",
+      "url": "./assets/audio_v42/n05.wav",
+      "speaker": "한서진",
+      "scene_emotion": "narration"
+    },
+    "01-01": {
+      "status": "ready",
+      "url": "./assets/audio_v42/01-01.wav",
+      "speaker": "한서진",
+      "scene_emotion": "confused"
+    },
+    "n02": {
+      "status": "ready",
+      "url": "./assets/audio_v42/n02.wav",
+      "speaker": "한서진",
+      "scene_emotion": "narration"
+    },
+    "02-01": {
+      "status": "ready",
+      "url": "./assets/audio_v42/02-01.wav",
+      "speaker": "한서진",
+      "scene_emotion": "surprised"
+    },
+    "04-01": {
+      "status": "ready",
+      "url": "./assets/audio_v42/04-01.wav",
+      "speaker": "백도현",
+      "scene_emotion": "confident"
+    },
+    "05-01": {
+      "status": "ready",
+      "url": "./assets/audio_v42/05-01.wav",
+      "speaker": "한서진",
+      "scene_emotion": "wary"
+    },
+    "06-01": {
+      "status": "ready",
+      "url": "./assets/audio_v42/06-01.wav",
+      "speaker": "백도현",
+      "scene_emotion": "controlled"
+    },
+    "07-01": {
+      "status": "ready",
+      "url": "./assets/audio_v42/07-01.wav",
+      "speaker": "백도현",
+      "scene_emotion": "persuasive"
+    },
+    "08-01": {
+      "status": "ready",
+      "url": "./assets/audio_v42/08-01.wav",
+      "speaker": "한서진",
+      "scene_emotion": "indifferent"
+    },
+    "09-01": {
+      "status": "ready",
+      "url": "./assets/audio_v42/09-01.wav",
+      "speaker": "백도현",
+      "scene_emotion": "threatening"
+    },
+    "10-01": {
+      "status": "ready",
+      "url": "./assets/audio_v42/10-01.wav",
+      "speaker": "백도현",
+      "scene_emotion": "shocked"
+    },
+    "11-01": {
+      "status": "ready",
+      "url": "./assets/audio_v42/11-01.wav",
+      "speaker": "한서진",
+      "scene_emotion": "discovery"
+    },
+    "n03": {
+      "status": "ready",
+      "url": "./assets/audio_v42/n03.wav",
+      "speaker": "한서진",
+      "scene_emotion": "narration"
+    },
+    "12-01": {
+      "status": "ready",
+      "url": "./assets/audio_v42/12-01.wav",
+      "speaker": "한서진",
+      "scene_emotion": "curious"
+    },
+    "13-01": {
+      "status": "ready",
+      "url": "./assets/audio_v42/13-01.wav",
+      "speaker": "백도현",
+      "scene_emotion": "panicked"
+    },
+    "14-01": {
+      "status": "ready",
+      "url": "./assets/audio_v42/14-01.wav",
+      "speaker": "한서진",
+      "scene_emotion": "cold"
+    },
+    "n04": {
+      "status": "ready",
+      "url": "./assets/audio_v42/n04.wav",
+      "speaker": "한서진",
+      "scene_emotion": "narration"
+    },
+    "15-01": {
+      "status": "ready",
+      "url": "./assets/audio_v42/15-01.wav",
+      "speaker": "한서진",
+      "scene_emotion": "ominous"
+    },
+    "15-02": {
+      "status": "ready",
+      "url": "./assets/audio_v42/15-02.wav",
+      "speaker": "한서진",
+      "scene_emotion": "ominous"
+    }
+  }
+}

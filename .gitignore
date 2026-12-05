@@ -1,0 +1,24 @@
+# Secrets & local env
+.env
+*.key
+
+# Python & caches
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+cache/
+*.log
+!training/logs/*.log
+
+# Large local base models & private raw datasets (never commit!)
+models/
+raw_datasets/
+RealWebtoon/
+cuts/*
+!cuts/README.md
+output/
+output_*/
+demo_output/
+my_dubbed_result/
+run_local.ps1

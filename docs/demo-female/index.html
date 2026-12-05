@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111214">
+  <meta name="description" content="규격 외 각성자 — 스크롤형 웹툰 및 향후 캐릭터 보이스 실험을 위한 포트폴리오 데모">
+  <title>규격 외 각성자 (여성판) | Gemini 3.5 Flash Lite + VoiceDesign + Expressive 1</title>
+  <link rel="stylesheet" href="./styles.css">
+<style>.intro-art{background:linear-gradient(90deg,#0c111a 3%,rgba(12,17,26,.92) 29%,rgba(12,17,26,.1) 78%),url('./assets/panels/01-female.png') center 22%/cover no-repeat!important}</style></head>
+<body>
+  <header class="site-header" id="top">
+    <div class="header-inner">
+      <a class="brand" href="#top" aria-label="포트폴리오 웹툰 데모 홈"><span class="brand-mark">P</span><span>PORTFOLIO <strong>WEBTOON</strong></span><span class="brand-tag">DEMO</span></a>
+      <div class="header-right"><span class="header-caption">ORIGINAL IP · INTERACTIVE READER</span><a class="review-link" href="./review.html">AI 검수 실험실</a><a class="compare-pill" href="./compare_gemini_vs_qwen3vl.html" target="_blank">Gemini vs Qwen3-VL 비교표 ↗</a><select id="voiceVersion" class="voice-select" aria-label="더빙 버전"><option value="gem" selected>Gemini 3.5 Flash Lite + Expressive 1 (NEW)</option><option value="qvl">Qwen3-VL + Expressive 1 (이전 버전)</option><option value="orig">원본 female-v1 (Qwen3 Base 무감정)</option></select><button id="voiceToggle" class="voice-button" type="button" aria-pressed="false" title="AI 더빙 켜기">AI 더빙 켜기</button><button id="readerMode" class="icon-button" type="button" aria-label="집중 모드 켜기" title="집중 모드">◐</button></div>
+    </div>
+  </header>
+
+  <main>
+    <section class="series-intro" aria-labelledby="series-title">
+      <div class="intro-art" aria-hidden="true"></div>
+      <div class="intro-content">
+        <div class="eyebrow"><span class="status-dot"></span> ORIGINAL PORTFOLIO WEBTOON</div>
+        <h1 id="series-title">규격 외 각성자</h1>
+        <p class="subtitle">EX-CLASS AWAKENER</p>
+        <p class="logline">그날 밤, 내가 본 것은<br>힘의 한계가 아닌 <em>구조</em>였다.</p>
+        <div class="genre-tags"><span>현대 판타지</span><span>학원</span><span>초능력</span><span>액션</span></div>
+        <a class="read-button" href="#episode">1화 읽기 <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="intro-index" aria-hidden="true">01 <span>/</span> 01</div>
+    </section>
+
+    <section class="episode-shell" id="episode" aria-labelledby="episode-title">
+      <div class="episode-heading">
+        <div><p class="section-kicker">EPISODE 01</p><h2 id="episode-title">낯선 방문자</h2><p class="episode-meta">규격 외 각성자 · 15컷 · 포트폴리오 데모</p></div>
+        <div class="episode-badge">첫 화</div>
+      </div>
+      <div class="episode-note"><span class="note-icon">✦</span><p>AI 더빙을 켜면 읽고 있는 컷의 대사가 재생됩니다. 지나간 컷은 다시 듣기 버튼으로 들을 수 있습니다.</p></div>
+      
+      <div class="cast-strip">
+        <div class="cast-item">
+          <b>🎙️ NEW · Gemini 3.5 Flash Lite 한서진 원음 (24kHz · F0 223.3 Hz · 3.44s · seed=42)</b>
+          <div class="p">A cool and composed young female voice, medium-low, steady and grounded, clear, smooth, with a slightly detached resonance, crisp articulation, minimal emotional fluctuation, controlled breath support, moderate, carrying an understated quiet authority, standard Seoul Korean, polite yet unapologetically firm and direct.</div>
+          <audio controls src="./assets/refs/seojin_gemini_v1_ref.wav"></audio>
+        </div>
+        <div class="cast-item">
+          <b>🎙️ 비교용 · Qwen3-VL 4B 한서진 원음 (24kHz · F0 266.7 Hz · 4.56s · seed=17)</b>
+          <div class="p">Female, young adult, mid to high pitch, slightly soft with nervousness/curiosity (로컬 4B 모델)</div>
+          <audio controls src="./assets/refs/seojin_qwen3vl_ref.wav"></audio>
+        </div>
+      </div>
+      <div id="comic" class="comic" aria-label="규격 외 각성자 1화 본문"></div>
+      <div class="end-card"><span class="end-flare">✦</span><p>EPISODE 01</p><h2>계속</h2><span>TO BE CONTINUED</span></div>
+      <div class="reader-actions"><button id="toTop" type="button">↑ 처음으로</button><span>규격 외 각성자 · 1화 끝</span><button id="toggleTranscript" type="button" aria-expanded="false">대사 모아보기</button></div>
+      <section class="transcript" id="transcript" hidden aria-label="대사 모아보기"></section>
+    </section>
+  </main>
+
+  <aside class="read-rail" aria-label="읽기 진행 상황"><span id="panelCount">01 / 15</span><div class="rail-track"><div id="railFill"></div></div><span>SCROLL</span></aside>
+  <div class="mobile-progress" aria-hidden="true"><div id="mobileProgressFill"></div></div>
+  <div id="voiceControls" class="voice-controls" aria-label="AI 더빙 재생 조절" hidden><button id="voicePause" type="button">일시정지</button><button id="voiceReplay" type="button">다시 듣기</button><button id="voiceOff" type="button">더빙 끄기</button><label>음량 <input id="voiceVolume" type="range" min="0" max="1" step="0.05" value="1" aria-label="더빙 음량"></label></div>
+  <div id="voiceStatus" class="voice-status" role="status" aria-live="polite" hidden></div>
+  <footer class="site-footer"><span class="footer-brand">PORTFOLIO WEBTOON DEMO</span><p>Original story and characters created for a multimodal AI portfolio experiment.</p><p>네이버웹툰의 공식 서비스가 아닌 개인 포트폴리오 데모입니다.</p></footer>
+  <script src="./reader.js" defer></script>
+  <script src="./voice.js" defer></script>
+</body>
+</html>

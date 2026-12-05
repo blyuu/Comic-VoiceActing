@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111214">
+  <meta name="description" content="규격 외 각성자 — 스크롤형 웹툰 및 향후 캐릭터 보이스 실험을 위한 포트폴리오 데모">
+  <title>규격 외 각성자 | Expressive 1 — AI Dubbing Demo</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="site-header" id="top">
+    <div class="header-inner">
+      <a class="brand" href="#top" aria-label="포트폴리오 웹툰 데모 홈"><span class="brand-mark">P</span><span>PORTFOLIO <strong>WEBTOON</strong></span><span class="brand-tag">DEMO</span></a>
+      <div class="header-right"><span class="header-caption">ORIGINAL IP · INTERACTIVE READER</span><a class="compare-pill" href="./compare_v3_vs_v42.html" target="_blank">A/B 20대사 비교표 ↗</a><select id="voiceVersion" class="voice-select" aria-label="더빙 버전"><option value="v3" selected>Expressive 1 (LM-Only LoRA v3)</option><option value="v42">v4.2 Baseline (기존)</option></select><button id="voiceToggle" class="voice-button" type="button" aria-pressed="false" title="AI 더빙 켜기">AI 더빙 켜기</button><button id="readerMode" class="icon-button" type="button" aria-label="집중 모드 켜기" title="집중 모드">◐</button></div>
+    </div>
+  </header>
+
+  <main>
+    <section class="series-intro" aria-labelledby="series-title">
+      <div class="intro-art" aria-hidden="true"></div>
+      <div class="intro-content">
+        <div class="eyebrow"><span class="status-dot"></span> ORIGINAL PORTFOLIO WEBTOON</div>
+        <h1 id="series-title">규격 외 각성자</h1>
+        <p class="subtitle">EX-CLASS AWAKENER</p>
+        <p class="logline">그날 밤, 내가 본 것은<br>힘의 한계가 아닌 <em>구조</em>였다.</p>
+        <div class="genre-tags"><span>현대 판타지</span><span>학원</span><span>초능력</span><span>액션</span></div>
+        <a class="read-button" href="#episode">1화 읽기 <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="intro-index" aria-hidden="true">01 <span>/</span> 01</div>
+    </section>
+
+    <section class="episode-shell" id="episode" aria-labelledby="episode-title">
+      <div class="episode-heading">
+        <div><p class="section-kicker">EPISODE 01</p><h2 id="episode-title">낯선 방문자</h2><p class="episode-meta">규격 외 각성자 · 15컷 + 내레이션 5장면 · 포트폴리오 데모</p></div>
+        <div class="episode-badge">첫 화</div>
+      </div>
+      <div class="episode-note"><span class="note-icon">✦</span><p>상단에서 <b>Expressive 1 (LM-Only LoRA v3 + Auto-QA F0 Gate)</b>와 <b>v4.2 Baseline</b>을 실시간 전환해 비교할 수 있습니다. <b>AI 더빙 켜기</b> 후 스크롤하거나, 원하는 말풍선을 클릭하면 즉시 재생됩니다.</p></div>
+      <div id="comic" class="comic" aria-label="규격 외 각성자 1화 본문"></div>
+      <div class="end-card"><span class="end-flare">✦</span><p>EPISODE 01</p><h2>계속</h2><span>TO BE CONTINUED</span></div>
+      <div class="reader-actions"><button id="toTop" type="button">↑ 처음으로</button><span>규격 외 각성자 · 1화 끝</span><button id="toggleTranscript" type="button" aria-expanded="false">대사 모아보기</button></div>
+      <section class="transcript" id="transcript" hidden aria-label="대사 모아보기"></section>
+    </section>
+  </main>
+
+  <aside class="read-rail" aria-label="읽기 진행 상황"><span id="panelCount">01 / 15</span><div class="rail-track"><div id="railFill"></div></div><span>SCROLL</span></aside>
+  <div class="mobile-progress" aria-hidden="true"><div id="mobileProgressFill"></div></div>
+  <div id="voiceControls" class="voice-controls" aria-label="AI 더빙 재생 조절" hidden><button id="voicePause" type="button">일시정지</button><button id="voiceReplay" type="button">다시 듣기</button><button id="voiceOff" type="button">더빙 끄기</button><label>음량 <input id="voiceVolume" type="range" min="0" max="1" step="0.05" value="1" aria-label="더빙 음량"></label></div>
+  <div id="voiceStatus" class="voice-status" role="status" aria-live="polite" hidden></div>
+  <footer class="site-footer"><span class="footer-brand">PORTFOLIO WEBTOON DEMO</span><p>Original story and characters created for a multimodal AI portfolio experiment.</p><p>네이버웹툰의 공식 서비스가 아닌 개인 포트폴리오 데모입니다.</p></footer>
+  <script src="./reader.js" defer></script>
+  <script src="./voice.js" defer></script>
+</body>
+</html>

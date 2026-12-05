@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>규격 외 각성자 Ep.01 — v4.2 Baseline vs Expressive 1 20대사 비교</title>
+<style>
+  body { font-family: 'Malgun Gothic', sans-serif; max-width: 1320px; margin: 24px auto; padding: 0 16px; background: #0f172a; color: #e2e8f0; }
+  h1 { color: #38bdf8; margin-bottom: 6px; }
+  .top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
+  .btn { background: #10b981; color: #052e16; font-weight: 800; padding: 10px 16px; border-radius: 8px; text-decoration: none; }
+  table { width: 100%; border-collapse: collapse; background: #1e293b; border-radius: 10px; overflow: hidden; }
+  th, td { border-bottom: 1px solid #334155; padding: 10px 12px; text-align: left; vertical-align: middle; font-size: 13px; }
+  th { background: #0b1220; color: #94a3b8; font-size: 12px; text-transform: uppercase; }
+  .sub { color: #94a3b8; font-size: 11px; }
+  code { background: #0f172a; color: #38bdf8; padding: 2px 5px; border-radius: 4px; font-size: 11px; }
+  .txt { max-width: 300px; font-weight: 600; color: #f8fafc; line-height: 1.45; }
+  audio { width: 220px; height: 34px; }
+  .meta { font-size: 11px; color: #cbd5e1; white-space: nowrap; }
+  .ok { background: #14532d; color: #86efac; padding: 2px 6px; border-radius: 4px; font-weight: 700; }
+  .warn { background: #78350f; color: #fde68a; padding: 2px 6px; border-radius: 4px; font-weight: 700; }
+</style>
+</head>
+<body>
+<div class="top">
+  <div>
+    <h1>규격 외 각성자 Ep.01 — 전 20대사 A/B 비교표</h1>
+    <div class="sub">v4.2 Baseline vs. Expressive 1 (LM-Only LoRA v3 + Auto-QA F0 Gate · -16 dBFS 마스터링)</div>
+  </div>
+  <a class="btn" href="./index.html">← 웹툰 리더로 돌아가기</a>
+</div>
+<table>
+  <thead>
+    <tr>
+      <th>ID / 컷</th>
+      <th>화자 / 감정 매핑</th>
+      <th>대사</th>
+      <th>Before: v4.2 Baseline</th>
+      <th>After: Expressive 1</th>
+      <th>Auto-QA 메타</th>
+    </tr>
+  </thead>
+  <tbody>
+    
+        <tr>
+          <td><b>n01</b><br><span class="sub">내레이션 01</span></td>
+          <td><b>한서진</b><br><span class="sub">narration → <code>(male, neutral)</code></span></td>
+          <td class="txt">"나는 그날도 평범한 하루가 끝날 거라고 생각했다."</td>
+          <td><audio controls src="./assets/audio_v42/n01.wav"></audio></td>
+          <td><audio controls src="./assets/audio_v3/n01.wav"></audio></td>
+          <td class="meta">V3_S400 (s=0.85)<br>F0: <b>115.7 Hz</b> · 3.13s<br>시도 1회 · <span class="ok">GATE PASS</span></td>
+        </tr>
+        <tr>
+          <td><b>n05</b><br><span class="sub">내레이션 02</span></td>
+          <td><b>한서진</b><br><span class="sub">narration → <code>(male, neutral)</code></span></td>
+          <td class="txt">"나는 그날 저녁도 평소처럼 교실에 홀로 남아 있었다. 창밖에는 비가 내렸고, 복도에서는 아무 소리도 들리지 않았다. 모든 것이 익숙해 보였다. 내 손끝에서 낯선 빛이 피어나기 전까지는, 내게 그런 힘이 생길 거라고는 상상조차 하지 못했다."</td>
+          <td><audio controls src="./assets/audio_v42/n05.wav"></audio></td>
+          <td><audio controls src="./assets/audio_v3/n05.wav"></audio></td>
+          <td class="meta">V3_S400 (s=0.85)<br>F0: <b>110.3 Hz</b> · 18.33s<br>시도 4회 · <span class="ok">GATE PASS</span></td>
+        </tr>
+        <tr>
+          <td><b>01-01</b><br><span class="sub">01컷</span></td>
+          <td><b>한서진</b><br><span class="sub">confused → <code>(male, sad)</code></span></td>
+          <td class="txt">"대체… 내 몸에 무슨 일이 일어난 거지?"</td>
+          <td><audio controls src="./assets/audio_v42/01-01.wav"></audio></td>
+          <td><audio controls src="./assets/audio_v3/01-01.wav"></audio></td>
+          <td class="meta">V3_S400 (s=0.75)<br>F0: <b>116.2 Hz</b> · 3.03s<br>시도 1회 · <span class="ok">GATE PASS</span></td>
+        </tr>
+        <tr>
+          <td><b>n02</b><br><span class="sub">내레이션 03</span></td>
+          <td><b>한서진</b><br><span class="sub">narration → <code>(male, neutral)</code></span></td>
+          <td class="txt">"하지만 지금 내 손에는 설명할 수 없는 힘이 흐르고 있었다."</td>
+          <td><audio controls src="./assets/audio_v42/n02.wav"></audio></td>
+          <td><audio controls src="./assets/audio_v3/n02.wav"></audio></td>
+          <td class="meta">V3_S400 (s=0.85)<br>F0: <b>125.2 Hz</b> · 4.08s<br>시도 1회 · <span class="ok">GATE PASS</span></td>
+        </tr>
+        <tr>
+          <td><b>02-01</b><br><span class="sub">02컷</span></td>
+          <td><b>한서진</b><br><span class="sub">surprised → <code>(male, sad)</code></span></td>
+          <td class="txt">"내가 한 건가?"</td>
+          <td><audio controls src="./assets/audio_v42/02-01.wav"></audio></td>
+          <td><audio controls src="./assets/audio_v3/02-01.wav"></audio></td>
+          <td class="meta">V3_S400 (s=0.7)<br>F0: <b>115.7 Hz</b> · 1.06s<br>시도 1회 · <span class="ok">GATE PASS</span></td>
+        </tr>
+        <tr>
+          <td><b>04-01</b><br><span class="sub">04컷</span></td>
+          <td><b>백도현</b><br><span class="sub">confident → <code>(male, neutral)</code></span></td>
+          <td class="txt">"드디어 찾았군."</td>
+          <td><audio controls src="./assets/audio_v42/04-01.wav"></audio></td>
+          <td><audio controls src="./assets/audio_v3/04-01.wav"></audio></td>
+          <td class="meta">V3_S600 (s=0.7)<br>F0: <b>107.1 Hz</b> · 1.19s<br>시도 1회 · <span class="ok">GATE PASS</span></td>
+        </tr>
+        <tr>
+          <td><b>05-01</b><br><span class="sub">05컷</span></td>
+          <td><b>한서진</b><br><span class="sub">wary → <code>(male, neutral)</code></span></td>
+          <td class="txt">"누구십니까?"</td>
+          <td><audio controls src="./assets/audio_v42/05-01.wav"></audio></td>
+          <td><audio controls src="./assets/audio_v3/05-01.wav"></audio></td>
+          <td class="meta">V3_S400 (s=0.75)<br>F0: <b>151.9 Hz</b> · 1.02s<br>시도 1회 · <span class="ok">GATE PASS</span></td>
+        </tr>
+        <tr>
+          <td><b>06-01</b><br><span class="sub">06컷</span></td>
+          <td><b>백도현</b><br><span class="sub">controlled → <code>(male, neutral)</code></span></td>
+          <td class="txt">"나는 너 같은 사람들을 모으고 있다. 세상이 감당하지 못하는 힘을 가진 사람들."</td>
+          <td><audio controls src="./assets/audio_v42/06-01.wav"></audio></td>
+          <td><audio controls src="./assets/audio_v3/06-01.wav"></audio></td>
+          <td class="meta">V3_S600 (s=0.7)<br>F0: <b>88.1 Hz</b> · 5.22s<br>시도 1회 · <span class="ok">GATE PASS</span></td>
+        </tr>
+        <tr>
+          <td><b>07-01</b><br><span class="sub">07컷</span></td>
+          <td><b>백도현</b><br><span class="sub">persuasive → <code>(male, neutral)</code></span></td>
+          <td class="txt">"우리 조직에 들어와라. 네가 가진 힘의 정체를 알려주지."</td>
+          <td><audio controls src="./assets/audio_v42/07-01.wav"></audio></td>
+          <td><audio controls src="./assets/audio_v3/07-01.wav"></audio></td>
+          <td class="meta">V3_S600 (s=0.7)<br>F0: <b>110.6 Hz</b> · 4.43s<br>시도 1회 · <span class="ok">GATE PASS</span></td>
+        </tr>
+        <tr>
+          <td><b>08-01</b><br><span class="sub">08컷</span></td>
+          <td><b>한서진</b><br><span class="sub">indifferent → <code>(male, neutral)</code></span></td>
+          <td class="txt">"싫다면요?"</td>
+          <td><audio controls src="./assets/audio_v42/08-01.wav"></audio></td>
+          <td><audio controls src="./assets/audio_v3/08-01.wav"></audio></td>
+          <td class="meta">V3_S400 (s=0.8)<br>F0: <b>144.1 Hz</b> · 0.99s<br>시도 2회 · <span class="ok">GATE PASS</span></td>
+        </tr>
+        <tr>
+          <td><b>09-01</b><br><span class="sub">09컷</span></td>
+          <td><b>백도현</b><br><span class="sub">threatening → <code>(male, angry)</code></span></td>
+          <td class="txt">"선택권이 있다고 생각하나?"</td>
+          <td><audio controls src="./assets/audio_v42/09-01.wav"></audio></td>
+          <td><audio controls src="./assets/audio_v3/09-01.wav"></audio></td>
+          <td class="meta">V3_S600 (s=0.7)<br>F0: <b>130.1 Hz</b> · 2.38s<br>시도 1회 · <span class="ok">GATE PASS</span></td>
+        </tr>
+        <tr>
+          <td><b>10-01</b><br><span class="sub">10컷</span></td>
+          <td><b>백도현</b><br><span class="sub">shocked → <code>(male, angry)</code></span></td>
+          <td class="txt">"뭐지? 내 중력이 통하지 않아?"</td>
+          <td><audio controls src="./assets/audio_v42/10-01.wav"></audio></td>
+          <td><audio controls src="./assets/audio_v3/10-01.wav"></audio></td>
+          <td class="meta">V3_S600 (s=0.7)<br>F0: <b>125.3 Hz</b> · 2.49s<br>시도 1회 · <span class="ok">GATE PASS</span></td>
+        </tr>
+        <tr>
+          <td><b>11-01</b><br><span class="sub">11컷</span></td>
+          <td><b>한서진</b><br><span class="sub">discovery → <code>(male, happy)</code></span></td>
+          <td class="txt">"힘의 방향과 구조가… 전부 보여."</td>
+          <td><audio controls src="./assets/audio_v42/11-01.wav"></audio></td>
+          <td><audio controls src="./assets/audio_v3/11-01.wav"></audio></td>
+          <td class="meta">V3_S600 (s=0.5)<br>F0: <b>131.9 Hz</b> · 3.76s<br>시도 1회 · <span class="ok">GATE PASS</span></td>
+        </tr>
+        <tr>
+          <td><b>n03</b><br><span class="sub">내레이션 04</span></td>
+          <td><b>한서진</b><br><span class="sub">narration → <code>(male, neutral)</code></span></td>
+          <td class="txt">"그 순간 나는 알았다. 이 힘은 남의 능력을 이해하고 다시 바꿀 수 있다는 것을."</td>
+          <td><audio controls src="./assets/audio_v42/n03.wav"></audio></td>
+          <td><audio controls src="./assets/audio_v3/n03.wav"></audio></td>
+          <td class="meta">V3_S400 (s=0.85)<br>F0: <b>105.7 Hz</b> · 6.24s<br>시도 1회 · <span class="ok">GATE PASS</span></td>
+        </tr>
+        <tr>
+          <td><b>12-01</b><br><span class="sub">12컷</span></td>
+          <td><b>한서진</b><br><span class="sub">curious → <code>(male, happy)</code></span></td>
+          <td class="txt">"이런 식으로 사용하는 건가?"</td>
+          <td><audio controls src="./assets/audio_v42/12-01.wav"></audio></td>
+          <td><audio controls src="./assets/audio_v3/12-01.wav"></audio></td>
+          <td class="meta">V3_S600 (s=0.5)<br>F0: <b>137.9 Hz</b> · 1.76s<br>시도 3회 · <span class="ok">GATE PASS</span></td>
+        </tr>
+        <tr>
+          <td><b>13-01</b><br><span class="sub">13컷</span></td>
+          <td><b>백도현</b><br><span class="sub">panicked → <code>(male, angry)</code></span></td>
+          <td class="txt">"말도 안 돼… 내 능력을 복제했다고?"</td>
+          <td><audio controls src="./assets/audio_v42/13-01.wav"></audio></td>
+          <td><audio controls src="./assets/audio_v3/13-01.wav"></audio></td>
+          <td class="meta">V3_S600 (s=0.7)<br>F0: <b>158.4 Hz</b> · 2.82s<br>시도 2회 · <span class="ok">GATE PASS</span></td>
+        </tr>
+        <tr>
+          <td><b>14-01</b><br><span class="sub">14컷</span></td>
+          <td><b>한서진</b><br><span class="sub">cold → <code>(male, angry)</code></span></td>
+          <td class="txt">"이제 제가 질문해도 되겠습니까?"</td>
+          <td><audio controls src="./assets/audio_v42/14-01.wav"></audio></td>
+          <td><audio controls src="./assets/audio_v3/14-01.wav"></audio></td>
+          <td class="meta">V3_S400 (s=0.8)<br>F0: <b>125.5 Hz</b> · 2.81s<br>시도 1회 · <span class="ok">GATE PASS</span></td>
+        </tr>
+        <tr>
+          <td><b>n04</b><br><span class="sub">내레이션 05</span></td>
+          <td><b>한서진</b><br><span class="sub">narration → <code>(male, neutral)</code></span></td>
+          <td class="txt">"나는 그가 모은 사람들이 어떤 힘을 지녔는지 직접 확인하고 싶었다."</td>
+          <td><audio controls src="./assets/audio_v42/n04.wav"></audio></td>
+          <td><audio controls src="./assets/audio_v3/n04.wav"></audio></td>
+          <td class="meta">V3_S400 (s=0.85)<br>F0: <b>112.1 Hz</b> · 5.33s<br>시도 1회 · <span class="ok">GATE PASS</span></td>
+        </tr>
+        <tr>
+          <td><b>15-01</b><br><span class="sub">15컷-1</span></td>
+          <td><b>한서진</b><br><span class="sub">ominous → <code>(male, neutral)</code></span></td>
+          <td class="txt">"당신이 모았다는 초능력자들."</td>
+          <td><audio controls src="./assets/audio_v42/15-01.wav"></audio></td>
+          <td><audio controls src="./assets/audio_v3/15-01.wav"></audio></td>
+          <td class="meta">V3_S400 (s=0.8)<br>F0: <b>105.0 Hz</b> · 2.3s<br>시도 1회 · <span class="ok">GATE PASS</span></td>
+        </tr>
+        <tr>
+          <td><b>15-02</b><br><span class="sub">15컷-2</span></td>
+          <td><b>한서진</b><br><span class="sub">ominous → <code>(male, angry)</code></span></td>
+          <td class="txt">"전부 얼마나 강하죠?"</td>
+          <td><audio controls src="./assets/audio_v42/15-02.wav"></audio></td>
+          <td><audio controls src="./assets/audio_v3/15-02.wav"></audio></td>
+          <td class="meta">V3_S400 (s=0.5)<br>F0: <b>113.7 Hz</b> · 1.74s<br>시도 4회 (저음 보정) · <span class="ok">GATE PASS</span></td>
+        </tr>
+  </tbody>
+</table>
+</body>
+</html>

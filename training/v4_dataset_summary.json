@@ -1,0 +1,495 @@
+{
+  "version": "v4_lm_only_16male_15female_20s_to_60s_age_tagged",
+  "male_f0_max_hz": 205.0,
+  "female_f0_max_hz": 330.0,
+  "f0_rejected_total": 4028,
+  "speakers_total": 31,
+  "total_clips": 9764,
+  "train_clips": 9144,
+  "val_clips": 620,
+  "total_hours": 11.81,
+  "genders": {
+    "MALE": 5045,
+    "FEMALE": 4719
+  },
+  "age_tiers": {
+    "female_middle": 960,
+    "female_senior": 1600,
+    "female_young": 2159,
+    "male_middle": 640,
+    "male_senior": 1280,
+    "male_young": 3125
+  },
+  "emotions": {
+    "neutral": 2480,
+    "angry": 2405,
+    "sad": 2414,
+    "happy": 2465
+  },
+  "styles": {
+    "대화체": 8836,
+    "독백체": 928
+  },
+  "tags": {
+    "(female, middle, angry)": 240,
+    "(female, middle, happy)": 240,
+    "(female, middle, neutral)": 240,
+    "(female, middle, sad)": 240,
+    "(female, senior, angry)": 400,
+    "(female, senior, happy)": 400,
+    "(female, senior, neutral)": 400,
+    "(female, senior, sad)": 400,
+    "(female, young, angry)": 560,
+    "(female, young, happy)": 545,
+    "(female, young, neutral)": 560,
+    "(female, young, sad)": 494,
+    "(male, middle, angry)": 160,
+    "(male, middle, happy)": 160,
+    "(male, middle, neutral)": 160,
+    "(male, middle, sad)": 160,
+    "(male, senior, angry)": 320,
+    "(male, senior, happy)": 320,
+    "(male, senior, neutral)": 320,
+    "(male, senior, sad)": 320,
+    "(male, young, angry)": 725,
+    "(male, young, happy)": 800,
+    "(male, young, neutral)": 800,
+    "(male, young, sad)": 800
+  },
+  "zips": {
+    "TS_대화체_001.zip": {
+      "gender": "MALE",
+      "age": 20,
+      "age_tier": "young",
+      "train": 300,
+      "val": 20,
+      "f0_rejected": 47,
+      "emo": {
+        "neutral": 80,
+        "angry": 80,
+        "sad": 80,
+        "happy": 80
+      }
+    },
+    "TS_대화체_002.zip": {
+      "gender": "MALE",
+      "age": 20,
+      "age_tier": "young",
+      "train": 236,
+      "val": 20,
+      "f0_rejected": 537,
+      "emo": {
+        "neutral": 80,
+        "angry": 16,
+        "sad": 80,
+        "happy": 80
+      }
+    },
+    "TS_대화체_003.zip": {
+      "gender": "MALE",
+      "age": 20,
+      "age_tier": "young",
+      "train": 300,
+      "val": 20,
+      "f0_rejected": 7,
+      "emo": {
+        "neutral": 80,
+        "angry": 80,
+        "sad": 80,
+        "happy": 80
+      }
+    },
+    "TS_대화체_005.zip": {
+      "gender": "MALE",
+      "age": 20,
+      "age_tier": "young",
+      "train": 300,
+      "val": 20,
+      "f0_rejected": 7,
+      "emo": {
+        "neutral": 80,
+        "angry": 80,
+        "sad": 80,
+        "happy": 80
+      }
+    },
+    "TS_대화체_056.zip": {
+      "gender": "MALE",
+      "age": 20,
+      "age_tier": "young",
+      "train": 300,
+      "val": 20,
+      "f0_rejected": 12,
+      "emo": {
+        "neutral": 80,
+        "angry": 80,
+        "sad": 80,
+        "happy": 80
+      }
+    },
+    "TS_독백체_004.zip": {
+      "gender": "MALE",
+      "age": 20,
+      "age_tier": "young",
+      "train": 300,
+      "val": 20,
+      "f0_rejected": 2,
+      "emo": {
+        "neutral": 80,
+        "angry": 80,
+        "sad": 80,
+        "happy": 80
+      }
+    },
+    "TS_대화체_011.zip": {
+      "gender": "MALE",
+      "age": 30,
+      "age_tier": "young",
+      "train": 300,
+      "val": 20,
+      "f0_rejected": 8,
+      "emo": {
+        "neutral": 80,
+        "angry": 80,
+        "sad": 80,
+        "happy": 80
+      }
+    },
+    "TS_대화체_013.zip": {
+      "gender": "MALE",
+      "age": 30,
+      "age_tier": "young",
+      "train": 300,
+      "val": 20,
+      "f0_rejected": 32,
+      "emo": {
+        "neutral": 80,
+        "angry": 80,
+        "sad": 80,
+        "happy": 80
+      }
+    },
+    "TS_대화체_014.zip": {
+      "gender": "MALE",
+      "age": 30,
+      "age_tier": "young",
+      "train": 300,
+      "val": 20,
+      "f0_rejected": 49,
+      "emo": {
+        "neutral": 80,
+        "angry": 80,
+        "sad": 80,
+        "happy": 80
+      }
+    },
+    "TS_대화체_062.zip": {
+      "gender": "MALE",
+      "age": 30,
+      "age_tier": "young",
+      "train": 289,
+      "val": 20,
+      "f0_rejected": 755,
+      "emo": {
+        "neutral": 80,
+        "angry": 69,
+        "sad": 80,
+        "happy": 80
+      }
+    },
+    "TS_대화체_007.zip": {
+      "gender": "FEMALE",
+      "age": 20,
+      "age_tier": "young",
+      "train": 300,
+      "val": 20,
+      "f0_rejected": 53,
+      "emo": {
+        "neutral": 80,
+        "angry": 80,
+        "sad": 80,
+        "happy": 80
+      }
+    },
+    "TS_대화체_055.zip": {
+      "gender": "FEMALE",
+      "age": 20,
+      "age_tier": "young",
+      "train": 300,
+      "val": 20,
+      "f0_rejected": 113,
+      "emo": {
+        "neutral": 80,
+        "angry": 80,
+        "sad": 80,
+        "happy": 80
+      }
+    },
+    "TS_독백체_008.zip": {
+      "gender": "FEMALE",
+      "age": 20,
+      "age_tier": "young",
+      "train": 268,
+      "val": 20,
+      "f0_rejected": 616,
+      "emo": {
+        "neutral": 80,
+        "angry": 80,
+        "sad": 48,
+        "happy": 80
+      }
+    },
+    "TS_독백체_016.zip": {
+      "gender": "FEMALE",
+      "age": 30,
+      "age_tier": "young",
+      "train": 300,
+      "val": 20,
+      "f0_rejected": 147,
+      "emo": {
+        "neutral": 80,
+        "angry": 80,
+        "sad": 80,
+        "happy": 80
+      }
+    },
+    "TS_대화체_021.zip": {
+      "gender": "MALE",
+      "age": 40,
+      "age_tier": "middle",
+      "train": 300,
+      "val": 20,
+      "f0_rejected": 16,
+      "emo": {
+        "neutral": 80,
+        "angry": 80,
+        "sad": 80,
+        "happy": 80
+      }
+    },
+    "TS_대화체_022.zip": {
+      "gender": "MALE",
+      "age": 40,
+      "age_tier": "middle",
+      "train": 300,
+      "val": 20,
+      "f0_rejected": 102,
+      "emo": {
+        "neutral": 80,
+        "angry": 80,
+        "sad": 80,
+        "happy": 80
+      }
+    },
+    "TS_대화체_031.zip": {
+      "gender": "MALE",
+      "age": 50,
+      "age_tier": "senior",
+      "train": 300,
+      "val": 20,
+      "f0_rejected": 8,
+      "emo": {
+        "neutral": 80,
+        "angry": 80,
+        "sad": 80,
+        "happy": 80
+      }
+    },
+    "TS_대화체_032.zip": {
+      "gender": "MALE",
+      "age": 50,
+      "age_tier": "senior",
+      "train": 300,
+      "val": 20,
+      "f0_rejected": 2,
+      "emo": {
+        "neutral": 80,
+        "angry": 80,
+        "sad": 80,
+        "happy": 80
+      }
+    },
+    "TS_대화체_041.zip": {
+      "gender": "MALE",
+      "age": 60,
+      "age_tier": "senior",
+      "train": 300,
+      "val": 20,
+      "f0_rejected": 10,
+      "emo": {
+        "neutral": 80,
+        "angry": 80,
+        "sad": 80,
+        "happy": 80
+      }
+    },
+    "TS_대화체_042.zip": {
+      "gender": "MALE",
+      "age": 60,
+      "age_tier": "senior",
+      "train": 300,
+      "val": 20,
+      "f0_rejected": 61,
+      "emo": {
+        "neutral": 80,
+        "angry": 80,
+        "sad": 80,
+        "happy": 80
+      }
+    },
+    "TS_대화체_008.zip": {
+      "gender": "FEMALE",
+      "age": 20,
+      "age_tier": "young",
+      "train": 251,
+      "val": 20,
+      "f0_rejected": 1274,
+      "emo": {
+        "neutral": 80,
+        "angry": 80,
+        "sad": 46,
+        "happy": 65
+      }
+    },
+    "TS_대화체_016.zip": {
+      "gender": "FEMALE",
+      "age": 30,
+      "age_tier": "young",
+      "train": 300,
+      "val": 20,
+      "f0_rejected": 27,
+      "emo": {
+        "neutral": 80,
+        "angry": 80,
+        "sad": 80,
+        "happy": 80
+      }
+    },
+    "TS_대화체_017.zip": {
+      "gender": "FEMALE",
+      "age": 30,
+      "age_tier": "young",
+      "train": 300,
+      "val": 20,
+      "f0_rejected": 26,
+      "emo": {
+        "neutral": 80,
+        "angry": 80,
+        "sad": 80,
+        "happy": 80
+      }
+    },
+    "TS_대화체_026.zip": {
+      "gender": "FEMALE",
+      "age": 40,
+      "age_tier": "middle",
+      "train": 300,
+      "val": 20,
+      "f0_rejected": 7,
+      "emo": {
+        "neutral": 80,
+        "angry": 80,
+        "sad": 80,
+        "happy": 80
+      }
+    },
+    "TS_대화체_027.zip": {
+      "gender": "FEMALE",
+      "age": 40,
+      "age_tier": "middle",
+      "train": 300,
+      "val": 20,
+      "f0_rejected": 1,
+      "emo": {
+        "neutral": 80,
+        "angry": 80,
+        "sad": 80,
+        "happy": 80
+      }
+    },
+    "TS_대화체_029.zip": {
+      "gender": "FEMALE",
+      "age": 40,
+      "age_tier": "middle",
+      "train": 300,
+      "val": 20,
+      "f0_rejected": 103,
+      "emo": {
+        "neutral": 80,
+        "angry": 80,
+        "sad": 80,
+        "happy": 80
+      }
+    },
+    "TS_대화체_039.zip": {
+      "gender": "FEMALE",
+      "age": 50,
+      "age_tier": "senior",
+      "train": 300,
+      "val": 20,
+      "f0_rejected": 4,
+      "emo": {
+        "neutral": 80,
+        "angry": 80,
+        "sad": 80,
+        "happy": 80
+      }
+    },
+    "TS_대화체_040.zip": {
+      "gender": "FEMALE",
+      "age": 50,
+      "age_tier": "senior",
+      "train": 300,
+      "val": 20,
+      "f0_rejected": 0,
+      "emo": {
+        "neutral": 80,
+        "angry": 80,
+        "sad": 80,
+        "happy": 80
+      }
+    },
+    "TS_대화체_046.zip": {
+      "gender": "FEMALE",
+      "age": 60,
+      "age_tier": "senior",
+      "train": 300,
+      "val": 20,
+      "f0_rejected": 0,
+      "emo": {
+        "neutral": 80,
+        "angry": 80,
+        "sad": 80,
+        "happy": 80
+      }
+    },
+    "TS_대화체_048.zip": {
+      "gender": "FEMALE",
+      "age": 60,
+      "age_tier": "senior",
+      "train": 300,
+      "val": 20,
+      "f0_rejected": 0,
+      "emo": {
+        "neutral": 80,
+        "angry": 80,
+        "sad": 80,
+        "happy": 80
+      }
+    },
+    "TS_대화체_049.zip": {
+      "gender": "FEMALE",
+      "age": 60,
+      "age_tier": "senior",
+      "train": 300,
+      "val": 20,
+      "f0_rejected": 0,
+      "emo": {
+        "neutral": 80,
+        "angry": 80,
+        "sad": 80,
+        "happy": 80
+      }
+    }
+  }
+}

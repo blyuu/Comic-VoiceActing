@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Narrative-Aware Expressive Webtoon Dubbing — Interactive Live Demos</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;700;900&display=swap');
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #0b0c0e; color: #f3f4f6; font-family: 'Noto Sans KR', -apple-system, sans-serif; line-height: 1.6; }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 48px 24px 80px; }
+    .eyebrow { display: flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 800; letter-spacing: .12em; color: #e5e7eb; text-transform: uppercase; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #00d564; display: inline-block; }
+    hr { border: none; border-top: 1px solid #262932; margin: 24px 0 36px; }
+    h1 { font-size: clamp(32px, 5vw, 56px); line-height: 1.08; letter-spacing: -.03em; margin: 0 0 18px; font-weight: 900; }
+    .sub { font-size: 16px; color: #9ca3af; max-width: 780px; margin: 0 0 36px; }
+    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; margin-bottom: 44px; }
+    .kpi { border-top: 2px solid #262932; padding-top: 14px; }
+    .kpi.hi { border-top-color: #00d564; }
+    .kpi b { display: block; font-size: 32px; color: #00d564; font-weight: 900; letter-spacing: -.02em; }
+    .kpi span { font-size: 12.5px; color: #9ca3af; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 22px; }
+    .card { background: #13151b; border: 1px solid #252934; border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; transition: border-color .18s, transform .18s; }
+    .card:hover { border-color: #00d564; transform: translateY(-2px); }
+    .thumb { height: 220px; background: #090a0d; overflow: hidden; display: flex; gap: 2px; }
+    .thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+    .cbody { padding: 20px; display: flex; flex-direction: column; flex: 1; }
+    .tag { font-size: 11px; font-weight: 800; color: #00d564; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 6px; }
+    .card h2 { margin: 0 0 8px; font-size: 19px; color: #ffffff; }
+    .card p { margin: 0 0 18px; font-size: 13px; color: #9ca3af; flex: 1; }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn { display: inline-block; background: #00d564; color: #052e16; font-weight: 800; font-size: 13px; padding: 10px 16px; border-radius: 6px; text-decoration: none; }
+    .btn.ghost { background: transparent; color: #d1d5db; border: 1px solid #353a49; }
+    .btn.ghost:hover { border-color: #00d564; color: #00d564; }
+    .notice { margin-top: 44px; padding: 18px 22px; border: 1px solid #252934; border-left: 3px solid #00d564; background: #111318; font-size: 13px; color: #cbd5e1; border-radius: 6px; }
+    .notice b { color: #ffffff; }
+    footer { margin-top: 48px; padding-top: 18px; border-top: 1px solid #262932; font-size: 12px; color: #6b7280; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="eyebrow"><span class="dot"></span> COMIC-VOICEACTING · MULTIMODAL EXPRESSIVE WEBTOON DUBBING</div>
+    <hr>
+    <h1>NARRATIVE-AWARE<br>EXPRESSIVE WEBTOON DUBBING</h1>
+    <p class="sub">
+      웹툰 원고 이미지에서 <b>멀티패널 VLM 캐스팅(24kHz)</b>과 <b>DiT 100% 동결 · LM-Only Disentangled LoRA(28.2MB)</b>,
+      그리고 <b>상대 F0 / p90 Auto-QA Gate</b>를 결합해 캐릭터 고유 음색은 유지하면서 준성우급 감정 연기를 자동 생성하는 멀티모달 AI 더빙 파이프라인입니다.
+    </p>
+
+    <div class="kpis">
+      <div class="kpi hi"><b>CER 2.56%</b><span>47대사 Whisper 한국어 (-22% 오류 ↓)</span></div>
+      <div class="kpi"><b>SECS 0.691</b><span>독립 CAM++ 화자 일관성 (Base V0 초과)</span></div>
+      <div class="kpi"><b>7.37M (0.37%)</b><span>DiT 동결 · LM-Only LoRA v4 (28.2 MB)</span></div>
+      <div class="kpi"><b>-4,028건 정제</b><span>NIA AI-Hub 31명 · 4감정 25% · 누수 0%</span></div>
+    </div>
+
+    <div class="grid">
+      <div class="card" style="border-color:#00d564;">
+        <div class="thumb" style="background:#111318;align-items:center;justify-content:center;padding:24px;text-align:center;">
+          <div>
+            <div style="font-size:34px;font-weight:900;color:#00d564;line-height:1.1;">GEN 1 → GEN 5</div>
+            <div style="font-size:13px;color:#9ca3af;margin-top:8px;">실패 오디오부터 최종 돌파까지<br>5세대 진화 타임라인 직접 청취</div>
+          </div>
+        </div>
+        <div class="cbody">
+          <div class="tag">RESEARCH EVOLUTION · AUDIO TIMELINE ★</div>
+          <h2>점진적 진화 청취 비교 (Gen 1 → Gen 5)</h2>
+          <p>초기 Qwen3 Base(Gen 1) · 재참조(Gen 2) · CosyVoice VC 지표 맹점(Gen 3) · 16kHz 기계음 스펙트로그램(Gen 4) → 최종 LM-Only LoRA(Gen 5)를 버튼 하나로 직접 귀로 비교하세요.</p>
+          <div class="actions">
+            <a class="btn" href="./evolution/index.html">▶ 진화 타임라인 듣기</a>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="thumb"><img src="./demo-male/assets/panels/01.jpg" alt="Male Webtoon Demo"></div>
+        <div class="cbody">
+          <div class="tag">ORIGINAL DEMO 01 · MALE LEAD (20 LINES)</div>
+          <h2>〈규격 외 각성자〉 오리지널 남성판</h2>
+          <p>한서진(108.9Hz) · 백도현(84.5Hz) · 내레이션 5컷. 20/20 Auto-QA PASS(평균 1.17회) 및 클라이맥스 scale=0.50 냉철 톤 제어 검증. 라이브 V3 ↔ v4.2 전환 비교 지원.</p>
+          <div class="actions">
+            <a class="btn" href="./demo-male/index.html">▶ 웹툰 리더 열기</a>
+            <a class="btn ghost" href="./demo-male/compare_v3_vs_v42.html">A/B 비교표</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="thumb"><img src="./demo-female/assets/panels/01-female.png" alt="Female Webtoon Demo"></div>
+        <div class="cbody">
+          <div class="tag">ORIGINAL DEMO 02 · FEMALE LEAD (15 LINES)</div>
+          <h2>〈규격 외 각성자〉 오리지널 여성판</h2>
+          <p>Multi-Panel Gemini + 영어 e-structure-v1 + 24kHz VoiceDesign(223.3Hz · Centroid 4,189Hz). 15/15 PASS(14/15 1차 통과). Gemini vs Qwen3-VL vs 원본 3-Way 실시간 비교.</p>
+          <div class="actions">
+            <a class="btn" href="./demo-female/index.html">▶ 3-Way 리더 열기</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="thumb" style="background:#0f1713;align-items:center;justify-content:center;padding:24px;text-align:center;">
+          <div>
+            <div style="font-size:34px;font-weight:900;color:#00d564;line-height:1.1;">OPEN SOURCE</div>
+            <div style="font-size:13px;color:#9ca3af;margin-top:8px;">1커맨드 CLI · 28.2MB LoRA v4<br>학습 코드 · 121 WAV 객관 평가 JSON</div>
+          </div>
+        </div>
+        <div class="cbody">
+          <div class="tag">GITHUB REPOSITORY · CODE & WEIGHTS</div>
+          <h2>Comic-VoiceActing 전체 소스 코드</h2>
+          <p>2단계 멀티패널 VLM 캐스팅, VoxCPM2 LM-Only LoRA v4 가중치(28.2MB), AI-Hub 정제·학습 노트북 및 47대사 객관 벤치마크 로그를 GitHub에서 확인할 수 있습니다.</p>
+          <div class="actions">
+            <a class="btn" href="https://github.com/blyuu/Comic-VoiceActing" target="_blank">GitHub 저장소 열기</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="notice">
+      <b>🔒 IP 저작권 및 데이터 라이선스 준수 안내:</b><br>
+      공개 저장소 및 GitHub Pages에는 직접 제작한 오리지널 IP 〈규격 외 각성자〉 2종만 게시했습니다.
+      실제 상업 웹툰 10컷 Zero-Shot OCR→더빙(V0↔V3↔V4) 검증 데모는 <b>작화 모델 학습 0%</b> 원칙을 준수하여 공개 저장소에서 제외했으며, 채용 심사 전용 비공개 링크로 별도 제공 후 전형 종료 즉시 삭제됩니다.
+    </div>
+
+    <footer>
+      <span>Narrative-Aware Expressive Webtoon Dubbing · Yonsei Univ. EE (CV Lab × Generative Speech)</span>
+      <span>100% Static Offline HTML5 · Zero Server Required</span>
+    </footer>
+  </div>
+</body>
+</html>

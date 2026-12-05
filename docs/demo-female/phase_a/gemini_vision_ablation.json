@@ -1,0 +1,60 @@
+{
+  "gemini-3-flash-preview_ZERO_HINT": {
+    "model": "gemini-3-flash-preview",
+    "seconds": 13.56,
+    "result": {
+      "observation": [
+        "Long, messy black hair with strands falling over the face.",
+        "Sharp, glowing blue eyes with prominent, thick eyelashes.",
+        "Slender face shape with a pointed chin and sharp jawline.",
+        "Wearing a high school uniform consisting of a dark blazer, white shirt, tie, and trousers.",
+        "Slender and tall body proportions with a flat chest.",
+        "Surrounded by blue electrical energy and geometric light patterns.",
+        "Setting is a classroom at night during rain."
+      ],
+      "inference": [
+        "Gender is likely male, following the 'bishounen' or 'pretty boy' aesthetic common in webtoons, indicated by the male school uniform (trousers) and flat chest despite feminine facial features.",
+        "Age is approximately 16 to 18 years old, based on the high school setting and uniform.",
+        "Personality is calm, analytical, and stoic, as evidenced by the composed dialogue even in a confrontation."
+      ],
+      "uncertainty": [
+        "The character's gender is highly androgynous, which could lead to misidentification without explicit confirmation.",
+        "Exact grade level within high school is not specified."
+      ],
+      "fragments": {
+        "voice_type": "Cool androgynous male",
+        "pitch_range": "Mid-low",
+        "timbre": "Clear, smooth, and slightly cold",
+        "vocal_characteristics": "Detached, sharp articulation, minimal breathiness",
+        "vocal_weight": "Light-medium",
+        "baseline_pace": "Steady and deliberate",
+        "intonation_and_manner": "Polite but distant (Hapsyo-che), downward inflections at sentence ends",
+        "language_and_pronunciation": "Standard Seoul Korean with precise, crisp consonants"
+      },
+      "conflicts": [
+        "Feminine facial features (long eyelashes, delicate jaw) vs. masculine attire (trousers, tie) and authoritative posture.",
+        "Youthful appearance vs. a very mature and formal way of speaking."
+      ]
+    }
+  },
+  "gemini-3.5-flash-lite_EXACT_ANALYZE": {
+    "model": "gemini-3.5-flash-lite",
+    "seconds": 4.59,
+    "result": {
+      "observation": "Han Seojin is depicted as a female high-school senior with dark, shoulder-length hair and striking blue eyes, wearing a standard school uniform jacket and tie. Across the panels, she manifests electrical energy around her hands and analyzes complex spatial structures with glowing geometric overlays. Her posture is consistently composed, standing with one hand in her pocket or confronting an imposing adult male visitor without backing down. Her dialogue shifts from initial internal confusion to analytical observation, defiance, and finally calm interrogation from a position of control.",
+      "inference": "Despite her youth as a high-school student, Seojin possesses an exceptionally composed, analytical, and unflappable personality. She does not panic when confronted with supernatural anomalies or threatening figures, preferring to assess situations logically and assert her autonomy. Her voice profile should reflect this sharp intellect, quiet composure, and steady self-assurance, avoiding overly theatrical aggression or teenage angst in favor of a cool, measured demeanor.",
+      "uncertainty": "It remains unclear how long she has possessed her abilities or what kind of social environment she comes from outside of school, which could subtly influence her baseline cautiousness versus her present bold assertiveness.",
+      "fragments": {
+        "voice_type": "cool and composed young female voice",
+        "pitch_range": "medium-low, steady and grounded",
+        "timbre": "clear, smooth, with a slightly detached resonance",
+        "vocal_characteristics": "crisp articulation, minimal emotional fluctuation, controlled breath support",
+        "vocal_weight": "moderate, carrying an understated quiet authority",
+        "baseline_pace": "measured and deliberate, allowing brief pauses for thought",
+        "intonation_and_manner": "flat to mildly inquisitive downward inflections, displaying calm defiance and rational inquiry",
+        "language_and_pronunciation": "standard Seoul Korean, polite yet unapologetically firm and direct"
+      },
+      "conflicts": []
+    }
+  }
+}

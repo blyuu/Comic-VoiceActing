@@ -1,0 +1,206 @@
+{
+  "version": "EXPRESSIVE-1-LM-ONLY-LORA-V3-AUTOQA",
+  "label": "Expressive 1 (LM-Only LoRA v3 + Auto-QA)",
+  "lines": {
+    "n01": {
+      "status": "ready",
+      "url": "./assets/audio_v3/n01.wav",
+      "speaker": "한서진",
+      "scene_emotion": "narration",
+      "lora_tag": "(male, neutral)",
+      "f0_hz": 115.7,
+      "ckpt": "V3_S400",
+      "scale": 0.85
+    },
+    "n05": {
+      "status": "ready",
+      "url": "./assets/audio_v3/n05.wav",
+      "speaker": "한서진",
+      "scene_emotion": "narration",
+      "lora_tag": "(male, neutral)",
+      "f0_hz": 110.3,
+      "ckpt": "V3_S400",
+      "scale": 0.85
+    },
+    "01-01": {
+      "status": "ready",
+      "url": "./assets/audio_v3/01-01.wav",
+      "speaker": "한서진",
+      "scene_emotion": "confused",
+      "lora_tag": "(male, sad)",
+      "f0_hz": 116.2,
+      "ckpt": "V3_S400",
+      "scale": 0.75
+    },
+    "n02": {
+      "status": "ready",
+      "url": "./assets/audio_v3/n02.wav",
+      "speaker": "한서진",
+      "scene_emotion": "narration",
+      "lora_tag": "(male, neutral)",
+      "f0_hz": 125.2,
+      "ckpt": "V3_S400",
+      "scale": 0.85
+    },
+    "02-01": {
+      "status": "ready",
+      "url": "./assets/audio_v3/02-01.wav",
+      "speaker": "한서진",
+      "scene_emotion": "surprised",
+      "lora_tag": "(male, sad)",
+      "f0_hz": 115.7,
+      "ckpt": "V3_S400",
+      "scale": 0.7
+    },
+    "04-01": {
+      "status": "ready",
+      "url": "./assets/audio_v3/04-01.wav",
+      "speaker": "백도현",
+      "scene_emotion": "confident",
+      "lora_tag": "(male, neutral)",
+      "f0_hz": 107.1,
+      "ckpt": "V3_S600",
+      "scale": 0.7
+    },
+    "05-01": {
+      "status": "ready",
+      "url": "./assets/audio_v3/05-01.wav",
+      "speaker": "한서진",
+      "scene_emotion": "wary",
+      "lora_tag": "(male, neutral)",
+      "f0_hz": 151.9,
+      "ckpt": "V3_S400",
+      "scale": 0.75
+    },
+    "06-01": {
+      "status": "ready",
+      "url": "./assets/audio_v3/06-01.wav",
+      "speaker": "백도현",
+      "scene_emotion": "controlled",
+      "lora_tag": "(male, neutral)",
+      "f0_hz": 88.1,
+      "ckpt": "V3_S600",
+      "scale": 0.7
+    },
+    "07-01": {
+      "status": "ready",
+      "url": "./assets/audio_v3/07-01.wav",
+      "speaker": "백도현",
+      "scene_emotion": "persuasive",
+      "lora_tag": "(male, neutral)",
+      "f0_hz": 110.6,
+      "ckpt": "V3_S600",
+      "scale": 0.7
+    },
+    "08-01": {
+      "status": "ready",
+      "url": "./assets/audio_v3/08-01.wav",
+      "speaker": "한서진",
+      "scene_emotion": "indifferent",
+      "lora_tag": "(male, neutral)",
+      "f0_hz": 144.1,
+      "ckpt": "V3_S400",
+      "scale": 0.8
+    },
+    "09-01": {
+      "status": "ready",
+      "url": "./assets/audio_v3/09-01.wav",
+      "speaker": "백도현",
+      "scene_emotion": "threatening",
+      "lora_tag": "(male, angry)",
+      "f0_hz": 130.1,
+      "ckpt": "V3_S600",
+      "scale": 0.7
+    },
+    "10-01": {
+      "status": "ready",
+      "url": "./assets/audio_v3/10-01.wav",
+      "speaker": "백도현",
+      "scene_emotion": "shocked",
+      "lora_tag": "(male, angry)",
+      "f0_hz": 125.3,
+      "ckpt": "V3_S600",
+      "scale": 0.7
+    },
+    "11-01": {
+      "status": "ready",
+      "url": "./assets/audio_v3/11-01.wav",
+      "speaker": "한서진",
+      "scene_emotion": "discovery",
+      "lora_tag": "(male, happy)",
+      "f0_hz": 131.9,
+      "ckpt": "V3_S600",
+      "scale": 0.5
+    },
+    "n03": {
+      "status": "ready",
+      "url": "./assets/audio_v3/n03.wav",
+      "speaker": "한서진",
+      "scene_emotion": "narration",
+      "lora_tag": "(male, neutral)",
+      "f0_hz": 105.7,
+      "ckpt": "V3_S400",
+      "scale": 0.85
+    },
+    "12-01": {
+      "status": "ready",
+      "url": "./assets/audio_v3/12-01.wav",
+      "speaker": "한서진",
+      "scene_emotion": "curious",
+      "lora_tag": "(male, happy)",
+      "f0_hz": 137.9,
+      "ckpt": "V3_S600",
+      "scale": 0.5
+    },
+    "13-01": {
+      "status": "ready",
+      "url": "./assets/audio_v3/13-01.wav",
+      "speaker": "백도현",
+      "scene_emotion": "panicked",
+      "lora_tag": "(male, angry)",
+      "f0_hz": 158.4,
+      "ckpt": "V3_S600",
+      "scale": 0.7
+    },
+    "14-01": {
+      "status": "ready",
+      "url": "./assets/audio_v3/14-01.wav",
+      "speaker": "한서진",
+      "scene_emotion": "cold",
+      "lora_tag": "(male, angry)",
+      "f0_hz": 125.5,
+      "ckpt": "V3_S400",
+      "scale": 0.8
+    },
+    "n04": {
+      "status": "ready",
+      "url": "./assets/audio_v3/n04.wav",
+      "speaker": "한서진",
+      "scene_emotion": "narration",
+      "lora_tag": "(male, neutral)",
+      "f0_hz": 112.1,
+      "ckpt": "V3_S400",
+      "scale": 0.85
+    },
+    "15-01": {
+      "status": "ready",
+      "url": "./assets/audio_v3/15-01.wav",
+      "speaker": "한서진",
+      "scene_emotion": "ominous",
+      "lora_tag": "(male, neutral)",
+      "f0_hz": 105.0,
+      "ckpt": "V3_S400",
+      "scale": 0.8
+    },
+    "15-02": {
+      "status": "ready",
+      "url": "./assets/audio_v3/15-02.wav",
+      "speaker": "한서진",
+      "scene_emotion": "ominous",
+      "lora_tag": "(male, angry)",
+      "f0_hz": 113.7,
+      "ckpt": "V3_S400",
+      "scale": 0.5
+    }
+  }
+}

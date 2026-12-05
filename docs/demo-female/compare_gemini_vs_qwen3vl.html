@@ -1,0 +1,156 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<title>규격 외 각성자 여성판 — Gemini 3.5 Flash Lite vs Qwen3-VL 4B (Expressive 1 직접 비교)</title>
+<style>
+  body { font-family:'Malgun Gothic',sans-serif; max-width:1440px; margin:24px auto; padding:0 16px; background:#0f172a; color:#e2e8f0; }
+  h1 { color:#38bdf8; margin-bottom:6px; }
+  .top { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:18px; }
+  .btn { background:#10b981; color:#052e16; font-weight:800; padding:10px 16px; border-radius:8px; text-decoration:none; }
+  .refs { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:18px; }
+  .rcard { background:#1e293b; border:1px solid #334155; border-radius:10px; padding:12px 16px; }
+  .rcard b { color:#54ddab; } .rcard audio { width:100%; margin-top:8px; height:32px; }
+  table { width:100%; border-collapse:collapse; background:#1e293b; border-radius:10px; overflow:hidden; }
+  th, td { border-bottom:1px solid #334155; padding:10px; text-align:left; vertical-align:middle; font-size:13px; }
+  th { background:#0b1220; color:#94a3b8; font-size:12px; }
+  tr.sj { background:#162033; }
+  .sub { color:#94a3b8; font-size:11px; margin-top:4px; }
+  code { background:#0f172a; color:#6ee7b7; padding:2px 5px; border-radius:4px; font-size:11px; }
+  .txt { font-weight:600; color:#f8fafc; }
+  audio { width:215px; height:34px; }
+  .ok { background:#14532d; color:#86efac; padding:2px 6px; border-radius:4px; font-weight:700; }
+  .warn { background:#78350f; color:#fde68a; padding:2px 6px; border-radius:4px; font-weight:700; }
+</style></head><body>
+<div class="top">
+  <div>
+    <h1>〈규격 외 각성자〉 여성판 — Gemini 3.5 Flash Lite vs Qwen3-VL 4B (+ Expressive 1)</h1>
+    <div class="sub">동일 5컷(01/05/08/11/14) · 동일 VoiceDesign + Expressive 1 (LM-Only LoRA v3) — VLM만 Qwen3-VL 4B → Gemini 3.5 Flash Lite 교체</div>
+  </div>
+  <a class="btn" href="./index.html">← 웹툰 리더로 돌아가기</a>
+</div>
+<div class="refs">
+  <div class="rcard"><b>NEW · Gemini 3.5 Flash Lite 한서진 기준 원음 (223.3 Hz · 3.44s)</b><br><span class="sub">A cool and composed young female voice, medium-low, steady and grounded, clear, smooth, with a slightly detached resonance, crisp articulation, minimal emotional fluctuation, controlled breath support, moderate, carrying an understated quiet authority, standard Seoul Korean, polite yet unapologetically firm and direct.</span><audio controls src="./assets/refs/seojin_gemini_v1_ref.wav"></audio></div>
+  <div class="rcard"><b>비교 · Qwen3-VL 4B 한서진 기준 원음 (266.7 Hz · 4.56s)</b><br><span class="sub">Female, young adult, mid to high pitch, slightly soft with nervousness or curiosity</span><audio controls src="./assets/refs/seojin_qwen3vl_ref.wav"></audio></div>
+</div>
+<table>
+  <thead><tr><th>컷</th><th>화자 & 감정</th><th>대사</th><th>원본 Qwen3 Base (무감정)</th><th>Qwen3-VL + Expressive 1</th><th>Gemini 3.5 Flash Lite + Expressive 1 (NEW)</th></tr></thead>
+  <tbody>
+    <tr class="sj">
+      <td><b>01-01</b><br><span class="sub">01컷</span></td>
+      <td><b>한서진</b><br><span class="sub">confused → <code>(female, sad)</code></span></td>
+      <td class="txt">"대체… 내 몸에 무슨 일이 일어난 거지?"</td>
+      <td><audio controls src="./assets/audio_orig/01-01.wav"></audio><div class="sub">F0: 266.7 Hz · 4.56s</div></td>
+      <td><audio controls src="./assets/audio_qwen3vl_v3/01-01.wav"></audio><div class="sub">F0: 241.2 Hz · 3.36s</div></td>
+      <td><audio controls src="./assets/audio_gemini_v3/01-01.wav"></audio><div class="sub">F0: <b>242.4 Hz</b> · 3.36s · 1회 · <span class="ok">PASS</span></div></td>
+    </tr>
+    <tr class="sj">
+      <td><b>02-01</b><br><span class="sub">02컷</span></td>
+      <td><b>한서진</b><br><span class="sub">surprised → <code>(female, sad)</code></span></td>
+      <td class="txt">"내가 한 건가?"</td>
+      <td><audio controls src="./assets/audio_orig/02-01.wav"></audio><div class="sub">F0: 217.2 Hz · 1.52s</div></td>
+      <td><audio controls src="./assets/audio_qwen3vl_v3/02-01.wav"></audio><div class="sub">F0: 313.7 Hz · 1.0s</div></td>
+      <td><audio controls src="./assets/audio_gemini_v3/02-01.wav"></audio><div class="sub">F0: <b>276.7 Hz</b> · 1.94s · 3회 · <span class="ok">PASS</span></div></td>
+    </tr>
+    <tr>
+      <td><b>04-01</b><br><span class="sub">04컷</span></td>
+      <td><b>백도현</b><br><span class="sub">confident → <code>(male, neutral)</code></span></td>
+      <td class="txt">"드디어 찾았군."</td>
+      <td><audio controls src="./assets/audio_orig/04-01.wav"></audio><div class="sub">F0: 80.0 Hz · 2.08s</div></td>
+      <td><audio controls src="./assets/audio_qwen3vl_v3/04-01.wav"></audio><div class="sub">F0: 107.1 Hz · 1.19s</div></td>
+      <td><audio controls src="./assets/audio_gemini_v3/04-01.wav"></audio><div class="sub">F0: <b>107.1 Hz</b> · 1.19s · 1회 · <span class="ok">PASS</span></div></td>
+    </tr>
+    <tr class="sj">
+      <td><b>05-01</b><br><span class="sub">05컷</span></td>
+      <td><b>한서진</b><br><span class="sub">wary → <code>(female, neutral)</code></span></td>
+      <td class="txt">"누구십니까?"</td>
+      <td><audio controls src="./assets/audio_orig/05-01.wav"></audio><div class="sub">F0: 247.4 Hz · 1.28s</div></td>
+      <td><audio controls src="./assets/audio_qwen3vl_v3/05-01.wav"></audio><div class="sub">F0: 274.3 Hz · 1.01s</div></td>
+      <td><audio controls src="./assets/audio_gemini_v3/05-01.wav"></audio><div class="sub">F0: <b>223.8 Hz</b> · 0.92s · 1회 · <span class="ok">PASS</span></div></td>
+    </tr>
+    <tr>
+      <td><b>06-01</b><br><span class="sub">06컷</span></td>
+      <td><b>백도현</b><br><span class="sub">controlled → <code>(male, neutral)</code></span></td>
+      <td class="txt">"나는 너 같은 사람들을 모으고 있다. 세상이 감당하지 못하는 힘을 가진 사람들."</td>
+      <td><audio controls src="./assets/audio_orig/06-01.wav"></audio><div class="sub">F0: 85.1 Hz · 6.4s</div></td>
+      <td><audio controls src="./assets/audio_qwen3vl_v3/06-01.wav"></audio><div class="sub">F0: 88.1 Hz · 5.22s</div></td>
+      <td><audio controls src="./assets/audio_gemini_v3/06-01.wav"></audio><div class="sub">F0: <b>88.1 Hz</b> · 5.22s · 1회 · <span class="ok">PASS</span></div></td>
+    </tr>
+    <tr>
+      <td><b>07-01</b><br><span class="sub">07컷</span></td>
+      <td><b>백도현</b><br><span class="sub">persuasive → <code>(male, neutral)</code></span></td>
+      <td class="txt">"우리 조직에 들어와라. 네가 가진 힘의 정체를 알려주지."</td>
+      <td><audio controls src="./assets/audio_orig/07-01.wav"></audio><div class="sub">F0: 85.9 Hz · 5.2s</div></td>
+      <td><audio controls src="./assets/audio_qwen3vl_v3/07-01.wav"></audio><div class="sub">F0: 110.6 Hz · 4.43s</div></td>
+      <td><audio controls src="./assets/audio_gemini_v3/07-01.wav"></audio><div class="sub">F0: <b>110.6 Hz</b> · 4.43s · 1회 · <span class="ok">PASS</span></div></td>
+    </tr>
+    <tr class="sj">
+      <td><b>08-01</b><br><span class="sub">08컷</span></td>
+      <td><b>한서진</b><br><span class="sub">indifferent → <code>(female, neutral)</code></span></td>
+      <td class="txt">"싫다면요?"</td>
+      <td><audio controls src="./assets/audio_orig/08-01.wav"></audio><div class="sub">F0: 275.9 Hz · 1.2s</div></td>
+      <td><audio controls src="./assets/audio_qwen3vl_v3/08-01.wav"></audio><div class="sub">F0: 285.7 Hz · 0.92s</div></td>
+      <td><audio controls src="./assets/audio_gemini_v3/08-01.wav"></audio><div class="sub">F0: <b>256.7 Hz</b> · 1.0s · 1회 · <span class="ok">PASS</span></div></td>
+    </tr>
+    <tr>
+      <td><b>09-01</b><br><span class="sub">09컷</span></td>
+      <td><b>백도현</b><br><span class="sub">threatening → <code>(male, angry)</code></span></td>
+      <td class="txt">"선택권이 있다고 생각하나?"</td>
+      <td><audio controls src="./assets/audio_orig/09-01.wav"></audio><div class="sub">F0: 105.3 Hz · 2.88s</div></td>
+      <td><audio controls src="./assets/audio_qwen3vl_v3/09-01.wav"></audio><div class="sub">F0: 130.1 Hz · 2.38s</div></td>
+      <td><audio controls src="./assets/audio_gemini_v3/09-01.wav"></audio><div class="sub">F0: <b>130.1 Hz</b> · 2.38s · 1회 · <span class="ok">PASS</span></div></td>
+    </tr>
+    <tr>
+      <td><b>10-01</b><br><span class="sub">10컷</span></td>
+      <td><b>백도현</b><br><span class="sub">shocked → <code>(male, angry)</code></span></td>
+      <td class="txt">"뭐지? 내 중력이 통하지 않아?"</td>
+      <td><audio controls src="./assets/audio_orig/10-01.wav"></audio><div class="sub">F0: 86.6 Hz · 3.36s</div></td>
+      <td><audio controls src="./assets/audio_qwen3vl_v3/10-01.wav"></audio><div class="sub">F0: 125.3 Hz · 2.49s</div></td>
+      <td><audio controls src="./assets/audio_gemini_v3/10-01.wav"></audio><div class="sub">F0: <b>125.3 Hz</b> · 2.49s · 1회 · <span class="ok">PASS</span></div></td>
+    </tr>
+    <tr class="sj">
+      <td><b>11-01</b><br><span class="sub">11컷</span></td>
+      <td><b>한서진</b><br><span class="sub">discovery → <code>(female, happy)</code></span></td>
+      <td class="txt">"힘의 방향과 구조가… 전부 보여."</td>
+      <td><audio controls src="./assets/audio_orig/11-01.wav"></audio><div class="sub">F0: 223.3 Hz · 3.52s</div></td>
+      <td><audio controls src="./assets/audio_qwen3vl_v3/11-01.wav"></audio><div class="sub">F0: 298.1 Hz · 2.93s</div></td>
+      <td><audio controls src="./assets/audio_gemini_v3/11-01.wav"></audio><div class="sub">F0: <b>233.0 Hz</b> · 3.2s · 1회 · <span class="ok">PASS</span></div></td>
+    </tr>
+    <tr class="sj">
+      <td><b>12-01</b><br><span class="sub">12컷</span></td>
+      <td><b>한서진</b><br><span class="sub">curious → <code>(female, happy)</code></span></td>
+      <td class="txt">"이런 식으로 사용하는 건가?"</td>
+      <td><audio controls src="./assets/audio_orig/12-01.wav"></audio><div class="sub">F0: 260.9 Hz · 1.68s</div></td>
+      <td><audio controls src="./assets/audio_qwen3vl_v3/12-01.wav"></audio><div class="sub">F0: 263.7 Hz · 1.76s</div></td>
+      <td><audio controls src="./assets/audio_gemini_v3/12-01.wav"></audio><div class="sub">F0: <b>252.6 Hz</b> · 1.72s · 1회 · <span class="ok">PASS</span></div></td>
+    </tr>
+    <tr>
+      <td><b>13-01</b><br><span class="sub">13컷</span></td>
+      <td><b>백도현</b><br><span class="sub">panicked → <code>(male, angry)</code></span></td>
+      <td class="txt">"말도 안 돼… 내 능력을 복제했다고?"</td>
+      <td><audio controls src="./assets/audio_orig/13-01.wav"></audio><div class="sub">F0: 85.4 Hz · 3.44s</div></td>
+      <td><audio controls src="./assets/audio_qwen3vl_v3/13-01.wav"></audio><div class="sub">F0: 158.4 Hz · 2.82s</div></td>
+      <td><audio controls src="./assets/audio_gemini_v3/13-01.wav"></audio><div class="sub">F0: <b>158.4 Hz</b> · 2.82s · 2회 · <span class="ok">PASS</span></div></td>
+    </tr>
+    <tr class="sj">
+      <td><b>14-01</b><br><span class="sub">14컷</span></td>
+      <td><b>한서진</b><br><span class="sub">cold → <code>(female, angry)</code></span></td>
+      <td class="txt">"이제 제가 질문해도 되겠습니까?"</td>
+      <td><audio controls src="./assets/audio_orig/14-01.wav"></audio><div class="sub">F0: 240.0 Hz · 2.56s</div></td>
+      <td><audio controls src="./assets/audio_qwen3vl_v3/14-01.wav"></audio><div class="sub">F0: 307.7 Hz · 2.81s</div></td>
+      <td><audio controls src="./assets/audio_gemini_v3/14-01.wav"></audio><div class="sub">F0: <b>254.0 Hz</b> · 2.83s · 1회 · <span class="ok">PASS</span></div></td>
+    </tr>
+    <tr class="sj">
+      <td><b>15-01</b><br><span class="sub">15컷-1</span></td>
+      <td><b>한서진</b><br><span class="sub">ominous → <code>(female, neutral)</code></span></td>
+      <td class="txt">"당신이 모았다는 초능력자들."</td>
+      <td><audio controls src="./assets/audio_orig/15-01.wav"></audio><div class="sub">F0: 255.3 Hz · 3.04s</div></td>
+      <td><audio controls src="./assets/audio_qwen3vl_v3/15-01.wav"></audio><div class="sub">F0: 272.7 Hz · 2.03s</div></td>
+      <td><audio controls src="./assets/audio_gemini_v3/15-01.wav"></audio><div class="sub">F0: <b>269.7 Hz</b> · 1.92s · 1회 · <span class="ok">PASS</span></div></td>
+    </tr>
+    <tr class="sj">
+      <td><b>15-02</b><br><span class="sub">15컷-2</span></td>
+      <td><b>한서진</b><br><span class="sub">ominous → <code>(female, angry)</code></span></td>
+      <td class="txt">"전부 얼마나 강하죠?"</td>
+      <td><audio controls src="./assets/audio_orig/15-02.wav"></audio><div class="sub">F0: 230.8 Hz · 1.6s</div></td>
+      <td><audio controls src="./assets/audio_qwen3vl_v3/15-02.wav"></audio><div class="sub">F0: 265.2 Hz · 1.49s</div></td>
+      <td><audio controls src="./assets/audio_gemini_v3/15-02.wav"></audio><div class="sub">F0: <b>234.1 Hz</b> · 1.44s · 1회 · <span class="ok">PASS</span></div></td>
+    </tr></tbody>
+</table></body></html>

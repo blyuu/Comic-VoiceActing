@@ -1,0 +1,112 @@
+[train] step 0: loss/diff: 0.741443, loss/stop: 0.000037, lr: 0.000002, epoch: 0.000000, grad_norm: 0.233798
+[val] step 0: loss/total: 0.973544, loss/diff: 0.805492, loss/stop: 0.168052, log interval: 9.34s
+[Audio] Starting audio generation for 2 samples at step 0
+[Audio] Loaded reference audio for sample 0: duration=3.70s
+[Audio] Generating sample 0 with text: '(female, neutral) 또 미스 김인가, 전화를 받아야겠지....'
+[Audio] Generated audio for sample 0: duration=2.40s
+[Audio] Created mel spectrogram figure for sample 0
+[Audio] Loaded reference audio for sample 1: duration=3.72s
+[Audio] Generating sample 1 with text: '(female, happy) 나의 여인 그리고 나의 성인!...'
+[Audio] Generated audio for sample 1: duration=2.56s
+[Audio] Created mel spectrogram figure for sample 1
+[train] step 0: loss/diff: 0.826437, loss/stop: 0.018971, lr: 0.000003, epoch: 0.000000, grad_norm: 0.233442
+[val] step 0: loss/total: 1.057211, loss/diff: 0.832429, loss/stop: 0.224782, log interval: 4.82s
+[Audio] Starting audio generation for 2 samples at step 0
+[Audio] Loaded reference audio for sample 0: duration=3.70s
+[Audio] Generating sample 0 with text: '(female, neutral) 또 미스 김인가, 전화를 받아야겠지....'
+[Audio] Generated audio for sample 0: duration=1.92s
+[Audio] Created mel spectrogram figure for sample 0
+[Audio] Loaded reference audio for sample 1: duration=3.72s
+[Audio] Generating sample 1 with text: '(female, happy) 나의 여인 그리고 나의 성인!...'
+[Audio] Generated audio for sample 1: duration=2.56s
+[Audio] Created mel spectrogram figure for sample 1
+[train] step 10: loss/diff: 0.782911, loss/stop: 0.000039, lr: 0.000020, epoch: 0.034715, grad_norm: 0.189448, log interval: 50.21s
+[train] step 20: loss/diff: 0.810921, loss/stop: 0.350300, lr: 0.000037, epoch: 0.069429, grad_norm: 0.239350, log interval: 33.93s
+[train] step 30: loss/diff: 0.786436, loss/stop: 0.307875, lr: 0.000053, epoch: 0.104144, grad_norm: 0.257036, log interval: 33.92s
+[train] step 40: loss/diff: 0.862420, loss/stop: 0.533727, lr: 0.000070, epoch: 0.138859, grad_norm: 0.296971, log interval: 33.84s
+[train] step 50: loss/diff: 0.790807, loss/stop: 0.061649, lr: 0.000087, epoch: 0.173573, grad_norm: 0.121585, log interval: 33.00s
+[train] step 60: loss/diff: 0.913521, loss/stop: 0.008264, lr: 0.000100, epoch: 0.208288, grad_norm: 0.167935, log interval: 33.14s
+[train] step 70: loss/diff: 0.815720, loss/stop: 0.001989, lr: 0.000100, epoch: 0.243003, grad_norm: 0.150432, log interval: 33.70s
+[train] step 80: loss/diff: 0.811678, loss/stop: 0.005044, lr: 0.000100, epoch: 0.277718, grad_norm: 0.148457, log interval: 32.61s
+[train] step 90: loss/diff: 0.883141, loss/stop: 0.009797, lr: 0.000099, epoch: 0.312432, grad_norm: 0.077228, log interval: 33.04s
+[train] step 100: loss/diff: 0.827777, loss/stop: 0.003959, lr: 0.000099, epoch: 0.347147, grad_norm: 0.113980, log interval: 33.30s
+[train] step 110: loss/diff: 0.756331, loss/stop: 0.088919, lr: 0.000098, epoch: 0.381862, grad_norm: 0.086858, log interval: 32.77s
+[train] step 120: loss/diff: 0.881075, loss/stop: 0.005558, lr: 0.000097, epoch: 0.416576, grad_norm: 0.052462, log interval: 33.59s
+[train] step 130: loss/diff: 0.844131, loss/stop: 0.001391, lr: 0.000096, epoch: 0.451291, grad_norm: 0.071158, log interval: 33.49s
+[train] step 140: loss/diff: 0.667781, loss/stop: 0.032216, lr: 0.000094, epoch: 0.486006, grad_norm: 0.054464, log interval: 32.57s
+[train] step 150: loss/diff: 0.945585, loss/stop: 0.028153, lr: 0.000093, epoch: 0.520720, grad_norm: 0.071404, log interval: 33.36s
+[train] step 160: loss/diff: 0.822189, loss/stop: 0.001664, lr: 0.000091, epoch: 0.555435, grad_norm: 0.031138, log interval: 33.21s
+[train] step 170: loss/diff: 0.818381, loss/stop: 0.021200, lr: 0.000090, epoch: 0.590150, grad_norm: 0.034727, log interval: 34.12s
+[train] step 180: loss/diff: 0.751488, loss/stop: 0.044951, lr: 0.000088, epoch: 0.624864, grad_norm: 0.059474, log interval: 33.96s
+[train] step 190: loss/diff: 0.745505, loss/stop: 0.000863, lr: 0.000086, epoch: 0.659579, grad_norm: 0.065749, log interval: 32.71s
+[train] step 200: loss/diff: 0.841833, loss/stop: 0.028781, lr: 0.000084, epoch: 0.694294, grad_norm: 0.030744, log interval: 34.70s
+[val] step 200: loss/total: 0.807884, loss/diff: 0.803506, loss/stop: 0.004378, log interval: 2.58s
+[Audio] Starting audio generation for 2 samples at step 200
+[Audio] Loaded reference audio for sample 0: duration=3.70s
+[Audio] Generating sample 0 with text: '(female, neutral) 또 미스 김인가, 전화를 받아야겠지....'
+[Audio] Generated audio for sample 0: duration=1.76s
+[Audio] Created mel spectrogram figure for sample 0
+[Audio] Loaded reference audio for sample 1: duration=3.72s
+[Audio] Generating sample 1 with text: '(female, happy) 나의 여인 그리고 나의 성인!...'
+[Audio] Generated audio for sample 1: duration=2.72s
+[Audio] Created mel spectrogram figure for sample 1
+[train] step 210: loss/diff: 0.694587, loss/stop: 0.018495, lr: 0.000082, epoch: 0.729008, grad_norm: 0.041000, log interval: 40.77s
+[train] step 220: loss/diff: 0.852089, loss/stop: 0.000450, lr: 0.000079, epoch: 0.763723, grad_norm: 0.040183, log interval: 33.76s
+[train] step 230: loss/diff: 0.775232, loss/stop: 0.083213, lr: 0.000077, epoch: 0.798438, grad_norm: 0.060582, log interval: 32.91s
+[train] step 240: loss/diff: 0.785857, loss/stop: 0.005279, lr: 0.000074, epoch: 0.833153, grad_norm: 0.046452, log interval: 34.13s
+[train] step 250: loss/diff: 0.708780, loss/stop: 0.029244, lr: 0.000072, epoch: 0.867867, grad_norm: 0.044853, log interval: 33.51s
+[train] step 260: loss/diff: 0.861559, loss/stop: 0.000585, lr: 0.000069, epoch: 0.902582, grad_norm: 0.055523, log interval: 33.59s
+[train] step 270: loss/diff: 0.736040, loss/stop: 0.002112, lr: 0.000067, epoch: 0.937297, grad_norm: 0.189272, log interval: 33.29s
+[train] step 280: loss/diff: 0.819878, loss/stop: 0.001631, lr: 0.000064, epoch: 0.972011, grad_norm: 0.041805, log interval: 33.27s
+[train] step 290: loss/diff: 0.730478, loss/stop: 0.026685, lr: 0.000061, epoch: 1.006726, grad_norm: 0.038197, log interval: 33.73s
+[train] step 300: loss/diff: 0.804891, loss/stop: 0.001848, lr: 0.000058, epoch: 1.041441, grad_norm: 0.031249, log interval: 32.85s
+[train] step 310: loss/diff: 0.811587, loss/stop: 0.001053, lr: 0.000055, epoch: 1.076155, grad_norm: 0.094526, log interval: 32.39s
+[train] step 320: loss/diff: 0.790282, loss/stop: 0.001007, lr: 0.000052, epoch: 1.110870, grad_norm: 0.064413, log interval: 33.35s
+[train] step 330: loss/diff: 0.853916, loss/stop: 0.000244, lr: 0.000049, epoch: 1.145585, grad_norm: 0.048674, log interval: 33.31s
+[train] step 340: loss/diff: 0.754029, loss/stop: 0.010464, lr: 0.000047, epoch: 1.180299, grad_norm: 0.050457, log interval: 33.42s
+[train] step 350: loss/diff: 0.888718, loss/stop: 0.000430, lr: 0.000044, epoch: 1.215014, grad_norm: 0.051743, log interval: 34.62s
+[train] step 360: loss/diff: 0.765417, loss/stop: 0.003088, lr: 0.000041, epoch: 1.249729, grad_norm: 0.060465, log interval: 33.98s
+[train] step 370: loss/diff: 0.863402, loss/stop: 0.000480, lr: 0.000038, epoch: 1.284443, grad_norm: 0.046667, log interval: 33.66s
+[train] step 380: loss/diff: 0.794103, loss/stop: 0.000938, lr: 0.000035, epoch: 1.319158, grad_norm: 0.038231, log interval: 33.43s
+[train] step 390: loss/diff: 0.726018, loss/stop: 0.056010, lr: 0.000032, epoch: 1.353873, grad_norm: 0.073658, log interval: 33.32s
+[train] step 400: loss/diff: 0.909193, loss/stop: 0.002618, lr: 0.000030, epoch: 1.388588, grad_norm: 0.041094, log interval: 33.52s
+[val] step 400: loss/total: 0.804891, loss/diff: 0.788358, loss/stop: 0.016533, log interval: 2.67s
+[Audio] Starting audio generation for 2 samples at step 400
+[Audio] Loaded reference audio for sample 0: duration=3.70s
+[Audio] Generating sample 0 with text: '(female, neutral) 또 미스 김인가, 전화를 받아야겠지....'
+[Audio] Generated audio for sample 0: duration=1.92s
+[Audio] Created mel spectrogram figure for sample 0
+[Audio] Loaded reference audio for sample 1: duration=3.72s
+[Audio] Generating sample 1 with text: '(female, happy) 나의 여인 그리고 나의 성인!...'
+[Audio] Generated audio for sample 1: duration=2.56s
+[Audio] Created mel spectrogram figure for sample 1
+[train] step 410: loss/diff: 0.860241, loss/stop: 0.000466, lr: 0.000027, epoch: 1.423302, grad_norm: 0.074302, log interval: 42.48s
+[train] step 420: loss/diff: 0.724177, loss/stop: 0.004938, lr: 0.000024, epoch: 1.458017, grad_norm: 0.060732, log interval: 33.82s
+[train] step 430: loss/diff: 0.780221, loss/stop: 0.000233, lr: 0.000022, epoch: 1.492732, grad_norm: 0.092810, log interval: 34.13s
+[train] step 440: loss/diff: 0.827432, loss/stop: 0.000637, lr: 0.000020, epoch: 1.527446, grad_norm: 0.047523, log interval: 33.22s
+[train] step 450: loss/diff: 0.813759, loss/stop: 0.001988, lr: 0.000017, epoch: 1.562161, grad_norm: 0.047016, log interval: 33.65s
+[train] step 460: loss/diff: 0.839865, loss/stop: 0.024592, lr: 0.000015, epoch: 1.596876, grad_norm: 0.073728, log interval: 33.96s
+[train] step 470: loss/diff: 0.826469, loss/stop: 0.014626, lr: 0.000013, epoch: 1.631590, grad_norm: 0.051826, log interval: 33.68s
+[train] step 480: loss/diff: 0.809053, loss/stop: 0.001363, lr: 0.000011, epoch: 1.666305, grad_norm: 0.064024, log interval: 33.43s
+[train] step 490: loss/diff: 0.835770, loss/stop: 0.005859, lr: 0.000010, epoch: 1.701020, grad_norm: 0.035262, log interval: 33.56s
+[train] step 500: loss/diff: 0.817225, loss/stop: 0.001303, lr: 0.000008, epoch: 1.735734, grad_norm: 0.051203, log interval: 33.06s
+[train] step 510: loss/diff: 0.920665, loss/stop: 0.008866, lr: 0.000006, epoch: 1.770449, grad_norm: 0.047564, log interval: 33.75s
+[train] step 520: loss/diff: 0.772014, loss/stop: 0.002895, lr: 0.000005, epoch: 1.805164, grad_norm: 0.050928, log interval: 33.25s
+[train] step 530: loss/diff: 0.905030, loss/stop: 0.048530, lr: 0.000004, epoch: 1.839878, grad_norm: 0.086840, log interval: 32.95s
+[train] step 540: loss/diff: 0.742245, loss/stop: 0.000181, lr: 0.000003, epoch: 1.874593, grad_norm: 0.050206, log interval: 32.59s
+[train] step 550: loss/diff: 0.789637, loss/stop: 0.020857, lr: 0.000002, epoch: 1.909308, grad_norm: 0.060362, log interval: 33.24s
+[train] step 560: loss/diff: 0.832590, loss/stop: 0.031294, lr: 0.000001, epoch: 1.944023, grad_norm: 0.041324, log interval: 33.63s
+[train] step 570: loss/diff: 0.719330, loss/stop: 0.001365, lr: 0.000001, epoch: 1.978737, grad_norm: 0.057543, log interval: 34.07s
+[train] step 580: loss/diff: 0.716410, loss/stop: 0.001841, lr: 0.000000, epoch: 2.013452, grad_norm: 0.051623, log interval: 34.08s
+[train] step 590: loss/diff: 0.928469, loss/stop: 0.000507, lr: 0.000000, epoch: 2.048167, grad_norm: 0.069287, log interval: 33.12s
+[train] step 599: loss/diff: 0.749975, loss/stop: 0.028848, lr: 0.000000, epoch: 2.079410, grad_norm: 0.054482, log interval: 29.23s
+[val] step 599: loss/total: 0.801790, loss/diff: 0.784845, loss/stop: 0.016945, log interval: 2.68s
+[Audio] Starting audio generation for 2 samples at step 599
+[Audio] Loaded reference audio for sample 0: duration=3.70s
+[Audio] Generating sample 0 with text: '(female, neutral) 또 미스 김인가, 전화를 받아야겠지....'
+[Audio] Generated audio for sample 0: duration=1.76s
+[Audio] Created mel spectrogram figure for sample 0
+[Audio] Loaded reference audio for sample 1: duration=3.72s
+[Audio] Generating sample 1 with text: '(female, happy) 나의 여인 그리고 나의 성인!...'
+[Audio] Generated audio for sample 1: duration=2.56s
+[Audio] Created mel spectrogram figure for sample 1

@@ -1,0 +1,16 @@
+# Core audio, image & numerical utilities
+numpy>=1.24
+scipy>=1.11
+soundfile>=0.12
+librosa>=0.10
+Pillow>=10.0
+
+# Deep learning (install CUDA-matched PyTorch first: https://pytorch.org)
+torch>=2.3
+torchaudio>=2.3
+transformers>=4.46
+safetensors>=0.4
+
+# Model-specific packages (recommended in isolated envs if versions conflict)
+# Stage 2 (Phase A): pip install qwen-tts
+# Stage 3 (Phase B): git clone https://github.com/OpenBMB/VoxCPM && pip install -e VoxCPM
