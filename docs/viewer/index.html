@@ -1058,16 +1058,11 @@
         <a class="nv-back-paper" href="../index.html">← Research</a>
         <div class="nv-ep-crumb">
           <span class="nv-series-name">규격 외 각성자</span>
-          <span class="nv-ep-sub" id="headerEpLabel">1화 · 남성판 (20대사)</span>
+          <span class="nv-ep-sub" id="headerEpLabel">1화 · 20대사</span>
         </div>
       </div>
 
       <div class="nv-right">
-        <div class="nv-ep-tabs" role="tablist" aria-label="에피소드 버전 선택">
-          <button type="button" class="nv-ep-tab active" data-ep="male" role="tab" aria-selected="true">남성판</button>
-          <button type="button" class="nv-ep-tab" data-ep="female" role="tab" aria-selected="false">여성판</button>
-        </div>
-
         <select id="modelSelect" class="nv-model-select" aria-label="더빙 모델 선택"></select>
 
         <button type="button" id="autoDubBtn" class="nv-dub-toggle" aria-pressed="false" title="스크롤에 맞춰 자동 더빙 재생">
@@ -1130,8 +1125,7 @@
         </div>
         <div class="nv-action-btns">
           <button type="button" class="nv-btn-outline" id="toggleTranscriptBtn">대사 모아보기</button>
-          <button type="button" class="nv-btn-green" id="switchOtherEpBtn">여성판 감상하기 ▶</button>
-          <a class="nv-btn-outline" href="../index.html">← 연구 페이지</a>
+          <a class="nv-btn-green" href="../index.html">← 연구 페이지로 돌아가기</a>
         </div>
       </div>
 
@@ -1152,34 +1146,10 @@
         </div>
         <p class="nv-author-text">
           본 웹툰 <b>《규격 외 각성자》</b>는 저작권 이슈 없이 AI 자동 더빙 파이프라인의 전 구간을 공개 검증하기 위해 직접 제작한 오리지널 테스트 작품입니다.
-          상단 모델 선택기에서 최종 <code>LM-Only LoRA</code>와 기존 베이스라인(남성 <code>v4.2</code> / 여성 <code>Qwen3 Base</code> · <code>Qwen3-VL 16kHz</code>)을 전환하며
+          상단 모델 선택기에서 최종 <code>LM-Only LoRA</code>와 기존 베이스라인(<code>v4.2</code>)을 전환하며
           <b>09컷(협박)</b>, <b>14컷(냉소)</b>, <b>15컷(도발)</b> 대사를 비교해 보시면 감정 연기와 음질 차이를 가장 선명하게 확인하실 수 있습니다.
           (백도현 <code>13-01</code>의 짧은 발화 단축 한계와 내레이션·일상 대화 분리 개선은 후속 <code>LoRA v5</code>에서 보완 중입니다.)
         </p>
-      </div>
-
-      <!-- Bottom Episode Switcher (Naver Webtoon 회차 목록) -->
-      <div class="nv-card">
-        <div class="nv-ep-list-title">
-          회차 · 버전 선택
-          <span>같은 1화 스토리 · 남/여 주인공 교차 검증</span>
-        </div>
-        <div class="nv-ep-grid">
-          <button type="button" class="nv-ep-card active" data-ep-card="male">
-            <img src="../demo-male/assets/panels/14.jpg" alt="남성판 썸네일" />
-            <div class="nv-ep-card-body">
-              <strong>1화 · 규격 외 각성자 (남성판)</strong>
-              <span>한서진(남) · 백도현(남) · 총 20대사 (내레이션 5 포함)<br />LM-Only LoRA Final vs v4.2 Baseline</span>
-            </div>
-          </button>
-          <button type="button" class="nv-ep-card" data-ep-card="female">
-            <img src="../demo-female/assets/panels/01-female.png" alt="여성판 썸네일" />
-            <div class="nv-ep-card-body">
-              <strong>1화 · 규격 외 각성자 (여성판)</strong>
-              <span>한서진(여) · 백도현(남) · 총 15대사<br />Gemini 24kHz + LoRA vs Qwen3-VL 16kHz vs Base</span>
-            </div>
-          </button>
-        </div>
       </div>
     </section>
   </main>
@@ -1305,8 +1275,8 @@
       const EPISODES = {
         male: {
           key: 'male',
-          headerLabel: '1화 · 남성판 (20대사)',
-          badge: '1화 · 남성판',
+          headerLabel: '1화 · 20대사',
+          badge: '1화 · AI 더빙',
           thumb: '../demo-male/assets/panels/14.jpg',
           subline: '<strong>김준수 (Original AI Test Webtoon)</strong> · 액션 · 판타지 · 총 20대사 (내레이션 5 + 대사 15)',
           postCount: '남성판 20대사 · 20컷',
@@ -1549,7 +1519,7 @@
         els.bannerBadge.textContent = ep.badge;
         els.bannerSubline.innerHTML = ep.subline;
         els.postMetaCount.textContent = ep.postCount;
-        els.switchOtherEpBtn.textContent = ep.switchLabel;
+        if (els.switchOtherEpBtn) els.switchOtherEpBtn.textContent = ep.switchLabel;
 
         document.querySelectorAll('.nv-ep-tab').forEach(btn => {
           const isAct = btn.dataset.ep === currentEpKey;
@@ -1763,7 +1733,7 @@
         });
       });
 
-      els.switchOtherEpBtn.addEventListener('click', () => {
+      els.switchOtherEpBtn?.addEventListener('click', () => {
         renderEpisode(getEp().otherKey);
         window.scrollTo({ top: 0, behavior: 'smooth' });
       });
@@ -1854,9 +1824,7 @@
       /* ===============================================================
          INIT
       =============================================================== */
-      const params = new URLSearchParams(window.location.search);
-      const initialEp = params.get('ep') === 'female' ? 'female' : 'male';
-      renderEpisode(initialEp, false);
+      renderEpisode('male', false);
     })();
   </script>
 </body>

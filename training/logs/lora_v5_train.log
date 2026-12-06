@@ -1,0 +1,1054 @@
+/usr/local/lib/python3.13/dist-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+Detected architecture: voxcpm2 -> VoxCPM2Model
+/usr/local/lib/python3.13/dist-packages/torch/nn/utils/weight_norm.py:145: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+Loading AudioVAE from pytorch: /content/models/VoxCPM2/audiovae.pth
+Running on device: cuda, dtype: bfloat16
+Loading model from safetensors: /content/models/VoxCPM2/model.safetensors
+Generating train split: 0 examples [00:00, ? examples/s]Generating train split: 9596 examples [00:00, 296437.77 examples/s]
+Generating validation split: 0 examples [00:00, ? examples/s]Generating validation split: 879 examples [00:00, 174086.00 examples/s]
+Preparing audio metadata (num_proc=2):   0%|          | 0/9596 [00:00<?, ? examples/s]Preparing audio metadata (num_proc=2):   2%|▏         | 225/9596 [00:00<00:06, 1534.00 examples/s]Preparing audio metadata (num_proc=2):  18%|█▊        | 1727/9596 [00:00<00:01, 6584.96 examples/s]Preparing audio metadata (num_proc=2):  26%|██▌       | 2491/9596 [00:00<00:01, 6959.07 examples/s]Preparing audio metadata (num_proc=2):  37%|███▋      | 3511/9596 [00:00<00:00, 8048.81 examples/s]Preparing audio metadata (num_proc=2):  49%|████▉     | 4706/9596 [00:00<00:00, 9315.76 examples/s]Preparing audio metadata (num_proc=2):  61%|██████    | 5847/9596 [00:00<00:00, 9979.51 examples/s]Preparing audio metadata (num_proc=2):  74%|███████▎  | 7062/9596 [00:00<00:00, 9218.38 examples/s]Preparing audio metadata (num_proc=2):  84%|████████▍ | 8043/9596 [00:00<00:00, 9351.63 examples/s]Preparing audio metadata (num_proc=2):  98%|█████████▊| 9424/9596 [00:01<00:00, 9662.20 examples/s]Preparing audio metadata (num_proc=2): 100%|██████████| 9596/9596 [00:01<00:00, 7772.38 examples/s]
+Preparing audio metadata (num_proc=2):   0%|          | 0/879 [00:00<?, ? examples/s]Preparing audio metadata (num_proc=2):  27%|██▋       | 233/879 [00:00<00:00, 1742.84 examples/s]Preparing audio metadata (num_proc=2): 100%|██████████| 879/879 [00:00<00:00, 2564.82 examples/s]
+Tokenizing training text (num_proc=2):   0%|          | 0/9596 [00:00<?, ? examples/s]Tokenizing training text (num_proc=2):  10%|█         | 1000/9596 [00:02<00:19, 437.31 examples/s]Tokenizing training text (num_proc=2):  21%|██        | 2000/9596 [00:02<00:07, 967.64 examples/s]Tokenizing training text (num_proc=2):  31%|███▏      | 3000/9596 [00:02<00:04, 1573.01 examples/s]Tokenizing training text (num_proc=2):  42%|████▏     | 4000/9596 [00:02<00:02, 2240.43 examples/s]Tokenizing training text (num_proc=2):  50%|█████     | 4798/9596 [00:02<00:01, 2782.41 examples/s]Tokenizing training text (num_proc=2):  60%|██████    | 5798/9596 [00:03<00:02, 1788.08 examples/s]Tokenizing training text (num_proc=2):  71%|███████   | 6798/9596 [00:03<00:01, 2367.60 examples/s]Tokenizing training text (num_proc=2):  81%|████████▏ | 7798/9596 [00:04<00:00, 3008.62 examples/s]Tokenizing training text (num_proc=2):  92%|█████████▏| 8798/9596 [00:04<00:00, 3648.93 examples/s]Tokenizing training text (num_proc=2): 100%|██████████| 9596/9596 [00:04<00:00, 4111.79 examples/s]Tokenizing training text (num_proc=2): 100%|██████████| 9596/9596 [00:04<00:00, 2115.01 examples/s]
+Tokenizing validation text (num_proc=2):   0%|          | 0/879 [00:00<?, ? examples/s]Tokenizing validation text (num_proc=2):  50%|█████     | 440/879 [00:02<00:02, 205.39 examples/s]Tokenizing validation text (num_proc=2): 100%|██████████| 879/879 [00:03<00:00, 243.58 examples/s]Tokenizing validation text (num_proc=2): 100%|██████████| 879/879 [00:03<00:00, 227.76 examples/s]
+base_lm.embed_tokens.weight False
+base_lm.layers.0.self_attn.q_proj.weight False
+base_lm.layers.0.self_attn.q_proj.lora_A True
+base_lm.layers.0.self_attn.q_proj.lora_B True
+base_lm.layers.0.self_attn.k_proj.weight False
+base_lm.layers.0.self_attn.k_proj.lora_A True
+base_lm.layers.0.self_attn.k_proj.lora_B True
+base_lm.layers.0.self_attn.v_proj.weight False
+base_lm.layers.0.self_attn.v_proj.lora_A True
+base_lm.layers.0.self_attn.v_proj.lora_B True
+base_lm.layers.0.self_attn.o_proj.weight False
+base_lm.layers.0.self_attn.o_proj.lora_A True
+base_lm.layers.0.self_attn.o_proj.lora_B True
+base_lm.layers.0.mlp.gate_proj.weight False
+base_lm.layers.0.mlp.up_proj.weight False
+base_lm.layers.0.mlp.down_proj.weight False
+base_lm.layers.0.input_layernorm.weight False
+base_lm.layers.0.post_attention_layernorm.weight False
+base_lm.layers.1.self_attn.q_proj.weight False
+base_lm.layers.1.self_attn.q_proj.lora_A True
+base_lm.layers.1.self_attn.q_proj.lora_B True
+base_lm.layers.1.self_attn.k_proj.weight False
+base_lm.layers.1.self_attn.k_proj.lora_A True
+base_lm.layers.1.self_attn.k_proj.lora_B True
+base_lm.layers.1.self_attn.v_proj.weight False
+base_lm.layers.1.self_attn.v_proj.lora_A True
+base_lm.layers.1.self_attn.v_proj.lora_B True
+base_lm.layers.1.self_attn.o_proj.weight False
+base_lm.layers.1.self_attn.o_proj.lora_A True
+base_lm.layers.1.self_attn.o_proj.lora_B True
+base_lm.layers.1.mlp.gate_proj.weight False
+base_lm.layers.1.mlp.up_proj.weight False
+base_lm.layers.1.mlp.down_proj.weight False
+base_lm.layers.1.input_layernorm.weight False
+base_lm.layers.1.post_attention_layernorm.weight False
+base_lm.layers.2.self_attn.q_proj.weight False
+base_lm.layers.2.self_attn.q_proj.lora_A True
+base_lm.layers.2.self_attn.q_proj.lora_B True
+base_lm.layers.2.self_attn.k_proj.weight False
+base_lm.layers.2.self_attn.k_proj.lora_A True
+base_lm.layers.2.self_attn.k_proj.lora_B True
+base_lm.layers.2.self_attn.v_proj.weight False
+base_lm.layers.2.self_attn.v_proj.lora_A True
+base_lm.layers.2.self_attn.v_proj.lora_B True
+base_lm.layers.2.self_attn.o_proj.weight False
+base_lm.layers.2.self_attn.o_proj.lora_A True
+base_lm.layers.2.self_attn.o_proj.lora_B True
+base_lm.layers.2.mlp.gate_proj.weight False
+base_lm.layers.2.mlp.up_proj.weight False
+base_lm.layers.2.mlp.down_proj.weight False
+base_lm.layers.2.input_layernorm.weight False
+base_lm.layers.2.post_attention_layernorm.weight False
+base_lm.layers.3.self_attn.q_proj.weight False
+base_lm.layers.3.self_attn.q_proj.lora_A True
+base_lm.layers.3.self_attn.q_proj.lora_B True
+base_lm.layers.3.self_attn.k_proj.weight False
+base_lm.layers.3.self_attn.k_proj.lora_A True
+base_lm.layers.3.self_attn.k_proj.lora_B True
+base_lm.layers.3.self_attn.v_proj.weight False
+base_lm.layers.3.self_attn.v_proj.lora_A True
+base_lm.layers.3.self_attn.v_proj.lora_B True
+base_lm.layers.3.self_attn.o_proj.weight False
+base_lm.layers.3.self_attn.o_proj.lora_A True
+base_lm.layers.3.self_attn.o_proj.lora_B True
+base_lm.layers.3.mlp.gate_proj.weight False
+base_lm.layers.3.mlp.up_proj.weight False
+base_lm.layers.3.mlp.down_proj.weight False
+base_lm.layers.3.input_layernorm.weight False
+base_lm.layers.3.post_attention_layernorm.weight False
+base_lm.layers.4.self_attn.q_proj.weight False
+base_lm.layers.4.self_attn.q_proj.lora_A True
+base_lm.layers.4.self_attn.q_proj.lora_B True
+base_lm.layers.4.self_attn.k_proj.weight False
+base_lm.layers.4.self_attn.k_proj.lora_A True
+base_lm.layers.4.self_attn.k_proj.lora_B True
+base_lm.layers.4.self_attn.v_proj.weight False
+base_lm.layers.4.self_attn.v_proj.lora_A True
+base_lm.layers.4.self_attn.v_proj.lora_B True
+base_lm.layers.4.self_attn.o_proj.weight False
+base_lm.layers.4.self_attn.o_proj.lora_A True
+base_lm.layers.4.self_attn.o_proj.lora_B True
+base_lm.layers.4.mlp.gate_proj.weight False
+base_lm.layers.4.mlp.up_proj.weight False
+base_lm.layers.4.mlp.down_proj.weight False
+base_lm.layers.4.input_layernorm.weight False
+base_lm.layers.4.post_attention_layernorm.weight False
+base_lm.layers.5.self_attn.q_proj.weight False
+base_lm.layers.5.self_attn.q_proj.lora_A True
+base_lm.layers.5.self_attn.q_proj.lora_B True
+base_lm.layers.5.self_attn.k_proj.weight False
+base_lm.layers.5.self_attn.k_proj.lora_A True
+base_lm.layers.5.self_attn.k_proj.lora_B True
+base_lm.layers.5.self_attn.v_proj.weight False
+base_lm.layers.5.self_attn.v_proj.lora_A True
+base_lm.layers.5.self_attn.v_proj.lora_B True
+base_lm.layers.5.self_attn.o_proj.weight False
+base_lm.layers.5.self_attn.o_proj.lora_A True
+base_lm.layers.5.self_attn.o_proj.lora_B True
+base_lm.layers.5.mlp.gate_proj.weight False
+base_lm.layers.5.mlp.up_proj.weight False
+base_lm.layers.5.mlp.down_proj.weight False
+base_lm.layers.5.input_layernorm.weight False
+base_lm.layers.5.post_attention_layernorm.weight False
+base_lm.layers.6.self_attn.q_proj.weight False
+base_lm.layers.6.self_attn.q_proj.lora_A True
+base_lm.layers.6.self_attn.q_proj.lora_B True
+base_lm.layers.6.self_attn.k_proj.weight False
+base_lm.layers.6.self_attn.k_proj.lora_A True
+base_lm.layers.6.self_attn.k_proj.lora_B True
+base_lm.layers.6.self_attn.v_proj.weight False
+base_lm.layers.6.self_attn.v_proj.lora_A True
+base_lm.layers.6.self_attn.v_proj.lora_B True
+base_lm.layers.6.self_attn.o_proj.weight False
+base_lm.layers.6.self_attn.o_proj.lora_A True
+base_lm.layers.6.self_attn.o_proj.lora_B True
+base_lm.layers.6.mlp.gate_proj.weight False
+base_lm.layers.6.mlp.up_proj.weight False
+base_lm.layers.6.mlp.down_proj.weight False
+base_lm.layers.6.input_layernorm.weight False
+base_lm.layers.6.post_attention_layernorm.weight False
+base_lm.layers.7.self_attn.q_proj.weight False
+base_lm.layers.7.self_attn.q_proj.lora_A True
+base_lm.layers.7.self_attn.q_proj.lora_B True
+base_lm.layers.7.self_attn.k_proj.weight False
+base_lm.layers.7.self_attn.k_proj.lora_A True
+base_lm.layers.7.self_attn.k_proj.lora_B True
+base_lm.layers.7.self_attn.v_proj.weight False
+base_lm.layers.7.self_attn.v_proj.lora_A True
+base_lm.layers.7.self_attn.v_proj.lora_B True
+base_lm.layers.7.self_attn.o_proj.weight False
+base_lm.layers.7.self_attn.o_proj.lora_A True
+base_lm.layers.7.self_attn.o_proj.lora_B True
+base_lm.layers.7.mlp.gate_proj.weight False
+base_lm.layers.7.mlp.up_proj.weight False
+base_lm.layers.7.mlp.down_proj.weight False
+base_lm.layers.7.input_layernorm.weight False
+base_lm.layers.7.post_attention_layernorm.weight False
+base_lm.layers.8.self_attn.q_proj.weight False
+base_lm.layers.8.self_attn.q_proj.lora_A True
+base_lm.layers.8.self_attn.q_proj.lora_B True
+base_lm.layers.8.self_attn.k_proj.weight False
+base_lm.layers.8.self_attn.k_proj.lora_A True
+base_lm.layers.8.self_attn.k_proj.lora_B True
+base_lm.layers.8.self_attn.v_proj.weight False
+base_lm.layers.8.self_attn.v_proj.lora_A True
+base_lm.layers.8.self_attn.v_proj.lora_B True
+base_lm.layers.8.self_attn.o_proj.weight False
+base_lm.layers.8.self_attn.o_proj.lora_A True
+base_lm.layers.8.self_attn.o_proj.lora_B True
+base_lm.layers.8.mlp.gate_proj.weight False
+base_lm.layers.8.mlp.up_proj.weight False
+base_lm.layers.8.mlp.down_proj.weight False
+base_lm.layers.8.input_layernorm.weight False
+base_lm.layers.8.post_attention_layernorm.weight False
+base_lm.layers.9.self_attn.q_proj.weight False
+base_lm.layers.9.self_attn.q_proj.lora_A True
+base_lm.layers.9.self_attn.q_proj.lora_B True
+base_lm.layers.9.self_attn.k_proj.weight False
+base_lm.layers.9.self_attn.k_proj.lora_A True
+base_lm.layers.9.self_attn.k_proj.lora_B True
+base_lm.layers.9.self_attn.v_proj.weight False
+base_lm.layers.9.self_attn.v_proj.lora_A True
+base_lm.layers.9.self_attn.v_proj.lora_B True
+base_lm.layers.9.self_attn.o_proj.weight False
+base_lm.layers.9.self_attn.o_proj.lora_A True
+base_lm.layers.9.self_attn.o_proj.lora_B True
+base_lm.layers.9.mlp.gate_proj.weight False
+base_lm.layers.9.mlp.up_proj.weight False
+base_lm.layers.9.mlp.down_proj.weight False
+base_lm.layers.9.input_layernorm.weight False
+base_lm.layers.9.post_attention_layernorm.weight False
+base_lm.layers.10.self_attn.q_proj.weight False
+base_lm.layers.10.self_attn.q_proj.lora_A True
+base_lm.layers.10.self_attn.q_proj.lora_B True
+base_lm.layers.10.self_attn.k_proj.weight False
+base_lm.layers.10.self_attn.k_proj.lora_A True
+base_lm.layers.10.self_attn.k_proj.lora_B True
+base_lm.layers.10.self_attn.v_proj.weight False
+base_lm.layers.10.self_attn.v_proj.lora_A True
+base_lm.layers.10.self_attn.v_proj.lora_B True
+base_lm.layers.10.self_attn.o_proj.weight False
+base_lm.layers.10.self_attn.o_proj.lora_A True
+base_lm.layers.10.self_attn.o_proj.lora_B True
+base_lm.layers.10.mlp.gate_proj.weight False
+base_lm.layers.10.mlp.up_proj.weight False
+base_lm.layers.10.mlp.down_proj.weight False
+base_lm.layers.10.input_layernorm.weight False
+base_lm.layers.10.post_attention_layernorm.weight False
+base_lm.layers.11.self_attn.q_proj.weight False
+base_lm.layers.11.self_attn.q_proj.lora_A True
+base_lm.layers.11.self_attn.q_proj.lora_B True
+base_lm.layers.11.self_attn.k_proj.weight False
+base_lm.layers.11.self_attn.k_proj.lora_A True
+base_lm.layers.11.self_attn.k_proj.lora_B True
+base_lm.layers.11.self_attn.v_proj.weight False
+base_lm.layers.11.self_attn.v_proj.lora_A True
+base_lm.layers.11.self_attn.v_proj.lora_B True
+base_lm.layers.11.self_attn.o_proj.weight False
+base_lm.layers.11.self_attn.o_proj.lora_A True
+base_lm.layers.11.self_attn.o_proj.lora_B True
+base_lm.layers.11.mlp.gate_proj.weight False
+base_lm.layers.11.mlp.up_proj.weight False
+base_lm.layers.11.mlp.down_proj.weight False
+base_lm.layers.11.input_layernorm.weight False
+base_lm.layers.11.post_attention_layernorm.weight False
+base_lm.layers.12.self_attn.q_proj.weight False
+base_lm.layers.12.self_attn.q_proj.lora_A True
+base_lm.layers.12.self_attn.q_proj.lora_B True
+base_lm.layers.12.self_attn.k_proj.weight False
+base_lm.layers.12.self_attn.k_proj.lora_A True
+base_lm.layers.12.self_attn.k_proj.lora_B True
+base_lm.layers.12.self_attn.v_proj.weight False
+base_lm.layers.12.self_attn.v_proj.lora_A True
+base_lm.layers.12.self_attn.v_proj.lora_B True
+base_lm.layers.12.self_attn.o_proj.weight False
+base_lm.layers.12.self_attn.o_proj.lora_A True
+base_lm.layers.12.self_attn.o_proj.lora_B True
+base_lm.layers.12.mlp.gate_proj.weight False
+base_lm.layers.12.mlp.up_proj.weight False
+base_lm.layers.12.mlp.down_proj.weight False
+base_lm.layers.12.input_layernorm.weight False
+base_lm.layers.12.post_attention_layernorm.weight False
+base_lm.layers.13.self_attn.q_proj.weight False
+base_lm.layers.13.self_attn.q_proj.lora_A True
+base_lm.layers.13.self_attn.q_proj.lora_B True
+base_lm.layers.13.self_attn.k_proj.weight False
+base_lm.layers.13.self_attn.k_proj.lora_A True
+base_lm.layers.13.self_attn.k_proj.lora_B True
+base_lm.layers.13.self_attn.v_proj.weight False
+base_lm.layers.13.self_attn.v_proj.lora_A True
+base_lm.layers.13.self_attn.v_proj.lora_B True
+base_lm.layers.13.self_attn.o_proj.weight False
+base_lm.layers.13.self_attn.o_proj.lora_A True
+base_lm.layers.13.self_attn.o_proj.lora_B True
+base_lm.layers.13.mlp.gate_proj.weight False
+base_lm.layers.13.mlp.up_proj.weight False
+base_lm.layers.13.mlp.down_proj.weight False
+base_lm.layers.13.input_layernorm.weight False
+base_lm.layers.13.post_attention_layernorm.weight False
+base_lm.layers.14.self_attn.q_proj.weight False
+base_lm.layers.14.self_attn.q_proj.lora_A True
+base_lm.layers.14.self_attn.q_proj.lora_B True
+base_lm.layers.14.self_attn.k_proj.weight False
+base_lm.layers.14.self_attn.k_proj.lora_A True
+base_lm.layers.14.self_attn.k_proj.lora_B True
+base_lm.layers.14.self_attn.v_proj.weight False
+base_lm.layers.14.self_attn.v_proj.lora_A True
+base_lm.layers.14.self_attn.v_proj.lora_B True
+base_lm.layers.14.self_attn.o_proj.weight False
+base_lm.layers.14.self_attn.o_proj.lora_A True
+base_lm.layers.14.self_attn.o_proj.lora_B True
+base_lm.layers.14.mlp.gate_proj.weight False
+base_lm.layers.14.mlp.up_proj.weight False
+base_lm.layers.14.mlp.down_proj.weight False
+base_lm.layers.14.input_layernorm.weight False
+base_lm.layers.14.post_attention_layernorm.weight False
+base_lm.layers.15.self_attn.q_proj.weight False
+base_lm.layers.15.self_attn.q_proj.lora_A True
+base_lm.layers.15.self_attn.q_proj.lora_B True
+base_lm.layers.15.self_attn.k_proj.weight False
+base_lm.layers.15.self_attn.k_proj.lora_A True
+base_lm.layers.15.self_attn.k_proj.lora_B True
+base_lm.layers.15.self_attn.v_proj.weight False
+base_lm.layers.15.self_attn.v_proj.lora_A True
+base_lm.layers.15.self_attn.v_proj.lora_B True
+base_lm.layers.15.self_attn.o_proj.weight False
+base_lm.layers.15.self_attn.o_proj.lora_A True
+base_lm.layers.15.self_attn.o_proj.lora_B True
+base_lm.layers.15.mlp.gate_proj.weight False
+base_lm.layers.15.mlp.up_proj.weight False
+base_lm.layers.15.mlp.down_proj.weight False
+base_lm.layers.15.input_layernorm.weight False
+base_lm.layers.15.post_attention_layernorm.weight False
+base_lm.layers.16.self_attn.q_proj.weight False
+base_lm.layers.16.self_attn.q_proj.lora_A True
+base_lm.layers.16.self_attn.q_proj.lora_B True
+base_lm.layers.16.self_attn.k_proj.weight False
+base_lm.layers.16.self_attn.k_proj.lora_A True
+base_lm.layers.16.self_attn.k_proj.lora_B True
+base_lm.layers.16.self_attn.v_proj.weight False
+base_lm.layers.16.self_attn.v_proj.lora_A True
+base_lm.layers.16.self_attn.v_proj.lora_B True
+base_lm.layers.16.self_attn.o_proj.weight False
+base_lm.layers.16.self_attn.o_proj.lora_A True
+base_lm.layers.16.self_attn.o_proj.lora_B True
+base_lm.layers.16.mlp.gate_proj.weight False
+base_lm.layers.16.mlp.up_proj.weight False
+base_lm.layers.16.mlp.down_proj.weight False
+base_lm.layers.16.input_layernorm.weight False
+base_lm.layers.16.post_attention_layernorm.weight False
+base_lm.layers.17.self_attn.q_proj.weight False
+base_lm.layers.17.self_attn.q_proj.lora_A True
+base_lm.layers.17.self_attn.q_proj.lora_B True
+base_lm.layers.17.self_attn.k_proj.weight False
+base_lm.layers.17.self_attn.k_proj.lora_A True
+base_lm.layers.17.self_attn.k_proj.lora_B True
+base_lm.layers.17.self_attn.v_proj.weight False
+base_lm.layers.17.self_attn.v_proj.lora_A True
+base_lm.layers.17.self_attn.v_proj.lora_B True
+base_lm.layers.17.self_attn.o_proj.weight False
+base_lm.layers.17.self_attn.o_proj.lora_A True
+base_lm.layers.17.self_attn.o_proj.lora_B True
+base_lm.layers.17.mlp.gate_proj.weight False
+base_lm.layers.17.mlp.up_proj.weight False
+base_lm.layers.17.mlp.down_proj.weight False
+base_lm.layers.17.input_layernorm.weight False
+base_lm.layers.17.post_attention_layernorm.weight False
+base_lm.layers.18.self_attn.q_proj.weight False
+base_lm.layers.18.self_attn.q_proj.lora_A True
+base_lm.layers.18.self_attn.q_proj.lora_B True
+base_lm.layers.18.self_attn.k_proj.weight False
+base_lm.layers.18.self_attn.k_proj.lora_A True
+base_lm.layers.18.self_attn.k_proj.lora_B True
+base_lm.layers.18.self_attn.v_proj.weight False
+base_lm.layers.18.self_attn.v_proj.lora_A True
+base_lm.layers.18.self_attn.v_proj.lora_B True
+base_lm.layers.18.self_attn.o_proj.weight False
+base_lm.layers.18.self_attn.o_proj.lora_A True
+base_lm.layers.18.self_attn.o_proj.lora_B True
+base_lm.layers.18.mlp.gate_proj.weight False
+base_lm.layers.18.mlp.up_proj.weight False
+base_lm.layers.18.mlp.down_proj.weight False
+base_lm.layers.18.input_layernorm.weight False
+base_lm.layers.18.post_attention_layernorm.weight False
+base_lm.layers.19.self_attn.q_proj.weight False
+base_lm.layers.19.self_attn.q_proj.lora_A True
+base_lm.layers.19.self_attn.q_proj.lora_B True
+base_lm.layers.19.self_attn.k_proj.weight False
+base_lm.layers.19.self_attn.k_proj.lora_A True
+base_lm.layers.19.self_attn.k_proj.lora_B True
+base_lm.layers.19.self_attn.v_proj.weight False
+base_lm.layers.19.self_attn.v_proj.lora_A True
+base_lm.layers.19.self_attn.v_proj.lora_B True
+base_lm.layers.19.self_attn.o_proj.weight False
+base_lm.layers.19.self_attn.o_proj.lora_A True
+base_lm.layers.19.self_attn.o_proj.lora_B True
+base_lm.layers.19.mlp.gate_proj.weight False
+base_lm.layers.19.mlp.up_proj.weight False
+base_lm.layers.19.mlp.down_proj.weight False
+base_lm.layers.19.input_layernorm.weight False
+base_lm.layers.19.post_attention_layernorm.weight False
+base_lm.layers.20.self_attn.q_proj.weight False
+base_lm.layers.20.self_attn.q_proj.lora_A True
+base_lm.layers.20.self_attn.q_proj.lora_B True
+base_lm.layers.20.self_attn.k_proj.weight False
+base_lm.layers.20.self_attn.k_proj.lora_A True
+base_lm.layers.20.self_attn.k_proj.lora_B True
+base_lm.layers.20.self_attn.v_proj.weight False
+base_lm.layers.20.self_attn.v_proj.lora_A True
+base_lm.layers.20.self_attn.v_proj.lora_B True
+base_lm.layers.20.self_attn.o_proj.weight False
+base_lm.layers.20.self_attn.o_proj.lora_A True
+base_lm.layers.20.self_attn.o_proj.lora_B True
+base_lm.layers.20.mlp.gate_proj.weight False
+base_lm.layers.20.mlp.up_proj.weight False
+base_lm.layers.20.mlp.down_proj.weight False
+base_lm.layers.20.input_layernorm.weight False
+base_lm.layers.20.post_attention_layernorm.weight False
+base_lm.layers.21.self_attn.q_proj.weight False
+base_lm.layers.21.self_attn.q_proj.lora_A True
+base_lm.layers.21.self_attn.q_proj.lora_B True
+base_lm.layers.21.self_attn.k_proj.weight False
+base_lm.layers.21.self_attn.k_proj.lora_A True
+base_lm.layers.21.self_attn.k_proj.lora_B True
+base_lm.layers.21.self_attn.v_proj.weight False
+base_lm.layers.21.self_attn.v_proj.lora_A True
+base_lm.layers.21.self_attn.v_proj.lora_B True
+base_lm.layers.21.self_attn.o_proj.weight False
+base_lm.layers.21.self_attn.o_proj.lora_A True
+base_lm.layers.21.self_attn.o_proj.lora_B True
+base_lm.layers.21.mlp.gate_proj.weight False
+base_lm.layers.21.mlp.up_proj.weight False
+base_lm.layers.21.mlp.down_proj.weight False
+base_lm.layers.21.input_layernorm.weight False
+base_lm.layers.21.post_attention_layernorm.weight False
+base_lm.layers.22.self_attn.q_proj.weight False
+base_lm.layers.22.self_attn.q_proj.lora_A True
+base_lm.layers.22.self_attn.q_proj.lora_B True
+base_lm.layers.22.self_attn.k_proj.weight False
+base_lm.layers.22.self_attn.k_proj.lora_A True
+base_lm.layers.22.self_attn.k_proj.lora_B True
+base_lm.layers.22.self_attn.v_proj.weight False
+base_lm.layers.22.self_attn.v_proj.lora_A True
+base_lm.layers.22.self_attn.v_proj.lora_B True
+base_lm.layers.22.self_attn.o_proj.weight False
+base_lm.layers.22.self_attn.o_proj.lora_A True
+base_lm.layers.22.self_attn.o_proj.lora_B True
+base_lm.layers.22.mlp.gate_proj.weight False
+base_lm.layers.22.mlp.up_proj.weight False
+base_lm.layers.22.mlp.down_proj.weight False
+base_lm.layers.22.input_layernorm.weight False
+base_lm.layers.22.post_attention_layernorm.weight False
+base_lm.layers.23.self_attn.q_proj.weight False
+base_lm.layers.23.self_attn.q_proj.lora_A True
+base_lm.layers.23.self_attn.q_proj.lora_B True
+base_lm.layers.23.self_attn.k_proj.weight False
+base_lm.layers.23.self_attn.k_proj.lora_A True
+base_lm.layers.23.self_attn.k_proj.lora_B True
+base_lm.layers.23.self_attn.v_proj.weight False
+base_lm.layers.23.self_attn.v_proj.lora_A True
+base_lm.layers.23.self_attn.v_proj.lora_B True
+base_lm.layers.23.self_attn.o_proj.weight False
+base_lm.layers.23.self_attn.o_proj.lora_A True
+base_lm.layers.23.self_attn.o_proj.lora_B True
+base_lm.layers.23.mlp.gate_proj.weight False
+base_lm.layers.23.mlp.up_proj.weight False
+base_lm.layers.23.mlp.down_proj.weight False
+base_lm.layers.23.input_layernorm.weight False
+base_lm.layers.23.post_attention_layernorm.weight False
+base_lm.layers.24.self_attn.q_proj.weight False
+base_lm.layers.24.self_attn.q_proj.lora_A True
+base_lm.layers.24.self_attn.q_proj.lora_B True
+base_lm.layers.24.self_attn.k_proj.weight False
+base_lm.layers.24.self_attn.k_proj.lora_A True
+base_lm.layers.24.self_attn.k_proj.lora_B True
+base_lm.layers.24.self_attn.v_proj.weight False
+base_lm.layers.24.self_attn.v_proj.lora_A True
+base_lm.layers.24.self_attn.v_proj.lora_B True
+base_lm.layers.24.self_attn.o_proj.weight False
+base_lm.layers.24.self_attn.o_proj.lora_A True
+base_lm.layers.24.self_attn.o_proj.lora_B True
+base_lm.layers.24.mlp.gate_proj.weight False
+base_lm.layers.24.mlp.up_proj.weight False
+base_lm.layers.24.mlp.down_proj.weight False
+base_lm.layers.24.input_layernorm.weight False
+base_lm.layers.24.post_attention_layernorm.weight False
+base_lm.layers.25.self_attn.q_proj.weight False
+base_lm.layers.25.self_attn.q_proj.lora_A True
+base_lm.layers.25.self_attn.q_proj.lora_B True
+base_lm.layers.25.self_attn.k_proj.weight False
+base_lm.layers.25.self_attn.k_proj.lora_A True
+base_lm.layers.25.self_attn.k_proj.lora_B True
+base_lm.layers.25.self_attn.v_proj.weight False
+base_lm.layers.25.self_attn.v_proj.lora_A True
+base_lm.layers.25.self_attn.v_proj.lora_B True
+base_lm.layers.25.self_attn.o_proj.weight False
+base_lm.layers.25.self_attn.o_proj.lora_A True
+base_lm.layers.25.self_attn.o_proj.lora_B True
+base_lm.layers.25.mlp.gate_proj.weight False
+base_lm.layers.25.mlp.up_proj.weight False
+base_lm.layers.25.mlp.down_proj.weight False
+base_lm.layers.25.input_layernorm.weight False
+base_lm.layers.25.post_attention_layernorm.weight False
+base_lm.layers.26.self_attn.q_proj.weight False
+base_lm.layers.26.self_attn.q_proj.lora_A True
+base_lm.layers.26.self_attn.q_proj.lora_B True
+base_lm.layers.26.self_attn.k_proj.weight False
+base_lm.layers.26.self_attn.k_proj.lora_A True
+base_lm.layers.26.self_attn.k_proj.lora_B True
+base_lm.layers.26.self_attn.v_proj.weight False
+base_lm.layers.26.self_attn.v_proj.lora_A True
+base_lm.layers.26.self_attn.v_proj.lora_B True
+base_lm.layers.26.self_attn.o_proj.weight False
+base_lm.layers.26.self_attn.o_proj.lora_A True
+base_lm.layers.26.self_attn.o_proj.lora_B True
+base_lm.layers.26.mlp.gate_proj.weight False
+base_lm.layers.26.mlp.up_proj.weight False
+base_lm.layers.26.mlp.down_proj.weight False
+base_lm.layers.26.input_layernorm.weight False
+base_lm.layers.26.post_attention_layernorm.weight False
+base_lm.layers.27.self_attn.q_proj.weight False
+base_lm.layers.27.self_attn.q_proj.lora_A True
+base_lm.layers.27.self_attn.q_proj.lora_B True
+base_lm.layers.27.self_attn.k_proj.weight False
+base_lm.layers.27.self_attn.k_proj.lora_A True
+base_lm.layers.27.self_attn.k_proj.lora_B True
+base_lm.layers.27.self_attn.v_proj.weight False
+base_lm.layers.27.self_attn.v_proj.lora_A True
+base_lm.layers.27.self_attn.v_proj.lora_B True
+base_lm.layers.27.self_attn.o_proj.weight False
+base_lm.layers.27.self_attn.o_proj.lora_A True
+base_lm.layers.27.self_attn.o_proj.lora_B True
+base_lm.layers.27.mlp.gate_proj.weight False
+base_lm.layers.27.mlp.up_proj.weight False
+base_lm.layers.27.mlp.down_proj.weight False
+base_lm.layers.27.input_layernorm.weight False
+base_lm.layers.27.post_attention_layernorm.weight False
+base_lm.norm.weight False
+residual_lm.layers.0.self_attn.q_proj.weight False
+residual_lm.layers.0.self_attn.q_proj.lora_A True
+residual_lm.layers.0.self_attn.q_proj.lora_B True
+residual_lm.layers.0.self_attn.k_proj.weight False
+residual_lm.layers.0.self_attn.k_proj.lora_A True
+residual_lm.layers.0.self_attn.k_proj.lora_B True
+residual_lm.layers.0.self_attn.v_proj.weight False
+residual_lm.layers.0.self_attn.v_proj.lora_A True
+residual_lm.layers.0.self_attn.v_proj.lora_B True
+residual_lm.layers.0.self_attn.o_proj.weight False
+residual_lm.layers.0.self_attn.o_proj.lora_A True
+residual_lm.layers.0.self_attn.o_proj.lora_B True
+residual_lm.layers.0.mlp.gate_proj.weight False
+residual_lm.layers.0.mlp.up_proj.weight False
+residual_lm.layers.0.mlp.down_proj.weight False
+residual_lm.layers.0.input_layernorm.weight False
+residual_lm.layers.0.post_attention_layernorm.weight False
+residual_lm.layers.1.self_attn.q_proj.weight False
+residual_lm.layers.1.self_attn.q_proj.lora_A True
+residual_lm.layers.1.self_attn.q_proj.lora_B True
+residual_lm.layers.1.self_attn.k_proj.weight False
+residual_lm.layers.1.self_attn.k_proj.lora_A True
+residual_lm.layers.1.self_attn.k_proj.lora_B True
+residual_lm.layers.1.self_attn.v_proj.weight False
+residual_lm.layers.1.self_attn.v_proj.lora_A True
+residual_lm.layers.1.self_attn.v_proj.lora_B True
+residual_lm.layers.1.self_attn.o_proj.weight False
+residual_lm.layers.1.self_attn.o_proj.lora_A True
+residual_lm.layers.1.self_attn.o_proj.lora_B True
+residual_lm.layers.1.mlp.gate_proj.weight False
+residual_lm.layers.1.mlp.up_proj.weight False
+residual_lm.layers.1.mlp.down_proj.weight False
+residual_lm.layers.1.input_layernorm.weight False
+residual_lm.layers.1.post_attention_layernorm.weight False
+residual_lm.layers.2.self_attn.q_proj.weight False
+residual_lm.layers.2.self_attn.q_proj.lora_A True
+residual_lm.layers.2.self_attn.q_proj.lora_B True
+residual_lm.layers.2.self_attn.k_proj.weight False
+residual_lm.layers.2.self_attn.k_proj.lora_A True
+residual_lm.layers.2.self_attn.k_proj.lora_B True
+residual_lm.layers.2.self_attn.v_proj.weight False
+residual_lm.layers.2.self_attn.v_proj.lora_A True
+residual_lm.layers.2.self_attn.v_proj.lora_B True
+residual_lm.layers.2.self_attn.o_proj.weight False
+residual_lm.layers.2.self_attn.o_proj.lora_A True
+residual_lm.layers.2.self_attn.o_proj.lora_B True
+residual_lm.layers.2.mlp.gate_proj.weight False
+residual_lm.layers.2.mlp.up_proj.weight False
+residual_lm.layers.2.mlp.down_proj.weight False
+residual_lm.layers.2.input_layernorm.weight False
+residual_lm.layers.2.post_attention_layernorm.weight False
+residual_lm.layers.3.self_attn.q_proj.weight False
+residual_lm.layers.3.self_attn.q_proj.lora_A True
+residual_lm.layers.3.self_attn.q_proj.lora_B True
+residual_lm.layers.3.self_attn.k_proj.weight False
+residual_lm.layers.3.self_attn.k_proj.lora_A True
+residual_lm.layers.3.self_attn.k_proj.lora_B True
+residual_lm.layers.3.self_attn.v_proj.weight False
+residual_lm.layers.3.self_attn.v_proj.lora_A True
+residual_lm.layers.3.self_attn.v_proj.lora_B True
+residual_lm.layers.3.self_attn.o_proj.weight False
+residual_lm.layers.3.self_attn.o_proj.lora_A True
+residual_lm.layers.3.self_attn.o_proj.lora_B True
+residual_lm.layers.3.mlp.gate_proj.weight False
+residual_lm.layers.3.mlp.up_proj.weight False
+residual_lm.layers.3.mlp.down_proj.weight False
+residual_lm.layers.3.input_layernorm.weight False
+residual_lm.layers.3.post_attention_layernorm.weight False
+residual_lm.layers.4.self_attn.q_proj.weight False
+residual_lm.layers.4.self_attn.q_proj.lora_A True
+residual_lm.layers.4.self_attn.q_proj.lora_B True
+residual_lm.layers.4.self_attn.k_proj.weight False
+residual_lm.layers.4.self_attn.k_proj.lora_A True
+residual_lm.layers.4.self_attn.k_proj.lora_B True
+residual_lm.layers.4.self_attn.v_proj.weight False
+residual_lm.layers.4.self_attn.v_proj.lora_A True
+residual_lm.layers.4.self_attn.v_proj.lora_B True
+residual_lm.layers.4.self_attn.o_proj.weight False
+residual_lm.layers.4.self_attn.o_proj.lora_A True
+residual_lm.layers.4.self_attn.o_proj.lora_B True
+residual_lm.layers.4.mlp.gate_proj.weight False
+residual_lm.layers.4.mlp.up_proj.weight False
+residual_lm.layers.4.mlp.down_proj.weight False
+residual_lm.layers.4.input_layernorm.weight False
+residual_lm.layers.4.post_attention_layernorm.weight False
+residual_lm.layers.5.self_attn.q_proj.weight False
+residual_lm.layers.5.self_attn.q_proj.lora_A True
+residual_lm.layers.5.self_attn.q_proj.lora_B True
+residual_lm.layers.5.self_attn.k_proj.weight False
+residual_lm.layers.5.self_attn.k_proj.lora_A True
+residual_lm.layers.5.self_attn.k_proj.lora_B True
+residual_lm.layers.5.self_attn.v_proj.weight False
+residual_lm.layers.5.self_attn.v_proj.lora_A True
+residual_lm.layers.5.self_attn.v_proj.lora_B True
+residual_lm.layers.5.self_attn.o_proj.weight False
+residual_lm.layers.5.self_attn.o_proj.lora_A True
+residual_lm.layers.5.self_attn.o_proj.lora_B True
+residual_lm.layers.5.mlp.gate_proj.weight False
+residual_lm.layers.5.mlp.up_proj.weight False
+residual_lm.layers.5.mlp.down_proj.weight False
+residual_lm.layers.5.input_layernorm.weight False
+residual_lm.layers.5.post_attention_layernorm.weight False
+residual_lm.layers.6.self_attn.q_proj.weight False
+residual_lm.layers.6.self_attn.q_proj.lora_A True
+residual_lm.layers.6.self_attn.q_proj.lora_B True
+residual_lm.layers.6.self_attn.k_proj.weight False
+residual_lm.layers.6.self_attn.k_proj.lora_A True
+residual_lm.layers.6.self_attn.k_proj.lora_B True
+residual_lm.layers.6.self_attn.v_proj.weight False
+residual_lm.layers.6.self_attn.v_proj.lora_A True
+residual_lm.layers.6.self_attn.v_proj.lora_B True
+residual_lm.layers.6.self_attn.o_proj.weight False
+residual_lm.layers.6.self_attn.o_proj.lora_A True
+residual_lm.layers.6.self_attn.o_proj.lora_B True
+residual_lm.layers.6.mlp.gate_proj.weight False
+residual_lm.layers.6.mlp.up_proj.weight False
+residual_lm.layers.6.mlp.down_proj.weight False
+residual_lm.layers.6.input_layernorm.weight False
+residual_lm.layers.6.post_attention_layernorm.weight False
+residual_lm.layers.7.self_attn.q_proj.weight False
+residual_lm.layers.7.self_attn.q_proj.lora_A True
+residual_lm.layers.7.self_attn.q_proj.lora_B True
+residual_lm.layers.7.self_attn.k_proj.weight False
+residual_lm.layers.7.self_attn.k_proj.lora_A True
+residual_lm.layers.7.self_attn.k_proj.lora_B True
+residual_lm.layers.7.self_attn.v_proj.weight False
+residual_lm.layers.7.self_attn.v_proj.lora_A True
+residual_lm.layers.7.self_attn.v_proj.lora_B True
+residual_lm.layers.7.self_attn.o_proj.weight False
+residual_lm.layers.7.self_attn.o_proj.lora_A True
+residual_lm.layers.7.self_attn.o_proj.lora_B True
+residual_lm.layers.7.mlp.gate_proj.weight False
+residual_lm.layers.7.mlp.up_proj.weight False
+residual_lm.layers.7.mlp.down_proj.weight False
+residual_lm.layers.7.input_layernorm.weight False
+residual_lm.layers.7.post_attention_layernorm.weight False
+residual_lm.norm.weight False
+feat_encoder.special_token False
+feat_encoder.in_proj.weight False
+feat_encoder.in_proj.bias False
+feat_encoder.encoder.layers.0.self_attn.q_proj.weight False
+feat_encoder.encoder.layers.0.self_attn.k_proj.weight False
+feat_encoder.encoder.layers.0.self_attn.v_proj.weight False
+feat_encoder.encoder.layers.0.self_attn.o_proj.weight False
+feat_encoder.encoder.layers.0.mlp.gate_proj.weight False
+feat_encoder.encoder.layers.0.mlp.up_proj.weight False
+feat_encoder.encoder.layers.0.mlp.down_proj.weight False
+feat_encoder.encoder.layers.0.input_layernorm.weight False
+feat_encoder.encoder.layers.0.post_attention_layernorm.weight False
+feat_encoder.encoder.layers.1.self_attn.q_proj.weight False
+feat_encoder.encoder.layers.1.self_attn.k_proj.weight False
+feat_encoder.encoder.layers.1.self_attn.v_proj.weight False
+feat_encoder.encoder.layers.1.self_attn.o_proj.weight False
+feat_encoder.encoder.layers.1.mlp.gate_proj.weight False
+feat_encoder.encoder.layers.1.mlp.up_proj.weight False
+feat_encoder.encoder.layers.1.mlp.down_proj.weight False
+feat_encoder.encoder.layers.1.input_layernorm.weight False
+feat_encoder.encoder.layers.1.post_attention_layernorm.weight False
+feat_encoder.encoder.layers.2.self_attn.q_proj.weight False
+feat_encoder.encoder.layers.2.self_attn.k_proj.weight False
+feat_encoder.encoder.layers.2.self_attn.v_proj.weight False
+feat_encoder.encoder.layers.2.self_attn.o_proj.weight False
+feat_encoder.encoder.layers.2.mlp.gate_proj.weight False
+feat_encoder.encoder.layers.2.mlp.up_proj.weight False
+feat_encoder.encoder.layers.2.mlp.down_proj.weight False
+feat_encoder.encoder.layers.2.input_layernorm.weight False
+feat_encoder.encoder.layers.2.post_attention_layernorm.weight False
+feat_encoder.encoder.layers.3.self_attn.q_proj.weight False
+feat_encoder.encoder.layers.3.self_attn.k_proj.weight False
+feat_encoder.encoder.layers.3.self_attn.v_proj.weight False
+feat_encoder.encoder.layers.3.self_attn.o_proj.weight False
+feat_encoder.encoder.layers.3.mlp.gate_proj.weight False
+feat_encoder.encoder.layers.3.mlp.up_proj.weight False
+feat_encoder.encoder.layers.3.mlp.down_proj.weight False
+feat_encoder.encoder.layers.3.input_layernorm.weight False
+feat_encoder.encoder.layers.3.post_attention_layernorm.weight False
+feat_encoder.encoder.layers.4.self_attn.q_proj.weight False
+feat_encoder.encoder.layers.4.self_attn.k_proj.weight False
+feat_encoder.encoder.layers.4.self_attn.v_proj.weight False
+feat_encoder.encoder.layers.4.self_attn.o_proj.weight False
+feat_encoder.encoder.layers.4.mlp.gate_proj.weight False
+feat_encoder.encoder.layers.4.mlp.up_proj.weight False
+feat_encoder.encoder.layers.4.mlp.down_proj.weight False
+feat_encoder.encoder.layers.4.input_layernorm.weight False
+feat_encoder.encoder.layers.4.post_attention_layernorm.weight False
+feat_encoder.encoder.layers.5.self_attn.q_proj.weight False
+feat_encoder.encoder.layers.5.self_attn.k_proj.weight False
+feat_encoder.encoder.layers.5.self_attn.v_proj.weight False
+feat_encoder.encoder.layers.5.self_attn.o_proj.weight False
+feat_encoder.encoder.layers.5.mlp.gate_proj.weight False
+feat_encoder.encoder.layers.5.mlp.up_proj.weight False
+feat_encoder.encoder.layers.5.mlp.down_proj.weight False
+feat_encoder.encoder.layers.5.input_layernorm.weight False
+feat_encoder.encoder.layers.5.post_attention_layernorm.weight False
+feat_encoder.encoder.layers.6.self_attn.q_proj.weight False
+feat_encoder.encoder.layers.6.self_attn.k_proj.weight False
+feat_encoder.encoder.layers.6.self_attn.v_proj.weight False
+feat_encoder.encoder.layers.6.self_attn.o_proj.weight False
+feat_encoder.encoder.layers.6.mlp.gate_proj.weight False
+feat_encoder.encoder.layers.6.mlp.up_proj.weight False
+feat_encoder.encoder.layers.6.mlp.down_proj.weight False
+feat_encoder.encoder.layers.6.input_layernorm.weight False
+feat_encoder.encoder.layers.6.post_attention_layernorm.weight False
+feat_encoder.encoder.layers.7.self_attn.q_proj.weight False
+feat_encoder.encoder.layers.7.self_attn.k_proj.weight False
+feat_encoder.encoder.layers.7.self_attn.v_proj.weight False
+feat_encoder.encoder.layers.7.self_attn.o_proj.weight False
+feat_encoder.encoder.layers.7.mlp.gate_proj.weight False
+feat_encoder.encoder.layers.7.mlp.up_proj.weight False
+feat_encoder.encoder.layers.7.mlp.down_proj.weight False
+feat_encoder.encoder.layers.7.input_layernorm.weight False
+feat_encoder.encoder.layers.7.post_attention_layernorm.weight False
+feat_encoder.encoder.layers.8.self_attn.q_proj.weight False
+feat_encoder.encoder.layers.8.self_attn.k_proj.weight False
+feat_encoder.encoder.layers.8.self_attn.v_proj.weight False
+feat_encoder.encoder.layers.8.self_attn.o_proj.weight False
+feat_encoder.encoder.layers.8.mlp.gate_proj.weight False
+feat_encoder.encoder.layers.8.mlp.up_proj.weight False
+feat_encoder.encoder.layers.8.mlp.down_proj.weight False
+feat_encoder.encoder.layers.8.input_layernorm.weight False
+feat_encoder.encoder.layers.8.post_attention_layernorm.weight False
+feat_encoder.encoder.layers.9.self_attn.q_proj.weight False
+feat_encoder.encoder.layers.9.self_attn.k_proj.weight False
+feat_encoder.encoder.layers.9.self_attn.v_proj.weight False
+feat_encoder.encoder.layers.9.self_attn.o_proj.weight False
+feat_encoder.encoder.layers.9.mlp.gate_proj.weight False
+feat_encoder.encoder.layers.9.mlp.up_proj.weight False
+feat_encoder.encoder.layers.9.mlp.down_proj.weight False
+feat_encoder.encoder.layers.9.input_layernorm.weight False
+feat_encoder.encoder.layers.9.post_attention_layernorm.weight False
+feat_encoder.encoder.layers.10.self_attn.q_proj.weight False
+feat_encoder.encoder.layers.10.self_attn.k_proj.weight False
+feat_encoder.encoder.layers.10.self_attn.v_proj.weight False
+feat_encoder.encoder.layers.10.self_attn.o_proj.weight False
+feat_encoder.encoder.layers.10.mlp.gate_proj.weight False
+feat_encoder.encoder.layers.10.mlp.up_proj.weight False
+feat_encoder.encoder.layers.10.mlp.down_proj.weight False
+feat_encoder.encoder.layers.10.input_layernorm.weight False
+feat_encoder.encoder.layers.10.post_attention_layernorm.weight False
+feat_encoder.encoder.layers.11.self_attn.q_proj.weight False
+feat_encoder.encoder.layers.11.self_attn.k_proj.weight False
+feat_encoder.encoder.layers.11.self_attn.v_proj.weight False
+feat_encoder.encoder.layers.11.self_attn.o_proj.weight False
+feat_encoder.encoder.layers.11.mlp.gate_proj.weight False
+feat_encoder.encoder.layers.11.mlp.up_proj.weight False
+feat_encoder.encoder.layers.11.mlp.down_proj.weight False
+feat_encoder.encoder.layers.11.input_layernorm.weight False
+feat_encoder.encoder.layers.11.post_attention_layernorm.weight False
+feat_encoder.encoder.norm.weight False
+feat_decoder.estimator.in_proj.weight False
+feat_decoder.estimator.in_proj.bias False
+feat_decoder.estimator.cond_proj.weight False
+feat_decoder.estimator.cond_proj.bias False
+feat_decoder.estimator.out_proj.weight False
+feat_decoder.estimator.out_proj.bias False
+feat_decoder.estimator.time_mlp.linear_1.weight False
+feat_decoder.estimator.time_mlp.linear_1.bias False
+feat_decoder.estimator.time_mlp.linear_2.weight False
+feat_decoder.estimator.time_mlp.linear_2.bias False
+feat_decoder.estimator.delta_time_mlp.linear_1.weight False
+feat_decoder.estimator.delta_time_mlp.linear_1.bias False
+feat_decoder.estimator.delta_time_mlp.linear_2.weight False
+feat_decoder.estimator.delta_time_mlp.linear_2.bias False
+feat_decoder.estimator.decoder.layers.0.self_attn.q_proj.weight False
+feat_decoder.estimator.decoder.layers.0.self_attn.k_proj.weight False
+feat_decoder.estimator.decoder.layers.0.self_attn.v_proj.weight False
+feat_decoder.estimator.decoder.layers.0.self_attn.o_proj.weight False
+feat_decoder.estimator.decoder.layers.0.mlp.gate_proj.weight False
+feat_decoder.estimator.decoder.layers.0.mlp.up_proj.weight False
+feat_decoder.estimator.decoder.layers.0.mlp.down_proj.weight False
+feat_decoder.estimator.decoder.layers.0.input_layernorm.weight False
+feat_decoder.estimator.decoder.layers.0.post_attention_layernorm.weight False
+feat_decoder.estimator.decoder.layers.1.self_attn.q_proj.weight False
+feat_decoder.estimator.decoder.layers.1.self_attn.k_proj.weight False
+feat_decoder.estimator.decoder.layers.1.self_attn.v_proj.weight False
+feat_decoder.estimator.decoder.layers.1.self_attn.o_proj.weight False
+feat_decoder.estimator.decoder.layers.1.mlp.gate_proj.weight False
+feat_decoder.estimator.decoder.layers.1.mlp.up_proj.weight False
+feat_decoder.estimator.decoder.layers.1.mlp.down_proj.weight False
+feat_decoder.estimator.decoder.layers.1.input_layernorm.weight False
+feat_decoder.estimator.decoder.layers.1.post_attention_layernorm.weight False
+feat_decoder.estimator.decoder.layers.2.self_attn.q_proj.weight False
+feat_decoder.estimator.decoder.layers.2.self_attn.k_proj.weight False
+feat_decoder.estimator.decoder.layers.2.self_attn.v_proj.weight False
+feat_decoder.estimator.decoder.layers.2.self_attn.o_proj.weight False
+feat_decoder.estimator.decoder.layers.2.mlp.gate_proj.weight False
+feat_decoder.estimator.decoder.layers.2.mlp.up_proj.weight False
+feat_decoder.estimator.decoder.layers.2.mlp.down_proj.weight False
+feat_decoder.estimator.decoder.layers.2.input_layernorm.weight False
+feat_decoder.estimator.decoder.layers.2.post_attention_layernorm.weight False
+feat_decoder.estimator.decoder.layers.3.self_attn.q_proj.weight False
+feat_decoder.estimator.decoder.layers.3.self_attn.k_proj.weight False
+feat_decoder.estimator.decoder.layers.3.self_attn.v_proj.weight False
+feat_decoder.estimator.decoder.layers.3.self_attn.o_proj.weight False
+feat_decoder.estimator.decoder.layers.3.mlp.gate_proj.weight False
+feat_decoder.estimator.decoder.layers.3.mlp.up_proj.weight False
+feat_decoder.estimator.decoder.layers.3.mlp.down_proj.weight False
+feat_decoder.estimator.decoder.layers.3.input_layernorm.weight False
+feat_decoder.estimator.decoder.layers.3.post_attention_layernorm.weight False
+feat_decoder.estimator.decoder.layers.4.self_attn.q_proj.weight False
+feat_decoder.estimator.decoder.layers.4.self_attn.k_proj.weight False
+feat_decoder.estimator.decoder.layers.4.self_attn.v_proj.weight False
+feat_decoder.estimator.decoder.layers.4.self_attn.o_proj.weight False
+feat_decoder.estimator.decoder.layers.4.mlp.gate_proj.weight False
+feat_decoder.estimator.decoder.layers.4.mlp.up_proj.weight False
+feat_decoder.estimator.decoder.layers.4.mlp.down_proj.weight False
+feat_decoder.estimator.decoder.layers.4.input_layernorm.weight False
+feat_decoder.estimator.decoder.layers.4.post_attention_layernorm.weight False
+feat_decoder.estimator.decoder.layers.5.self_attn.q_proj.weight False
+feat_decoder.estimator.decoder.layers.5.self_attn.k_proj.weight False
+feat_decoder.estimator.decoder.layers.5.self_attn.v_proj.weight False
+feat_decoder.estimator.decoder.layers.5.self_attn.o_proj.weight False
+feat_decoder.estimator.decoder.layers.5.mlp.gate_proj.weight False
+feat_decoder.estimator.decoder.layers.5.mlp.up_proj.weight False
+feat_decoder.estimator.decoder.layers.5.mlp.down_proj.weight False
+feat_decoder.estimator.decoder.layers.5.input_layernorm.weight False
+feat_decoder.estimator.decoder.layers.5.post_attention_layernorm.weight False
+feat_decoder.estimator.decoder.layers.6.self_attn.q_proj.weight False
+feat_decoder.estimator.decoder.layers.6.self_attn.k_proj.weight False
+feat_decoder.estimator.decoder.layers.6.self_attn.v_proj.weight False
+feat_decoder.estimator.decoder.layers.6.self_attn.o_proj.weight False
+feat_decoder.estimator.decoder.layers.6.mlp.gate_proj.weight False
+feat_decoder.estimator.decoder.layers.6.mlp.up_proj.weight False
+feat_decoder.estimator.decoder.layers.6.mlp.down_proj.weight False
+feat_decoder.estimator.decoder.layers.6.input_layernorm.weight False
+feat_decoder.estimator.decoder.layers.6.post_attention_layernorm.weight False
+feat_decoder.estimator.decoder.layers.7.self_attn.q_proj.weight False
+feat_decoder.estimator.decoder.layers.7.self_attn.k_proj.weight False
+feat_decoder.estimator.decoder.layers.7.self_attn.v_proj.weight False
+feat_decoder.estimator.decoder.layers.7.self_attn.o_proj.weight False
+feat_decoder.estimator.decoder.layers.7.mlp.gate_proj.weight False
+feat_decoder.estimator.decoder.layers.7.mlp.up_proj.weight False
+feat_decoder.estimator.decoder.layers.7.mlp.down_proj.weight False
+feat_decoder.estimator.decoder.layers.7.input_layernorm.weight False
+feat_decoder.estimator.decoder.layers.7.post_attention_layernorm.weight False
+feat_decoder.estimator.decoder.layers.8.self_attn.q_proj.weight False
+feat_decoder.estimator.decoder.layers.8.self_attn.k_proj.weight False
+feat_decoder.estimator.decoder.layers.8.self_attn.v_proj.weight False
+feat_decoder.estimator.decoder.layers.8.self_attn.o_proj.weight False
+feat_decoder.estimator.decoder.layers.8.mlp.gate_proj.weight False
+feat_decoder.estimator.decoder.layers.8.mlp.up_proj.weight False
+feat_decoder.estimator.decoder.layers.8.mlp.down_proj.weight False
+feat_decoder.estimator.decoder.layers.8.input_layernorm.weight False
+feat_decoder.estimator.decoder.layers.8.post_attention_layernorm.weight False
+feat_decoder.estimator.decoder.layers.9.self_attn.q_proj.weight False
+feat_decoder.estimator.decoder.layers.9.self_attn.k_proj.weight False
+feat_decoder.estimator.decoder.layers.9.self_attn.v_proj.weight False
+feat_decoder.estimator.decoder.layers.9.self_attn.o_proj.weight False
+feat_decoder.estimator.decoder.layers.9.mlp.gate_proj.weight False
+feat_decoder.estimator.decoder.layers.9.mlp.up_proj.weight False
+feat_decoder.estimator.decoder.layers.9.mlp.down_proj.weight False
+feat_decoder.estimator.decoder.layers.9.input_layernorm.weight False
+feat_decoder.estimator.decoder.layers.9.post_attention_layernorm.weight False
+feat_decoder.estimator.decoder.layers.10.self_attn.q_proj.weight False
+feat_decoder.estimator.decoder.layers.10.self_attn.k_proj.weight False
+feat_decoder.estimator.decoder.layers.10.self_attn.v_proj.weight False
+feat_decoder.estimator.decoder.layers.10.self_attn.o_proj.weight False
+feat_decoder.estimator.decoder.layers.10.mlp.gate_proj.weight False
+feat_decoder.estimator.decoder.layers.10.mlp.up_proj.weight False
+feat_decoder.estimator.decoder.layers.10.mlp.down_proj.weight False
+feat_decoder.estimator.decoder.layers.10.input_layernorm.weight False
+feat_decoder.estimator.decoder.layers.10.post_attention_layernorm.weight False
+feat_decoder.estimator.decoder.layers.11.self_attn.q_proj.weight False
+feat_decoder.estimator.decoder.layers.11.self_attn.k_proj.weight False
+feat_decoder.estimator.decoder.layers.11.self_attn.v_proj.weight False
+feat_decoder.estimator.decoder.layers.11.self_attn.o_proj.weight False
+feat_decoder.estimator.decoder.layers.11.mlp.gate_proj.weight False
+feat_decoder.estimator.decoder.layers.11.mlp.up_proj.weight False
+feat_decoder.estimator.decoder.layers.11.mlp.down_proj.weight False
+feat_decoder.estimator.decoder.layers.11.input_layernorm.weight False
+feat_decoder.estimator.decoder.layers.11.post_attention_layernorm.weight False
+feat_decoder.estimator.decoder.norm.weight False
+fsq_layer.in_proj.weight False
+fsq_layer.in_proj.bias False
+fsq_layer.out_proj.weight False
+fsq_layer.out_proj.bias False
+enc_to_lm_proj.weight False
+enc_to_lm_proj.bias False
+lm_to_dit_proj.weight False
+lm_to_dit_proj.bias False
+res_to_dit_proj.weight False
+res_to_dit_proj.bias False
+fusion_concat_proj.weight False
+fusion_concat_proj.bias False
+stop_proj.weight False
+stop_proj.bias False
+stop_head.weight False
+[train] step 0: loss/diff: 0.895439, loss/stop: 0.000832, lr: 0.000001, epoch: 0.000000, grad_norm: 0.117852
+[val] step 0: loss/total: 0.978069, loss/diff: 0.836504, loss/stop: 0.141566, log interval: 4.54s
+[Audio] Starting audio generation for 2 samples at step 0
+[Audio] Loaded reference audio for sample 0: duration=2.34s
+[Audio] Generating sample 0 with text: '(female, young, dialogue, sad, strong) 빨리 나가셔야 돼요....'
+  0%|          | 0/196 [00:00<?, ?it/s]  1%|          | 1/196 [00:00<00:55,  3.52it/s]  1%|          | 2/196 [00:00<00:45,  4.26it/s]  2%|▏         | 3/196 [00:00<00:42,  4.56it/s]  2%|▏         | 4/196 [00:00<00:40,  4.72it/s]  3%|▎         | 5/196 [00:01<00:40,  4.75it/s]  3%|▎         | 6/196 [00:01<00:39,  4.81it/s]  4%|▎         | 7/196 [00:01<00:38,  4.90it/s]  4%|▍         | 8/196 [00:01<00:38,  4.86it/s]  5%|▍         | 9/196 [00:01<00:38,  4.92it/s]  5%|▌         | 10/196 [00:02<00:37,  4.94it/s]  5%|▌         | 10/196 [00:02<00:41,  4.46it/s]
+[Audio] Generated audio for sample 0: duration=1.76s
+[Audio] Created mel spectrogram figure for sample 0
+[Audio] Loaded reference audio for sample 1: duration=3.02s
+[Audio] Generating sample 1 with text: '(male, senior, dialogue, happy, mild) 그런데 집에 너 혼자 ...'
+  0%|          | 0/262 [00:00<?, ?it/s]  0%|          | 1/262 [00:00<00:54,  4.81it/s]  1%|          | 2/262 [00:00<00:53,  4.90it/s]  1%|          | 3/262 [00:00<00:53,  4.84it/s]  2%|▏         | 4/262 [00:00<00:54,  4.76it/s]  2%|▏         | 5/262 [00:01<00:53,  4.80it/s]  2%|▏         | 6/262 [00:01<00:52,  4.87it/s]  3%|▎         | 7/262 [00:01<00:53,  4.81it/s]  3%|▎         | 8/262 [00:01<00:52,  4.85it/s]  3%|▎         | 9/262 [00:01<00:52,  4.85it/s]  4%|▍         | 10/262 [00:02<00:51,  4.88it/s]  4%|▍         | 11/262 [00:02<00:51,  4.90it/s]  5%|▍         | 12/262 [00:02<00:51,  4.90it/s]  5%|▍         | 13/262 [00:02<00:50,  4.94it/s]  5%|▌         | 14/262 [00:02<00:50,  4.94it/s]  5%|▌         | 14/262 [00:03<00:53,  4.65it/s]
+[Audio] Generated audio for sample 1: duration=2.40s
+[Audio] Created mel spectrogram figure for sample 1
+[train] step 10: loss/diff: 0.940134, loss/stop: 0.427271, lr: 0.000014, epoch: 0.016674, grad_norm: 0.107519, log interval: 49.14s
+[train] step 20: loss/diff: 0.862203, loss/stop: 0.033501, lr: 0.000026, epoch: 0.033347, grad_norm: 0.225873, log interval: 35.65s
+[train] step 30: loss/diff: 0.834612, loss/stop: 0.040233, lr: 0.000039, epoch: 0.050021, grad_norm: 0.271836, log interval: 34.88s
+[train] step 40: loss/diff: 0.836310, loss/stop: 0.079473, lr: 0.000051, epoch: 0.066694, grad_norm: 0.229468, log interval: 34.75s
+[train] step 50: loss/diff: 0.737276, loss/stop: 0.001611, lr: 0.000064, epoch: 0.083368, grad_norm: 0.276847, log interval: 34.42s
+[train] step 60: loss/diff: 0.732415, loss/stop: 0.153593, lr: 0.000076, epoch: 0.100042, grad_norm: 0.238601, log interval: 35.37s
+[train] step 70: loss/diff: 0.884048, loss/stop: 0.095581, lr: 0.000089, epoch: 0.116715, grad_norm: 0.143838, log interval: 34.14s
+[train] step 80: loss/diff: 0.843394, loss/stop: 0.046054, lr: 0.000100, epoch: 0.133389, grad_norm: 0.177576, log interval: 35.55s
+[train] step 90: loss/diff: 0.863307, loss/stop: 0.108783, lr: 0.000100, epoch: 0.150063, grad_norm: 0.142382, log interval: 35.02s
+[train] step 100: loss/diff: 0.847575, loss/stop: 0.007386, lr: 0.000100, epoch: 0.166736, grad_norm: 0.071705, log interval: 35.90s
+[train] step 110: loss/diff: 0.824280, loss/stop: 0.051502, lr: 0.000100, epoch: 0.183410, grad_norm: 0.116429, log interval: 34.77s
+[train] step 120: loss/diff: 0.797007, loss/stop: 0.002725, lr: 0.000100, epoch: 0.200083, grad_norm: 0.044223, log interval: 34.49s
+[train] step 130: loss/diff: 0.893320, loss/stop: 0.030815, lr: 0.000099, epoch: 0.216757, grad_norm: 0.104307, log interval: 34.29s
+[train] step 140: loss/diff: 0.750950, loss/stop: 0.000882, lr: 0.000099, epoch: 0.233431, grad_norm: 0.029576, log interval: 34.84s
+[train] step 150: loss/diff: 0.846710, loss/stop: 0.051451, lr: 0.000099, epoch: 0.250104, grad_norm: 0.044277, log interval: 35.02s
+[train] step 160: loss/diff: 0.913316, loss/stop: 0.001355, lr: 0.000098, epoch: 0.266778, grad_norm: 0.060284, log interval: 35.08s
+[train] step 170: loss/diff: 0.852535, loss/stop: 0.021123, lr: 0.000098, epoch: 0.283451, grad_norm: 0.047267, log interval: 34.95s
+[train] step 180: loss/diff: 0.762680, loss/stop: 0.001229, lr: 0.000097, epoch: 0.300125, grad_norm: 0.033803, log interval: 34.64s
+[train] step 190: loss/diff: 0.881104, loss/stop: 0.003492, lr: 0.000096, epoch: 0.316799, grad_norm: 0.064802, log interval: 35.36s
+[train] step 200: loss/diff: 0.707365, loss/stop: 0.003142, lr: 0.000096, epoch: 0.333472, grad_norm: 0.030001, log interval: 34.49s
+[val] step 200: loss/total: 0.834737, loss/diff: 0.828365, loss/stop: 0.006372, log interval: 2.77s
+[Audio] Starting audio generation for 2 samples at step 200
+[Audio] Loaded reference audio for sample 0: duration=2.34s
+[Audio] Generating sample 0 with text: '(female, young, dialogue, sad, strong) 빨리 나가셔야 돼요....'
+  0%|          | 0/196 [00:00<?, ?it/s]  1%|          | 1/196 [00:00<00:40,  4.85it/s]  1%|          | 2/196 [00:00<00:39,  4.88it/s]  2%|▏         | 3/196 [00:00<00:39,  4.87it/s]  2%|▏         | 4/196 [00:00<00:39,  4.89it/s]  3%|▎         | 5/196 [00:01<00:39,  4.88it/s]  3%|▎         | 6/196 [00:01<00:38,  4.89it/s]  4%|▎         | 7/196 [00:01<00:38,  4.89it/s]  4%|▍         | 8/196 [00:01<00:38,  4.89it/s]  4%|▍         | 8/196 [00:01<00:41,  4.49it/s]
+[Audio] Generated audio for sample 0: duration=1.44s
+[Audio] Created mel spectrogram figure for sample 0
+[Audio] Loaded reference audio for sample 1: duration=3.02s
+[Audio] Generating sample 1 with text: '(male, senior, dialogue, happy, mild) 그런데 집에 너 혼자 ...'
+  0%|          | 0/262 [00:00<?, ?it/s]  0%|          | 1/262 [00:00<00:53,  4.88it/s]  1%|          | 2/262 [00:00<00:58,  4.47it/s]  1%|          | 3/262 [00:00<00:55,  4.64it/s]  2%|▏         | 4/262 [00:00<00:54,  4.74it/s]  2%|▏         | 5/262 [00:01<00:54,  4.76it/s]  2%|▏         | 6/262 [00:01<00:52,  4.83it/s]  3%|▎         | 7/262 [00:01<00:52,  4.90it/s]  3%|▎         | 8/262 [00:01<00:54,  4.68it/s]  3%|▎         | 9/262 [00:01<00:53,  4.72it/s]  4%|▍         | 10/262 [00:02<00:52,  4.80it/s]  4%|▍         | 11/262 [00:02<00:51,  4.84it/s]  5%|▍         | 12/262 [00:02<00:51,  4.86it/s]  5%|▍         | 13/262 [00:02<00:51,  4.87it/s]  5%|▍         | 13/262 [00:02<00:54,  4.54it/s]
+[Audio] Generated audio for sample 1: duration=2.24s
+[Audio] Created mel spectrogram figure for sample 1
+[train] step 210: loss/diff: 0.808822, loss/stop: 0.007037, lr: 0.000095, epoch: 0.350146, grad_norm: 0.058791, log interval: 41.84s
+[train] step 220: loss/diff: 0.945786, loss/stop: 0.003266, lr: 0.000094, epoch: 0.366820, grad_norm: 0.028607, log interval: 34.82s
+[train] step 230: loss/diff: 0.846703, loss/stop: 0.000427, lr: 0.000093, epoch: 0.383493, grad_norm: 0.050799, log interval: 35.49s
+[train] step 240: loss/diff: 0.786088, loss/stop: 0.002117, lr: 0.000093, epoch: 0.400167, grad_norm: 0.034317, log interval: 34.42s
+[train] step 250: loss/diff: 0.733017, loss/stop: 0.005462, lr: 0.000092, epoch: 0.416840, grad_norm: 0.043580, log interval: 36.19s
+[train] step 260: loss/diff: 0.884500, loss/stop: 0.056121, lr: 0.000091, epoch: 0.433514, grad_norm: 0.066650, log interval: 35.00s
+[train] step 270: loss/diff: 0.842901, loss/stop: 0.006099, lr: 0.000090, epoch: 0.450188, grad_norm: 0.035600, log interval: 34.67s
+[train] step 280: loss/diff: 0.776510, loss/stop: 0.002119, lr: 0.000089, epoch: 0.466861, grad_norm: 0.032840, log interval: 34.87s
+[train] step 290: loss/diff: 0.859462, loss/stop: 0.004144, lr: 0.000088, epoch: 0.483535, grad_norm: 0.050868, log interval: 34.02s
+[train] step 300: loss/diff: 0.871111, loss/stop: 0.008328, lr: 0.000086, epoch: 0.500208, grad_norm: 0.036849, log interval: 34.57s
+[train] step 310: loss/diff: 0.836903, loss/stop: 0.000518, lr: 0.000085, epoch: 0.516882, grad_norm: 0.074205, log interval: 35.71s
+[train] step 320: loss/diff: 0.687271, loss/stop: 0.002060, lr: 0.000084, epoch: 0.533556, grad_norm: 0.047774, log interval: 34.80s
+[train] step 330: loss/diff: 0.923021, loss/stop: 0.002504, lr: 0.000083, epoch: 0.550229, grad_norm: 0.062403, log interval: 35.69s
+[train] step 340: loss/diff: 0.764434, loss/stop: 0.004992, lr: 0.000081, epoch: 0.566903, grad_norm: 0.033520, log interval: 35.24s
+[train] step 350: loss/diff: 0.769773, loss/stop: 0.006492, lr: 0.000080, epoch: 0.583576, grad_norm: 0.039796, log interval: 34.23s
+[train] step 360: loss/diff: 0.901288, loss/stop: 0.016368, lr: 0.000079, epoch: 0.600250, grad_norm: 0.042203, log interval: 34.71s
+[train] step 370: loss/diff: 0.812591, loss/stop: 0.000638, lr: 0.000077, epoch: 0.616924, grad_norm: 0.050094, log interval: 34.99s
+[train] step 380: loss/diff: 0.857360, loss/stop: 0.009646, lr: 0.000076, epoch: 0.633597, grad_norm: 0.050988, log interval: 35.15s
+[train] step 390: loss/diff: 0.905329, loss/stop: 0.001235, lr: 0.000074, epoch: 0.650271, grad_norm: 0.028413, log interval: 35.24s
+[train] step 400: loss/diff: 0.882055, loss/stop: 0.003528, lr: 0.000073, epoch: 0.666945, grad_norm: 0.041694, log interval: 36.04s
+[val] step 400: loss/total: 0.839342, loss/diff: 0.834500, loss/stop: 0.004842, log interval: 2.81s
+[Audio] Starting audio generation for 2 samples at step 400
+[Audio] Loaded reference audio for sample 0: duration=2.34s
+[Audio] Generating sample 0 with text: '(female, young, dialogue, sad, strong) 빨리 나가셔야 돼요....'
+  0%|          | 0/196 [00:00<?, ?it/s]  1%|          | 1/196 [00:00<00:39,  4.88it/s]  1%|          | 2/196 [00:00<00:39,  4.94it/s]  2%|▏         | 3/196 [00:00<00:38,  4.98it/s]  2%|▏         | 4/196 [00:00<00:38,  4.96it/s]  3%|▎         | 5/196 [00:01<00:38,  5.00it/s]  3%|▎         | 6/196 [00:01<00:38,  4.98it/s]  4%|▎         | 7/196 [00:01<00:38,  4.96it/s]  4%|▍         | 8/196 [00:01<00:38,  4.93it/s]  5%|▍         | 9/196 [00:01<00:37,  4.92it/s]  5%|▌         | 10/196 [00:02<00:37,  4.93it/s]  6%|▌         | 11/196 [00:02<00:37,  4.94it/s]  6%|▌         | 11/196 [00:02<00:39,  4.64it/s]
+[Audio] Generated audio for sample 0: duration=1.92s
+[Audio] Created mel spectrogram figure for sample 0
+[Audio] Loaded reference audio for sample 1: duration=3.02s
+[Audio] Generating sample 1 with text: '(male, senior, dialogue, happy, mild) 그런데 집에 너 혼자 ...'
+  0%|          | 0/262 [00:00<?, ?it/s]  0%|          | 1/262 [00:00<00:52,  4.98it/s]  1%|          | 2/262 [00:00<00:52,  4.98it/s]  1%|          | 3/262 [00:00<00:53,  4.89it/s]  2%|▏         | 4/262 [00:00<00:52,  4.92it/s]  2%|▏         | 5/262 [00:01<00:52,  4.92it/s]  2%|▏         | 6/262 [00:01<00:52,  4.92it/s]  3%|▎         | 7/262 [00:01<00:51,  4.95it/s]  3%|▎         | 8/262 [00:01<00:51,  4.91it/s]  3%|▎         | 9/262 [00:01<00:51,  4.90it/s]  4%|▍         | 10/262 [00:02<00:51,  4.91it/s]  4%|▍         | 11/262 [00:02<00:51,  4.83it/s]  5%|▍         | 12/262 [00:02<00:51,  4.88it/s]  5%|▍         | 13/262 [00:02<00:50,  4.91it/s]  5%|▌         | 14/262 [00:02<00:50,  4.90it/s]  6%|▌         | 15/262 [00:03<00:50,  4.92it/s]  6%|▌         | 15/262 [00:03<00:52,  4.69it/s]
+[Audio] Generated audio for sample 1: duration=2.56s
+[Audio] Created mel spectrogram figure for sample 1
+[train] step 410: loss/diff: 0.831112, loss/stop: 0.059766, lr: 0.000071, epoch: 0.683618, grad_norm: 0.077143, log interval: 42.18s
+[train] step 420: loss/diff: 0.753249, loss/stop: 0.032274, lr: 0.000070, epoch: 0.700292, grad_norm: 0.033642, log interval: 34.61s
+[train] step 430: loss/diff: 0.777795, loss/stop: 0.001912, lr: 0.000068, epoch: 0.716965, grad_norm: 0.037639, log interval: 34.91s
+[train] step 440: loss/diff: 0.832172, loss/stop: 0.001036, lr: 0.000067, epoch: 0.733639, grad_norm: 0.026901, log interval: 34.92s
+[train] step 450: loss/diff: 0.702538, loss/stop: 0.001145, lr: 0.000065, epoch: 0.750313, grad_norm: 0.038621, log interval: 34.93s
+[train] step 460: loss/diff: 0.796147, loss/stop: 0.000528, lr: 0.000063, epoch: 0.766986, grad_norm: 0.045246, log interval: 35.59s
+[train] step 470: loss/diff: 0.701807, loss/stop: 0.001084, lr: 0.000062, epoch: 0.783660, grad_norm: 0.064405, log interval: 34.74s
+[train] step 480: loss/diff: 0.785873, loss/stop: 0.009662, lr: 0.000060, epoch: 0.800333, grad_norm: 0.052346, log interval: 35.78s
+[train] step 490: loss/diff: 0.845073, loss/stop: 0.004328, lr: 0.000058, epoch: 0.817007, grad_norm: 0.058458, log interval: 34.77s
+[train] step 500: loss/diff: 0.782521, loss/stop: 0.001471, lr: 0.000057, epoch: 0.833681, grad_norm: 0.033836, log interval: 34.04s
+[train] step 510: loss/diff: 0.899356, loss/stop: 0.010978, lr: 0.000055, epoch: 0.850354, grad_norm: 0.043098, log interval: 35.62s
+[train] step 520: loss/diff: 0.742801, loss/stop: 0.060796, lr: 0.000053, epoch: 0.867028, grad_norm: 0.090561, log interval: 35.25s
+[train] step 530: loss/diff: 0.777019, loss/stop: 0.005332, lr: 0.000052, epoch: 0.883702, grad_norm: 0.060550, log interval: 35.61s
+[train] step 540: loss/diff: 0.894512, loss/stop: 0.007703, lr: 0.000050, epoch: 0.900375, grad_norm: 0.037896, log interval: 35.49s
+[train] step 550: loss/diff: 0.954660, loss/stop: 0.001854, lr: 0.000048, epoch: 0.917049, grad_norm: 0.036805, log interval: 35.11s
+[train] step 560: loss/diff: 0.733231, loss/stop: 0.001393, lr: 0.000046, epoch: 0.933722, grad_norm: 0.028775, log interval: 35.40s
+[train] step 570: loss/diff: 0.739135, loss/stop: 0.014172, lr: 0.000045, epoch: 0.950396, grad_norm: 0.056877, log interval: 35.26s
+[train] step 580: loss/diff: 0.737244, loss/stop: 0.000240, lr: 0.000043, epoch: 0.967070, grad_norm: 0.057359, log interval: 35.22s
+[train] step 590: loss/diff: 0.900731, loss/stop: 0.000170, lr: 0.000041, epoch: 0.983743, grad_norm: 0.042202, log interval: 35.53s
+[train] step 600: loss/diff: 0.795368, loss/stop: 0.064156, lr: 0.000040, epoch: 1.000417, grad_norm: 0.048999, log interval: 36.19s
+[val] step 600: loss/total: 0.803984, loss/diff: 0.793310, loss/stop: 0.010674, log interval: 2.79s
+[Audio] Starting audio generation for 2 samples at step 600
+[Audio] Loaded reference audio for sample 0: duration=2.34s
+[Audio] Generating sample 0 with text: '(female, young, dialogue, sad, strong) 빨리 나가셔야 돼요....'
+  0%|          | 0/196 [00:00<?, ?it/s]  1%|          | 1/196 [00:00<00:40,  4.80it/s]  1%|          | 2/196 [00:00<00:40,  4.82it/s]  2%|▏         | 3/196 [00:00<00:40,  4.79it/s]  2%|▏         | 4/196 [00:00<00:40,  4.79it/s]  3%|▎         | 5/196 [00:01<00:39,  4.82it/s]  3%|▎         | 6/196 [00:01<00:39,  4.83it/s]  4%|▎         | 7/196 [00:01<00:39,  4.84it/s]  4%|▍         | 8/196 [00:01<00:38,  4.85it/s]  5%|▍         | 9/196 [00:01<00:38,  4.83it/s]  5%|▌         | 10/196 [00:02<00:38,  4.83it/s]  6%|▌         | 11/196 [00:02<00:38,  4.83it/s]  6%|▌         | 11/196 [00:02<00:40,  4.53it/s]
+[Audio] Generated audio for sample 0: duration=1.92s
+[Audio] Created mel spectrogram figure for sample 0
+[Audio] Loaded reference audio for sample 1: duration=3.02s
+[Audio] Generating sample 1 with text: '(male, senior, dialogue, happy, mild) 그런데 집에 너 혼자 ...'
+  0%|          | 0/262 [00:00<?, ?it/s]  0%|          | 1/262 [00:00<00:54,  4.75it/s]  1%|          | 2/262 [00:00<00:54,  4.77it/s]  1%|          | 3/262 [00:00<00:54,  4.79it/s]  2%|▏         | 4/262 [00:00<00:53,  4.79it/s]  2%|▏         | 5/262 [00:01<00:54,  4.74it/s]  2%|▏         | 6/262 [00:01<00:54,  4.68it/s]  3%|▎         | 7/262 [00:01<00:54,  4.71it/s]  3%|▎         | 8/262 [00:01<00:54,  4.70it/s]  3%|▎         | 9/262 [00:01<00:53,  4.69it/s]  4%|▍         | 10/262 [00:02<00:53,  4.71it/s]  4%|▍         | 11/262 [00:02<00:53,  4.72it/s]  5%|▍         | 12/262 [00:02<00:52,  4.74it/s]  5%|▍         | 13/262 [00:02<00:52,  4.76it/s]  5%|▌         | 14/262 [00:02<00:52,  4.69it/s]  5%|▌         | 14/262 [00:03<00:55,  4.48it/s]
+[Audio] Generated audio for sample 1: duration=2.40s
+[Audio] Created mel spectrogram figure for sample 1
+[train] step 610: loss/diff: 0.873847, loss/stop: 0.002757, lr: 0.000038, epoch: 1.017090, grad_norm: 0.057673, log interval: 42.46s
+[train] step 620: loss/diff: 0.891600, loss/stop: 0.029366, lr: 0.000036, epoch: 1.033764, grad_norm: 0.062226, log interval: 35.34s
+[train] step 630: loss/diff: 0.820853, loss/stop: 0.006351, lr: 0.000035, epoch: 1.050438, grad_norm: 0.050209, log interval: 35.60s
+[train] step 640: loss/diff: 0.690693, loss/stop: 0.041406, lr: 0.000033, epoch: 1.067111, grad_norm: 0.065299, log interval: 35.09s
+[train] step 650: loss/diff: 0.805811, loss/stop: 0.053441, lr: 0.000031, epoch: 1.083785, grad_norm: 0.061979, log interval: 35.42s
+[train] step 660: loss/diff: 0.696258, loss/stop: 0.000828, lr: 0.000030, epoch: 1.100459, grad_norm: 0.033872, log interval: 34.83s
+[train] step 670: loss/diff: 0.761570, loss/stop: 0.016221, lr: 0.000028, epoch: 1.117132, grad_norm: 0.033991, log interval: 35.39s
+[train] step 680: loss/diff: 0.799774, loss/stop: 0.012174, lr: 0.000027, epoch: 1.133806, grad_norm: 0.049651, log interval: 36.49s
+[train] step 690: loss/diff: 0.782144, loss/stop: 0.000752, lr: 0.000025, epoch: 1.150479, grad_norm: 0.045706, log interval: 35.22s
+[train] step 700: loss/diff: 0.795385, loss/stop: 0.000284, lr: 0.000024, epoch: 1.167153, grad_norm: 0.037427, log interval: 34.96s
+[train] step 710: loss/diff: 0.811554, loss/stop: 0.000739, lr: 0.000022, epoch: 1.183827, grad_norm: 0.045889, log interval: 34.59s
+[train] step 720: loss/diff: 0.756423, loss/stop: 0.001337, lr: 0.000021, epoch: 1.200500, grad_norm: 0.029651, log interval: 36.20s
+[train] step 730: loss/diff: 0.805729, loss/stop: 0.002221, lr: 0.000020, epoch: 1.217174, grad_norm: 0.044243, log interval: 35.99s
+[train] step 740: loss/diff: 0.886852, loss/stop: 0.002091, lr: 0.000018, epoch: 1.233847, grad_norm: 0.047758, log interval: 35.14s
+[train] step 750: loss/diff: 0.840915, loss/stop: 0.000184, lr: 0.000017, epoch: 1.250521, grad_norm: 0.036465, log interval: 33.94s
+[train] step 760: loss/diff: 0.787077, loss/stop: 0.000356, lr: 0.000016, epoch: 1.267195, grad_norm: 0.047022, log interval: 35.81s
+[train] step 770: loss/diff: 0.762180, loss/stop: 0.000271, lr: 0.000015, epoch: 1.283868, grad_norm: 0.044628, log interval: 35.33s
+[train] step 780: loss/diff: 0.846906, loss/stop: 0.007842, lr: 0.000013, epoch: 1.300542, grad_norm: 0.037240, log interval: 34.63s
+[train] step 790: loss/diff: 0.843722, loss/stop: 0.036453, lr: 0.000012, epoch: 1.317216, grad_norm: 0.071925, log interval: 34.93s
+[train] step 800: loss/diff: 0.817062, loss/stop: 0.001570, lr: 0.000011, epoch: 1.333889, grad_norm: 0.033668, log interval: 35.02s
+[val] step 800: loss/total: 0.840335, loss/diff: 0.836214, loss/stop: 0.004121, log interval: 2.81s
+[Audio] Starting audio generation for 2 samples at step 800
+[Audio] Loaded reference audio for sample 0: duration=2.34s
+[Audio] Generating sample 0 with text: '(female, young, dialogue, sad, strong) 빨리 나가셔야 돼요....'
+  0%|          | 0/196 [00:00<?, ?it/s]  1%|          | 1/196 [00:00<00:39,  4.92it/s]  1%|          | 2/196 [00:00<00:39,  4.92it/s]  2%|▏         | 3/196 [00:00<00:39,  4.89it/s]  2%|▏         | 4/196 [00:00<00:39,  4.90it/s]  3%|▎         | 5/196 [00:01<00:38,  4.91it/s]  3%|▎         | 6/196 [00:01<00:39,  4.82it/s]  4%|▎         | 7/196 [00:01<00:38,  4.85it/s]  4%|▍         | 8/196 [00:01<00:38,  4.88it/s]  5%|▍         | 9/196 [00:01<00:38,  4.89it/s]  5%|▌         | 10/196 [00:02<00:38,  4.83it/s]  6%|▌         | 11/196 [00:02<00:37,  4.87it/s]  6%|▌         | 11/196 [00:02<00:40,  4.56it/s]
+[Audio] Generated audio for sample 0: duration=1.92s
+[Audio] Created mel spectrogram figure for sample 0
+[Audio] Loaded reference audio for sample 1: duration=3.02s
+[Audio] Generating sample 1 with text: '(male, senior, dialogue, happy, mild) 그런데 집에 너 혼자 ...'
+  0%|          | 0/262 [00:00<?, ?it/s]  0%|          | 1/262 [00:00<00:54,  4.81it/s]  1%|          | 2/262 [00:00<00:52,  4.91it/s]  1%|          | 3/262 [00:00<00:52,  4.92it/s]  2%|▏         | 4/262 [00:00<00:52,  4.95it/s]  2%|▏         | 5/262 [00:01<00:51,  4.96it/s]  2%|▏         | 6/262 [00:01<00:53,  4.74it/s]  3%|▎         | 7/262 [00:01<00:53,  4.81it/s]  3%|▎         | 8/262 [00:01<00:52,  4.85it/s]  3%|▎         | 9/262 [00:01<00:51,  4.88it/s]  4%|▍         | 10/262 [00:02<00:51,  4.90it/s]  4%|▍         | 11/262 [00:02<00:50,  4.92it/s]  5%|▍         | 12/262 [00:02<00:50,  4.94it/s]  5%|▍         | 13/262 [00:02<00:50,  4.95it/s]  5%|▌         | 14/262 [00:02<00:50,  4.95it/s]  5%|▌         | 14/262 [00:02<00:53,  4.67it/s]
+[Audio] Generated audio for sample 1: duration=2.40s
+[Audio] Created mel spectrogram figure for sample 1
+[train] step 810: loss/diff: 0.847583, loss/stop: 0.005685, lr: 0.000010, epoch: 1.350563, grad_norm: 0.049438, log interval: 41.99s
+[train] step 820: loss/diff: 0.729282, loss/stop: 0.000787, lr: 0.000009, epoch: 1.367236, grad_norm: 0.033574, log interval: 35.28s
+[train] step 830: loss/diff: 0.835055, loss/stop: 0.000253, lr: 0.000008, epoch: 1.383910, grad_norm: 0.029797, log interval: 34.79s
+[train] step 840: loss/diff: 0.723250, loss/stop: 0.000584, lr: 0.000007, epoch: 1.400584, grad_norm: 0.046863, log interval: 35.08s
+[train] step 850: loss/diff: 0.768238, loss/stop: 0.000347, lr: 0.000006, epoch: 1.417257, grad_norm: 0.035012, log interval: 34.79s
+[train] step 860: loss/diff: 0.819186, loss/stop: 0.005090, lr: 0.000006, epoch: 1.433931, grad_norm: 0.032679, log interval: 35.18s
+[train] step 870: loss/diff: 0.820204, loss/stop: 0.000543, lr: 0.000005, epoch: 1.450604, grad_norm: 0.043687, log interval: 35.35s
+[train] step 880: loss/diff: 0.818429, loss/stop: 0.002401, lr: 0.000004, epoch: 1.467278, grad_norm: 0.052578, log interval: 34.84s
+[train] step 890: loss/diff: 0.858695, loss/stop: 0.000566, lr: 0.000003, epoch: 1.483952, grad_norm: 0.059211, log interval: 34.72s
+[train] step 900: loss/diff: 0.807451, loss/stop: 0.045787, lr: 0.000003, epoch: 1.500625, grad_norm: 0.065610, log interval: 35.26s
+[train] step 910: loss/diff: 0.720294, loss/stop: 0.000265, lr: 0.000002, epoch: 1.517299, grad_norm: 0.051422, log interval: 36.13s
+[train] step 920: loss/diff: 0.809571, loss/stop: 0.000584, lr: 0.000002, epoch: 1.533972, grad_norm: 0.032392, log interval: 34.44s
+[train] step 930: loss/diff: 0.919256, loss/stop: 0.001598, lr: 0.000001, epoch: 1.550646, grad_norm: 0.046926, log interval: 35.09s
+[train] step 940: loss/diff: 0.880294, loss/stop: 0.001301, lr: 0.000001, epoch: 1.567320, grad_norm: 0.042446, log interval: 34.03s
+[train] step 950: loss/diff: 0.807131, loss/stop: 0.002058, lr: 0.000001, epoch: 1.583993, grad_norm: 0.035831, log interval: 35.54s
+[train] step 960: loss/diff: 0.813672, loss/stop: 0.019674, lr: 0.000000, epoch: 1.600667, grad_norm: 0.041582, log interval: 34.28s
+[train] step 970: loss/diff: 0.801811, loss/stop: 0.025763, lr: 0.000000, epoch: 1.617341, grad_norm: 0.052071, log interval: 35.17s
+[train] step 980: loss/diff: 0.855321, loss/stop: 0.001525, lr: 0.000000, epoch: 1.634014, grad_norm: 0.052293, log interval: 36.05s
+[train] step 990: loss/diff: 0.780802, loss/stop: 0.002174, lr: 0.000000, epoch: 1.650688, grad_norm: 0.035721, log interval: 36.67s
+[train] step 999: loss/diff: 0.819179, loss/stop: 0.002234, lr: 0.000000, epoch: 1.665694, grad_norm: 0.045837, log interval: 31.98s
+[val] step 999: loss/total: 0.846760, loss/diff: 0.842381, loss/stop: 0.004379, log interval: 2.83s
+[Audio] Starting audio generation for 2 samples at step 999
+[Audio] Loaded reference audio for sample 0: duration=2.34s
+[Audio] Generating sample 0 with text: '(female, young, dialogue, sad, strong) 빨리 나가셔야 돼요....'
+  0%|          | 0/196 [00:00<?, ?it/s]  1%|          | 1/196 [00:00<00:41,  4.66it/s]  1%|          | 2/196 [00:00<00:43,  4.49it/s]  2%|▏         | 3/196 [00:00<00:42,  4.58it/s]  2%|▏         | 4/196 [00:00<00:41,  4.64it/s]  3%|▎         | 5/196 [00:01<00:40,  4.68it/s]  3%|▎         | 6/196 [00:01<00:40,  4.73it/s]  4%|▎         | 7/196 [00:01<00:39,  4.75it/s]  4%|▍         | 8/196 [00:01<00:39,  4.77it/s]  5%|▍         | 9/196 [00:01<00:39,  4.78it/s]  5%|▌         | 10/196 [00:02<00:38,  4.78it/s]  6%|▌         | 11/196 [00:02<00:38,  4.78it/s]  6%|▌         | 11/196 [00:02<00:41,  4.44it/s]
+[Audio] Generated audio for sample 0: duration=1.92s
+[Audio] Created mel spectrogram figure for sample 0
+[Audio] Loaded reference audio for sample 1: duration=3.02s
+[Audio] Generating sample 1 with text: '(male, senior, dialogue, happy, mild) 그런데 집에 너 혼자 ...'
+  0%|          | 0/262 [00:00<?, ?it/s]  0%|          | 1/262 [00:00<00:55,  4.71it/s]  1%|          | 2/262 [00:00<00:55,  4.67it/s]  1%|          | 3/262 [00:00<00:55,  4.65it/s]  2%|▏         | 4/262 [00:00<00:54,  4.69it/s]  2%|▏         | 5/262 [00:01<00:54,  4.71it/s]  2%|▏         | 6/262 [00:01<00:54,  4.73it/s]  3%|▎         | 7/262 [00:01<00:54,  4.72it/s]  3%|▎         | 8/262 [00:01<00:54,  4.70it/s]  3%|▎         | 9/262 [00:01<00:53,  4.71it/s]  4%|▍         | 10/262 [00:02<00:53,  4.72it/s]  4%|▍         | 11/262 [00:02<00:53,  4.73it/s]  5%|▍         | 12/262 [00:02<00:52,  4.75it/s]  5%|▍         | 13/262 [00:02<00:52,  4.75it/s]  5%|▌         | 14/262 [00:02<00:52,  4.76it/s]  6%|▌         | 15/262 [00:03<00:53,  4.65it/s]  6%|▌         | 16/262 [00:03<00:52,  4.66it/s]  6%|▋         | 17/262 [00:03<00:52,  4.66it/s]  7%|▋         | 18/262 [00:03<00:52,  4.65it/s]  7%|▋         | 18/262 [00:03<00:54,  4.51it/s]
+[Audio] Generated audio for sample 1: duration=3.04s
+[Audio] Created mel spectrogram figure for sample 1
+
+[Audio] Created mel spectrogram figure for sample 1

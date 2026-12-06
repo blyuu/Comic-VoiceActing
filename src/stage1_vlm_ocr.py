@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """
-Stage 1: Multi-Panel Gemini Flash OCR, Speaker Attribution, Age Tier & Emotion Arc Extraction.
+Stage 1: Multi-Panel Gemini Flash OCR, Speaker Attribution, Relationship Analysis,
+Age Tier, Emotion Arc, Speech Style (narration vs dialogue) & Intensity (none/mild/strong).
 Reads sequential panel images from --panels and saves structured JSON to <out>/phase_a/ocr_script.json.
+Fully compatible with LoRA v3, v4, and v5.
 """
 import argparse
 import base64
@@ -16,7 +18,7 @@ from pathlib import Path
 from PIL import Image
 
 
-PROMPT = """당신은 한국 웹툰 오디오 더빙용 정밀 OCR 및 화자 분석 전문가입니다.
+PROMPT = """당신은 한국 웹툰 오디오 더빙용 정밀 OCR, 인물 관계 분석 및 연기 디렉션 추출 전문가입니다.
 제공된 연속 웹툰 이미지들을 순서대로 읽고 다음을 정확히 추출하세요:
 
 1. `characters`: 대사를 말하는 모든 등장인물(화자) 목록.
@@ -26,10 +28,14 @@ PROMPT = """당신은 한국 웹툰 오디오 더빙용 정밀 OCR 및 화자 �
    - `age_group` (`teen`, `20s`, `30s`, `40s`, `60s_plus` 중 가장 적합한 1개)
    - `visual_summary` (외형 특징 한국어 1문장)
    - `visible_panels` (얼굴/모습이 잘 보이는 패널 번호 리스트)
-2. `lines`: 첫 컷부터 마지막 컷까지 위→아래 읽기 순서로 모든 말풍선·속마음·내레이션 원문을 정확히 OCR 추출.
+2. `relationships`: 등장인물 쌍 간의 관계 및 평상시 대화 분위기 (예: 가족·따뜻함, 같은 학교 친구·설렘, 적대·긴장 등).
+3. `lines`: 첫 컷부터 마지막 컷까지 위→아래 읽기 순서로 모든 말풍선·속마음·내레이션 원문을 정확히 OCR 추출.
    - 효과음(SFX)은 제외하고 실제 대사만 추출하세요.
    - `line_id` (`p01-01` 형식), `panel`, `character_id`, `kind` (`speech` | `thought` | `narration`), `text` (원문 한글),
-     `scene_emotion` (영어 1~2단어), `lora_emotion` (`neutral` | `angry` | `sad` | `happy`).
+     `v5_style` (`narration`: 내레이션/속마음 독백일 때 | `dialogue`: 상대에게 건네는 대면 대화일 때),
+     `scene_emotion` (영어 1~2단어), `lora_emotion` (`neutral` | `angry` | `sad` | `happy`),
+     `lora_intensity` (`none`: `lora_emotion`이 `neutral`일 때 | `mild`: 가족·친구·연인 사이의 따뜻하고 자연스러운 일상 대화, 잔잔한 쓸쓸함·수줍음 등 | `strong`: 감정이 뚜렷하게 터지는 환호·외침·격노·오열 등).
+   - 중요: 가족·연인·친한 사이에서 미소나 온기가 느껴지는 일상 대면 대화는 무조건 `neutral`로 뭉개지 말고, 장면 분위기와 인물 관계를 근거로 `happy + mild`처럼 적절한 감정과 강도를 스스로 판단하세요.
 
 JSON으로만 응답하세요."""
 
@@ -52,6 +58,19 @@ SCHEMA = {
                 "required": ["character_id", "display_name", "gender", "age_group", "visual_summary", "visible_panels"],
             },
         },
+        "relationships": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "char_a": {"type": "string"},
+                    "char_b": {"type": "string"},
+                    "relation": {"type": "string"},
+                    "default_tone": {"type": "string"},
+                },
+                "required": ["char_a", "char_b", "relation", "default_tone"],
+            },
+        },
         "lines": {
             "type": "array",
             "items": {
@@ -61,15 +80,20 @@ SCHEMA = {
                     "panel": {"type": "integer"},
                     "character_id": {"type": "string"},
                     "kind": {"type": "string", "enum": ["speech", "thought", "narration"]},
+                    "v5_style": {"type": "string", "enum": ["narration", "dialogue"]},
                     "text": {"type": "string"},
                     "scene_emotion": {"type": "string"},
                     "lora_emotion": {"type": "string", "enum": ["neutral", "angry", "sad", "happy"]},
+                    "lora_intensity": {"type": "string", "enum": ["none", "mild", "strong"]},
                 },
-                "required": ["line_id", "panel", "character_id", "kind", "text", "scene_emotion", "lora_emotion"],
+                "required": [
+                    "line_id", "panel", "character_id", "kind", "v5_style",
+                    "text", "scene_emotion", "lora_emotion", "lora_intensity",
+                ],
             },
         },
     },
-    "required": ["scene_summary", "characters", "lines"],
+    "required": ["scene_summary", "characters", "relationships", "lines"],
 }
 
 

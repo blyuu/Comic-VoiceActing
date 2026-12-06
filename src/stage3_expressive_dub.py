@@ -95,7 +95,7 @@ def pick_recipe(gender: str, age_tier: str, emo: str) -> tuple[float, float, flo
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", required=True)
-    ap.add_argument("--lora-version", choices=["v4", "v3"], default="v4")
+    ap.add_argument("--lora-version", choices=["v5", "v4", "v3"], default="v4")
     ap.add_argument("--lora-ckpt", required=True)
     ap.add_argument("--voxcpm-model", default="openbmb/VoxCPM2")
     ap.add_argument("--voxcpm-src", default="")
@@ -172,7 +172,18 @@ def main():
         n_chars = len([ch for ch in l["text"] if not ch.isspace()])
         dur_min = max(0.65, n_chars * 0.065)
         dur_max = max(2.8, n_chars * 0.38 + 1.0)
-        tag = f"({gender}, {age_tier}, {emo})" if args.lora_version == "v4" else f"({gender}, {emo})"
+        if args.lora_version == "v5":
+            style = l.get("v5_style") or ("narration" if l.get("kind") in ("narration", "thought") else "dialogue")
+            intensity = l.get("lora_intensity") or ("none" if emo == "neutral" else "mild")
+            if style == "narration" or emo == "neutral":
+                tag = f"({gender}, {age_tier}, {style}, {emo})"
+            else:
+                inten = "mild" if intensity == "mild" else "strong"
+                tag = f"({gender}, {age_tier}, dialogue, {emo}, {inten})"
+        elif args.lora_version == "v4":
+            tag = f"({gender}, {age_tier}, {emo})"
+        else:
+            tag = f"({gender}, {emo})"
 
         best = None
         for idx, seed in enumerate(SEEDS, start=1):
