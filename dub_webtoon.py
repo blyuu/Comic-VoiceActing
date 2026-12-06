@@ -33,7 +33,7 @@ def main():
     ap = argparse.ArgumentParser(description="End-to-End Automated Webtoon Dubbing CLI (Part A + Part B)")
     ap.add_argument("--panels", default="./cuts", help="Directory containing sequential webtoon panel images (default: ./cuts)")
     ap.add_argument("--out", default="./output", help="Output directory for dubbed audio & interactive index.html (default: ./output)")
-    ap.add_argument("--lora-version", choices=["v4", "v3"], default="v4", help="LoRA adapter version (default: v4 full-age 20s-60s)")
+    ap.add_argument("--lora-version", choices=["v5", "v4", "v3"], default="v4", help="LoRA adapter version (default: v4 full-age 20s-60s; v5 adds style x intensity)")
     ap.add_argument("--lora-ckpt", default="", help="Optional custom LoRA checkpoint folder path")
     ap.add_argument("--qwen-model", default="Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign", help="HuggingFace ID or local snapshot dir for Qwen3 VoiceDesign")
     ap.add_argument("--voxcpm-model", default="openbmb/VoxCPM2", help="HuggingFace ID or local snapshot dir for VoxCPM2 (2B)")
@@ -53,7 +53,8 @@ def main():
     if not panels_dir.exists():
         raise SystemExit(f"[ERROR] Panels directory not found: {panels_dir}")
 
-    default_ckpt = ROOT / "weights" / ("lora_v4_step600" if args.lora_version == "v4" else "lora_v3_step400")
+    ckpt_map = {"v5": "lora_v5_step600", "v4": "lora_v4_step600", "v3": "lora_v3_step400"}
+    default_ckpt = ROOT / "weights" / ckpt_map[args.lora_version]
     lora_ckpt = Path(args.lora_ckpt).resolve() if args.lora_ckpt else default_ckpt
 
     # Stage 1: Multi-Panel VLM OCR & Narrative Arc
