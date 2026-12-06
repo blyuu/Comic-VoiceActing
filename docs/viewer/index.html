@@ -1,0 +1,1863 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>규격 외 각성자 — Webtoon Viewer | Emotion-Aware Webtoon Voice Synthesis</title>
+  <meta name="description" content="comic.naver.com 스타일 스크롤형 웹툰 AI 자동 더빙 뷰어 — 말풍선 클릭 재생, 스크롤 연동 자동 더빙, 모델 A/B 즉시 비교." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;700;800&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --naver-green: #00dc64;
+      --naver-green-dark: #00b853;
+      --naver-green-soft: #e9fbf0;
+      --naver-green-border: #a9ebc3;
+      --bg-page: #f5f6f8;
+      --bg-white: #ffffff;
+      --border: #ebebeb;
+      --border-strong: #dadde2;
+      --ink: #111111;
+      --ink-2: #444444;
+      --muted: #767676;
+      --comic-w: 690px;
+      --header-h: 56px;
+      --font-sans: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-en: 'DM Sans', 'Noto Sans KR', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg-page);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+      padding-top: var(--header-h);
+      padding-bottom: 96px;
+      min-width: 320px;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, select { font: inherit; }
+    button { cursor: pointer; }
+
+    /* =================================================================
+       1. NAVER WEBTOON STYLE STICKY TOP BAR
+    ================================================================= */
+    .nv-header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: var(--header-h);
+      background: rgba(255, 255, 255, 0.98);
+      border-bottom: 1px solid var(--border);
+      z-index: 60;
+      transition: transform 0.22s ease;
+    }
+    body.focus-mode .nv-header {
+      transform: translateY(-100%);
+    }
+    body.focus-mode .nv-header:hover {
+      transform: translateY(0);
+    }
+    .nv-header-inner {
+      max-width: 1200px;
+      height: 100%;
+      margin: 0 auto;
+      padding: 0 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .nv-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .nv-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .nv-logo-mark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 26px;
+      padding: 0 8px;
+      border-radius: 5px;
+      background: var(--naver-green);
+      color: #ffffff;
+      font-family: var(--font-en);
+      font-weight: 800;
+      font-size: 12px;
+      letter-spacing: 0.02em;
+    }
+    .nv-logo-sub {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -0.03em;
+    }
+    .nv-sep {
+      width: 1px;
+      height: 15px;
+      background: #dedede;
+      flex-shrink: 0;
+    }
+    .nv-back-paper {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 9px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: #fafafa;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-2);
+      white-space: nowrap;
+      transition: border-color 0.14s, color 0.14s, background 0.14s;
+    }
+    .nv-back-paper:hover {
+      border-color: var(--naver-green);
+      color: var(--naver-green-dark);
+      background: var(--naver-green-soft);
+    }
+    .nv-ep-crumb {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      min-width: 0;
+      overflow: hidden;
+    }
+    .nv-series-name {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--ink);
+      white-space: nowrap;
+      letter-spacing: -0.03em;
+    }
+    .nv-ep-sub {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .nv-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .nv-ep-tabs {
+      display: inline-flex;
+      background: #f2f3f5;
+      border-radius: 7px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .nv-ep-tab {
+      border: 0;
+      background: transparent;
+      color: var(--ink-2);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 5px;
+      white-space: nowrap;
+      transition: background 0.14s, color 0.14s, box-shadow 0.14s;
+    }
+    .nv-ep-tab.active {
+      background: #ffffff;
+      color: var(--ink);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.09);
+    }
+    .nv-ep-tab.active::before {
+      content: "";
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--naver-green);
+      margin-right: 5px;
+      vertical-align: 1px;
+    }
+
+    .nv-model-select {
+      height: 32px;
+      padding: 0 10px;
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      background: #ffffff;
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 600;
+      max-width: 215px;
+      cursor: pointer;
+    }
+    .nv-model-select:focus {
+      outline: 2px solid var(--naver-green);
+      outline-offset: 1px;
+    }
+
+    .nv-dub-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 32px;
+      padding: 0 12px;
+      border-radius: 6px;
+      border: 1px solid var(--naver-green-border);
+      background: var(--naver-green-soft);
+      color: #047a38;
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+      transition: background 0.14s, color 0.14s, border-color 0.14s;
+    }
+    .nv-dub-toggle[aria-pressed="true"] {
+      background: var(--naver-green);
+      border-color: var(--naver-green);
+      color: #ffffff;
+    }
+    .nv-dub-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #047a38;
+    }
+    .nv-dub-toggle[aria-pressed="true"] .nv-dub-dot {
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.35);
+    }
+
+    .nv-progress-line {
+      position: absolute;
+      left: 0; right: 0; bottom: -1px;
+      height: 2.5px;
+      background: transparent;
+      pointer-events: none;
+    }
+    .nv-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--naver-green);
+      transition: width 0.08s linear;
+    }
+
+    /* =================================================================
+       2. EPISODE INFO STRIP (COMIC.NAVER.COM VIEWER TOP HEADER)
+    ================================================================= */
+    .nv-ep-banner-wrap {
+      background: var(--bg-white);
+      border-bottom: 1px solid var(--border);
+    }
+    .nv-ep-banner {
+      max-width: var(--comic-w);
+      margin: 0 auto;
+      padding: 20px 18px 18px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .nv-thumb {
+      width: 74px;
+      height: 74px;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+      background: #111;
+    }
+    .nv-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .nv-ep-meta {
+      flex: 1;
+      min-width: 0;
+    }
+    .nv-ep-title-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+      margin-bottom: 4px;
+    }
+    .nv-ep-title-row h1 {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      color: var(--ink);
+    }
+    .nv-badge-green {
+      display: inline-flex;
+      align-items: center;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: var(--naver-green-soft);
+      color: #05823d;
+      border: 1px solid var(--naver-green-border);
+    }
+    .nv-ep-subline {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin: 0 0 6px;
+    }
+    .nv-ep-subline strong {
+      color: var(--ink-2);
+      font-weight: 700;
+    }
+    .nv-ep-hint {
+      margin: 0;
+      font-size: 12px;
+      color: #555;
+      line-height: 1.5;
+    }
+    .nv-banner-cta {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .nv-play-all-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border: 0;
+      border-radius: 6px;
+      background: var(--naver-green);
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 800;
+      white-space: nowrap;
+      box-shadow: 0 2px 8px rgba(0, 220, 100, 0.26);
+      transition: background 0.14s, transform 0.12s;
+    }
+    .nv-play-all-btn:hover {
+      background: var(--naver-green-dark);
+      transform: translateY(-1px);
+    }
+    .nv-secondary-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 6px 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      background: #ffffff;
+      color: var(--ink-2);
+      font-size: 11.5px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .nv-secondary-btn:hover {
+      border-color: var(--ink-2);
+      color: var(--ink);
+    }
+
+    /* Notice strip under episode banner (Naver-style quick tip) */
+    .nv-tip-strip {
+      max-width: var(--comic-w);
+      margin: 0 auto;
+      padding: 0 18px 14px;
+    }
+    .nv-tip-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 6px;
+      background: #f8faf9;
+      border: 1px solid #e3ebe6;
+      font-size: 12px;
+      color: #365243;
+      flex-wrap: wrap;
+    }
+    .nv-tip-box b { color: #05823d; }
+    .nv-ab-quick {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: #2f4f3e;
+    }
+    .nv-ab-chip {
+      border: 1px solid #cfe0d6;
+      background: #ffffff;
+      color: #1c3a2b;
+      border-radius: 4px;
+      padding: 3px 7px;
+      font-size: 11px;
+      font-weight: 700;
+      font-family: var(--font-sans);
+    }
+    .nv-ab-chip.active {
+      background: #0f2419;
+      color: #7dffb4;
+      border-color: #0f2419;
+    }
+
+    /* =================================================================
+       3. CENTERED 690PX COMIC CANVAS (EXACT COMIC.NAVER.COM PROPORTION)
+    ================================================================= */
+    .nv-viewer-stage {
+      padding: 18px 0 28px;
+    }
+    .nv-comic-col {
+      width: min(var(--comic-w), 100%);
+      margin: 0 auto;
+      background: #10131a;
+      box-shadow: 0 2px 18px rgba(0, 0, 0, 0.08);
+      border-left: 1px solid #e2e5e9;
+      border-right: 1px solid #e2e5e9;
+    }
+
+    .panel {
+      position: relative;
+      width: 100%;
+      margin: 0;
+      overflow: hidden;
+      background: #131d2a;
+      isolation: isolate;
+    }
+    .panel img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .panel::after {
+      content: "";
+      pointer-events: none;
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(0deg, rgba(3, 8, 18, 0.22), transparent 22%);
+    }
+    .panel-cut-tag {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      z-index: 4;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: rgba(10, 14, 22, 0.62);
+      color: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(4px);
+      pointer-events: none;
+      opacity: 0.72;
+    }
+    .panel-gap {
+      height: clamp(54px, 11vw, 112px);
+      background: linear-gradient(180deg, #10131a, #161c29 50%, #10131a);
+      position: relative;
+    }
+    .panel-gap::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 25%;
+      height: 50%;
+      border-left: 1px solid rgba(88, 155, 173, 0.14);
+    }
+
+    /* Speech bubbles — exact coordinates from demo-male & demo-female */
+    .dialogue {
+      position: absolute;
+      z-index: 3;
+      left: var(--x);
+      top: var(--y);
+      width: var(--w);
+      min-width: 155px;
+      max-width: 74%;
+      padding: 15px 18px 14px;
+      background: #ffffff;
+      color: #15191f;
+      border-radius: 24px 25px 22px 24px;
+      box-shadow: 0 5px 14px rgba(7, 16, 29, 0.36);
+      line-height: 1.54;
+      font-size: clamp(12.5px, 2.05vw, 17.5px);
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.16s ease;
+    }
+    .dialogue::after {
+      content: "";
+      position: absolute;
+      left: 18%;
+      top: -15px;
+      border: 9px solid transparent;
+      border-bottom-color: #ffffff;
+      transform: rotate(-12deg);
+    }
+    .dialogue.right::after {
+      left: auto;
+      right: 16%;
+      transform: rotate(12deg);
+    }
+    .dialogue:hover {
+      box-shadow: 0 0 0 2.5px var(--naver-green), 0 8px 20px rgba(7, 16, 29, 0.45);
+      transform: translateY(-1px);
+    }
+    .dialogue.is-speaking {
+      box-shadow: 0 0 0 3.5px var(--naver-green), 0 0 24px rgba(0, 220, 100, 0.52);
+    }
+    .dialogue.thought {
+      background: rgba(10, 20, 38, 0.93);
+      color: #eef7ff;
+      border: 1px solid #93b9d1;
+      border-radius: 9px;
+      font-weight: 500;
+    }
+    .dialogue.thought::after {
+      border-bottom-color: #172638;
+    }
+    .dialogue.narration {
+      background: transparent;
+      border: 0;
+      box-shadow: none;
+      color: #ffffff;
+      text-align: center;
+      text-shadow: 0 2px 8px #000000;
+      font-weight: 600;
+      border-radius: 10px;
+    }
+    .dialogue.narration::after { display: none; }
+    .dialogue.narration:hover {
+      background: rgba(0, 0, 0, 0.32);
+      box-shadow: 0 0 0 2px var(--naver-green);
+    }
+    .dialogue.narration.is-speaking {
+      background: rgba(0, 22, 12, 0.48);
+      box-shadow: 0 0 0 2.5px var(--naver-green), 0 0 22px rgba(0, 220, 100, 0.42);
+    }
+
+    .dialogue-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+    .dialogue .speaker {
+      display: inline-block;
+      color: #058a48;
+      font-size: clamp(9.5px, 1.35vw, 11px);
+      font-weight: 900;
+      letter-spacing: 0.01em;
+    }
+    .dialogue.thought .speaker {
+      color: #7bd6f5;
+    }
+    .dialogue.narration .dialogue-head {
+      justify-content: center;
+      margin-bottom: 6px;
+    }
+    .dialogue.narration .speaker {
+      color: #6ef5a9;
+      background: rgba(0, 0, 0, 0.45);
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 10px;
+    }
+
+    .audio-pill-icon {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 11px;
+      padding: 0 2px;
+      flex-shrink: 0;
+    }
+    .audio-pill-icon i {
+      display: block;
+      width: 2.5px;
+      border-radius: 2px;
+      background: var(--naver-green);
+      opacity: 0.55;
+      transition: height 0.15s;
+    }
+    .audio-pill-icon i:nth-child(1) { height: 4px; }
+    .audio-pill-icon i:nth-child(2) { height: 9px; }
+    .audio-pill-icon i:nth-child(3) { height: 6px; }
+    .dialogue.is-speaking .audio-pill-icon i {
+      opacity: 1;
+      animation: nvEq 0.72s ease-in-out infinite alternate;
+    }
+    .dialogue.is-speaking .audio-pill-icon i:nth-child(2) { animation-delay: 0.18s; }
+    .dialogue.is-speaking .audio-pill-icon i:nth-child(3) { animation-delay: 0.34s; }
+    @keyframes nvEq {
+      0%   { height: 3px; }
+      100% { height: 11px; }
+    }
+
+    .dialogue p { margin: 0; }
+
+    .sfx {
+      position: absolute;
+      z-index: 3;
+      left: var(--x);
+      top: var(--y);
+      transform: rotate(var(--rot, -8deg));
+      color: #eaf8ff;
+      font-size: clamp(19px, 4.6vw, 44px);
+      font-weight: 900;
+      letter-spacing: -0.12em;
+      -webkit-text-stroke: 1px #101a2e;
+      text-shadow: 2px 5px 1px #091423, 0 0 14px #3cefff;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+    .sfx.gold {
+      color: #fff3b7;
+      text-shadow: 2px 5px 1px #302113, 0 0 17px #ffba39;
+    }
+
+    .end-card {
+      text-align: center;
+      padding: 72px 20px 80px;
+      background: radial-gradient(circle at 50% 0, #122b38, #0d111a 68%);
+      color: #f4f7f8;
+    }
+    .end-flare { color: var(--naver-green); font-size: 24px; }
+    .end-card p {
+      font-family: var(--font-en);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.26em;
+      color: #8ba5b2;
+      margin: 18px 0 6px;
+    }
+    .end-card h2 {
+      font-size: 30px;
+      margin: 0 0 8px;
+      letter-spacing: 0.22em;
+      padding-left: 0.22em;
+    }
+    .end-card span {
+      font-family: var(--font-en);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      color: #6ef5a9;
+    }
+
+    /* =================================================================
+       4. NAVER WEBTOON POST-EPISODE SECTION (RATING, AUTHOR NOTE, LIST)
+    ================================================================= */
+    .nv-post-section {
+      width: min(var(--comic-w), 100%);
+      margin: 18px auto 0;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .nv-card {
+      background: var(--bg-white);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 18px 20px;
+    }
+    .nv-action-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .nv-rating-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--ink-2);
+    }
+    .nv-star {
+      color: #ff4242;
+      font-size: 16px;
+      font-weight: 900;
+    }
+    .nv-action-btns {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .nv-btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: 5px;
+      background: #ffffff;
+      color: var(--ink-2);
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .nv-btn-outline:hover {
+      border-color: var(--naver-green);
+      color: #05823d;
+    }
+    .nv-btn-green {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 14px;
+      border: 0;
+      border-radius: 5px;
+      background: var(--naver-green);
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 800;
+    }
+    .nv-btn-green:hover { background: var(--naver-green-dark); }
+
+    /* Author's note */
+    .nv-author-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .nv-author-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--naver-green-soft);
+      border: 1px solid var(--naver-green-border);
+      color: #05823d;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 13px;
+    }
+    .nv-author-head strong { font-size: 13.5px; display: block; }
+    .nv-author-head span { font-size: 11.5px; color: var(--muted); }
+    .nv-author-text {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.72;
+      color: var(--ink-2);
+      word-break: keep-all;
+    }
+    .nv-author-text code {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      background: #f2f4f6;
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+
+    /* Episode switcher cards (Naver Webtoon bottom episode list) */
+    .nv-ep-list-title {
+      margin: 0 0 12px;
+      font-size: 14px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nv-ep-list-title span {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+    .nv-ep-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .nv-ep-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px;
+      border: 1.5px solid var(--border);
+      border-radius: 6px;
+      background: #ffffff;
+      text-align: left;
+      transition: border-color 0.14s, background 0.14s;
+    }
+    .nv-ep-card:hover { border-color: var(--naver-green); }
+    .nv-ep-card.active {
+      border-color: var(--naver-green);
+      background: var(--naver-green-soft);
+    }
+    .nv-ep-card img {
+      width: 60px;
+      height: 60px;
+      border-radius: 4px;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+    .nv-ep-card-body strong {
+      display: block;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 3px;
+    }
+    .nv-ep-card-body span {
+      display: block;
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    /* Transcript drawer */
+    .nv-transcript[hidden] { display: none; }
+    .nv-transcript h3 {
+      margin: 0 0 12px;
+      font-size: 14px;
+      font-weight: 800;
+    }
+    .nv-transcript-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 6px;
+    }
+    .nv-transcript-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 5px;
+      background: #f8f9fa;
+      border: 1px solid #eceff2;
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+    .nv-transcript-item:hover {
+      border-color: var(--naver-green);
+      background: var(--naver-green-soft);
+    }
+    .nv-transcript-item b {
+      color: #05823d;
+      margin-right: 6px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+    }
+    .nv-transcript-tag {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* =================================================================
+       5. FLOATING BOTTOM HUD DOCK (COMIC.NAVER.COM STYLE PLAYER BAR)
+    ================================================================= */
+    .nv-dock {
+      position: fixed;
+      left: 50%;
+      bottom: 14px;
+      transform: translateX(-50%);
+      z-index: 55;
+      width: min(690px, calc(100vw - 20px));
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid #dfe3e8;
+      border-radius: 12px;
+      box-shadow: 0 8px 28px rgba(15, 23, 42, 0.14);
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .nv-dock-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .nv-dock-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 32px;
+      min-width: 32px;
+      padding: 0 9px;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 700;
+      transition: border-color 0.14s, background 0.14s;
+    }
+    .nv-dock-btn:hover {
+      border-color: var(--naver-green);
+      color: #05823d;
+    }
+    .nv-dock-btn.primary {
+      background: var(--naver-green);
+      border-color: var(--naver-green);
+      color: #ffffff;
+      padding: 0 12px;
+    }
+    .nv-dock-btn.primary:hover {
+      background: var(--naver-green-dark);
+      color: #ffffff;
+    }
+    .nv-dock-btn.is-on {
+      background: var(--naver-green-soft);
+      border-color: var(--naver-green);
+      color: #047a38;
+    }
+
+    .nv-dock-status {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+    .nv-dock-line {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .nv-dock-meta {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .nv-dock-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .nv-cut-counter {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-2);
+      background: #f2f4f7;
+      padding: 4px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+    .nv-vol {
+      width: 58px;
+      accent-color: var(--naver-green);
+      cursor: pointer;
+    }
+
+    /* Right floating utility rail (Naver Webtoon PC viewer) */
+    .nv-side-rail {
+      position: fixed;
+      right: max(14px, calc((100vw - var(--comic-w)) / 2 - 64px));
+      bottom: 92px;
+      z-index: 40;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .nv-rail-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--ink-2);
+      font-size: 13px;
+      font-weight: 800;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.14s, color 0.14s;
+    }
+    .nv-rail-btn:hover {
+      border-color: var(--naver-green);
+      color: #05823d;
+    }
+    .nv-rail-btn.active {
+      background: var(--naver-green);
+      border-color: var(--naver-green);
+      color: #ffffff;
+    }
+
+    @media (max-width: 960px) {
+      .nv-ep-crumb { display: none; }
+      .nv-side-rail { display: none; }
+    }
+    @media (max-width: 720px) {
+      .nv-header-inner { padding: 0 10px; gap: 6px; }
+      .nv-logo-sub, .nv-sep { display: none; }
+      .nv-model-select { max-width: 130px; font-size: 11px; padding: 0 6px; }
+      .nv-ep-banner { flex-direction: column; align-items: flex-start; padding: 14px; }
+      .nv-banner-cta { flex-direction: row; width: 100%; }
+      .nv-play-all-btn { flex: 1; }
+      .nv-ep-grid { grid-template-columns: 1fr; }
+      .nv-vol, .nv-cut-counter { display: none; }
+      .nv-dock { padding: 7px 9px; gap: 6px; }
+      .dialogue {
+        padding: 10px 13px;
+        min-width: 110px;
+        max-width: 78%;
+        border-radius: 17px;
+        font-size: clamp(11px, 3vw, 14.5px);
+      }
+      .sfx { font-size: clamp(16px, 5.4vw, 32px); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =================================================================
+       STICKY NAVER WEBTOON STYLE TOP BAR
+  ================================================================= -->
+  <header class="nv-header" id="nvHeader">
+    <div class="nv-header-inner">
+      <div class="nv-left">
+        <a class="nv-logo" href="../index.html" title="연구 페이지로 이동">
+          <span class="nv-logo-mark">WEBTOON</span>
+          <span class="nv-logo-sub">AI 더빙</span>
+        </a>
+        <span class="nv-sep" aria-hidden="true"></span>
+        <a class="nv-back-paper" href="../index.html">← Research</a>
+        <div class="nv-ep-crumb">
+          <span class="nv-series-name">규격 외 각성자</span>
+          <span class="nv-ep-sub" id="headerEpLabel">1화 · 남성판 (20대사)</span>
+        </div>
+      </div>
+
+      <div class="nv-right">
+        <div class="nv-ep-tabs" role="tablist" aria-label="에피소드 버전 선택">
+          <button type="button" class="nv-ep-tab active" data-ep="male" role="tab" aria-selected="true">남성판</button>
+          <button type="button" class="nv-ep-tab" data-ep="female" role="tab" aria-selected="false">여성판</button>
+        </div>
+
+        <select id="modelSelect" class="nv-model-select" aria-label="더빙 모델 선택"></select>
+
+        <button type="button" id="autoDubBtn" class="nv-dub-toggle" aria-pressed="false" title="스크롤에 맞춰 자동 더빙 재생">
+          <span class="nv-dub-dot" aria-hidden="true"></span>
+          <span id="autoDubLabel">자동 더빙 OFF</span>
+        </button>
+      </div>
+    </div>
+    <div class="nv-progress-line"><div class="nv-progress-fill" id="progressFill"></div></div>
+  </header>
+
+  <!-- =================================================================
+       EPISODE INFO HEADER (COMIC.NAVER.COM STYLE)
+  ================================================================= -->
+  <section class="nv-ep-banner-wrap">
+    <div class="nv-ep-banner">
+      <div class="nv-thumb">
+        <img id="bannerThumb" src="../demo-male/assets/panels/14.jpg" alt="규격 외 각성자 썸네일" />
+      </div>
+      <div class="nv-ep-meta">
+        <div class="nv-ep-title-row">
+          <h1>규격 외 각성자</h1>
+          <span class="nv-badge-green" id="bannerBadge">1화 · 남성판</span>
+        </div>
+        <p class="nv-ep-subline" id="bannerSubline">
+          <strong>김준수 (Original AI Test Webtoon)</strong> · 액션 · 판타지 · 총 20대사 (내레이션 5 + 대사 15)
+        </p>
+        <p class="nv-ep-hint">
+          말풍선을 클릭하면 해당 대사의 AI 음성이 즉시 재생됩니다. 상단 모델 선택으로 최종 <b>LM-Only LoRA</b>와 기존 베이스라인을 실시간 비교해 보세요.
+        </p>
+      </div>
+      <div class="nv-banner-cta">
+        <button type="button" class="nv-play-all-btn" id="playFromStartBtn">▶ 처음부터 더빙 감상</button>
+        <button type="button" class="nv-secondary-btn" id="openTranscriptTop">대사 모아보기</button>
+      </div>
+    </div>
+
+    <div class="nv-tip-strip">
+      <div class="nv-tip-box">
+        <span><b>A/B 빠른 전환</b> — 재생 중 모델을 바꾸면 같은 대사를 바로 비교할 수 있습니다.</span>
+        <div class="nv-ab-quick" id="quickModelChips"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================================================================
+       CENTERED 690PX VERTICAL COMIC STRIP
+  ================================================================= -->
+  <main class="nv-viewer-stage">
+    <article class="nv-comic-col" id="comicCanvas" aria-label="웹툰 컷 뷰어"></article>
+
+    <!-- POST-EPISODE CARDS -->
+    <section class="nv-post-section">
+      <!-- Action Bar -->
+      <div class="nv-card nv-action-bar">
+        <div class="nv-rating-box">
+          <span class="nv-star">★</span>
+          <strong>Emotion-Aware AI Voice Acting</strong>
+          <span id="postMetaCount">20대사 · 24kHz / 48kHz WAV</span>
+        </div>
+        <div class="nv-action-btns">
+          <button type="button" class="nv-btn-outline" id="toggleTranscriptBtn">대사 모아보기</button>
+          <button type="button" class="nv-btn-green" id="switchOtherEpBtn">여성판 감상하기 ▶</button>
+          <a class="nv-btn-outline" href="../index.html">← 연구 페이지</a>
+        </div>
+      </div>
+
+      <!-- Transcript Drawer -->
+      <div class="nv-card nv-transcript" id="transcriptBox" hidden>
+        <h3 id="transcriptHeading">1화 전체 대사 목록 (클릭하여 해당 컷으로 이동·재생)</h3>
+        <ul class="nv-transcript-list" id="transcriptList"></ul>
+      </div>
+
+      <!-- Author's Note (작가의 말) -->
+      <div class="nv-card">
+        <div class="nv-author-head">
+          <span class="nv-author-avatar">작가</span>
+          <div>
+            <strong>작가의 말 · 연구자 노트</strong>
+            <span>Original Non-Commercial AI Test Webtoon</span>
+          </div>
+        </div>
+        <p class="nv-author-text">
+          본 웹툰 <b>《규격 외 각성자》</b>는 저작권 이슈 없이 AI 자동 더빙 파이프라인의 전 구간을 공개 검증하기 위해 직접 제작한 오리지널 테스트 작품입니다.
+          상단 모델 선택기에서 최종 <code>LM-Only LoRA</code>와 기존 베이스라인(남성 <code>v4.2</code> / 여성 <code>Qwen3 Base</code> · <code>Qwen3-VL 16kHz</code>)을 전환하며
+          <b>09컷(협박)</b>, <b>14컷(냉소)</b>, <b>15컷(도발)</b> 대사를 비교해 보시면 감정 연기와 음질 차이를 가장 선명하게 확인하실 수 있습니다.
+          (백도현 <code>13-01</code>의 짧은 발화 단축 한계와 내레이션·일상 대화 분리 개선은 후속 <code>LoRA v5</code>에서 보완 중입니다.)
+        </p>
+      </div>
+
+      <!-- Bottom Episode Switcher (Naver Webtoon 회차 목록) -->
+      <div class="nv-card">
+        <div class="nv-ep-list-title">
+          회차 · 버전 선택
+          <span>같은 1화 스토리 · 남/여 주인공 교차 검증</span>
+        </div>
+        <div class="nv-ep-grid">
+          <button type="button" class="nv-ep-card active" data-ep-card="male">
+            <img src="../demo-male/assets/panels/14.jpg" alt="남성판 썸네일" />
+            <div class="nv-ep-card-body">
+              <strong>1화 · 규격 외 각성자 (남성판)</strong>
+              <span>한서진(남) · 백도현(남) · 총 20대사 (내레이션 5 포함)<br />LM-Only LoRA Final vs v4.2 Baseline</span>
+            </div>
+          </button>
+          <button type="button" class="nv-ep-card" data-ep-card="female">
+            <img src="../demo-female/assets/panels/01-female.png" alt="여성판 썸네일" />
+            <div class="nv-ep-card-body">
+              <strong>1화 · 규격 외 각성자 (여성판)</strong>
+              <span>한서진(여) · 백도현(남) · 총 15대사<br />Gemini 24kHz + LoRA vs Qwen3-VL 16kHz vs Base</span>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- RIGHT FLOATING RAIL -->
+  <aside class="nv-side-rail" aria-label="빠른 도구">
+    <button type="button" class="nv-rail-btn" id="railTop" title="맨 위로">↑</button>
+    <button type="button" class="nv-rail-btn" id="railFocus" title="상단바 숨김 집중 모드">집중</button>
+    <button type="button" class="nv-rail-btn" id="railBottom" title="하단 회차 목록으로">↓</button>
+  </aside>
+
+  <!-- FLOATING BOTTOM PLAYER DOCK -->
+  <div class="nv-dock" role="region" aria-label="AI 더빙 재생 컨트롤">
+    <div class="nv-dock-left">
+      <button type="button" class="nv-dock-btn" id="prevLineBtn" title="이전 대사">◀</button>
+      <button type="button" class="nv-dock-btn primary" id="playPauseBtn" title="재생 / 일시정지">▶ 재생</button>
+      <button type="button" class="nv-dock-btn" id="nextLineBtn" title="다음 대사">▶</button>
+      <button type="button" class="nv-dock-btn" id="continuousBtn" aria-pressed="false" title="대사 종료 시 다음 컷으로 자동 스크롤 연속 재생">연속</button>
+    </div>
+
+    <div class="nv-dock-status">
+      <div class="nv-dock-line" id="dockLineText">말풍선을 클릭하거나 ▶ 재생을 눌러 감상하세요</div>
+      <div class="nv-dock-meta" id="dockLineMeta">READY · LM-Only LoRA Final</div>
+    </div>
+
+    <div class="nv-dock-right">
+      <span class="nv-cut-counter" id="cutCounter">01 / 20</span>
+      <input type="range" class="nv-vol" id="volumeSlider" min="0" max="1" step="0.05" value="0.95" aria-label="음량" />
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      /* ===============================================================
+         EPISODE DATA (exact panel sequence, bubble coords & verified WAVs)
+      =============================================================== */
+      const BASE_PANELS = [
+        { id: 1, emotion: 'confused', lines: [{ id: '01-01', speaker: '한서진', kind: 'thought', text: '대체… 내 몸에 무슨 일이 일어난 거지?', x: 54, y: 76, w: 39 }], sfx: [{ text: '지지직—', x: 58, y: 55 }] },
+        { id: 2, emotion: 'surprised', lines: [{ id: '02-01', speaker: '한서진', text: '내가 한 건가?', x: 7, y: 76, w: 33 }], sfx: [] },
+        { id: 3, emotion: 'suspense', lines: [], sfx: [{ text: '또각… 또각…', x: 13, y: 76 }] },
+        { id: 4, emotion: 'confident', lines: [{ id: '04-01', speaker: '백도현', text: '드디어 찾았군.', x: 6, y: 72, w: 35 }], sfx: [] },
+        { id: 5, emotion: 'wary', lines: [{ id: '05-01', speaker: '한서진', text: '누구십니까?', x: 57, y: 74, w: 34 }], sfx: [] },
+        { id: 6, emotion: 'controlled', lines: [{ id: '06-01', speaker: '백도현', text: '나는 너 같은 사람들을 모으고 있다. 세상이 감당하지 못하는 힘을 가진 사람들.', x: 6, y: 72, w: 56 }], sfx: [] },
+        { id: 7, emotion: 'persuasive', lines: [{ id: '07-01', speaker: '백도현', text: '우리 조직에 들어와라. 네가 가진 힘의 정체를 알려주지.', x: 6, y: 71, w: 51 }], sfx: [] },
+        { id: 8, emotion: 'indifferent', lines: [{ id: '08-01', speaker: '한서진', text: '싫다면요?', x: 56, y: 73, w: 33 }], sfx: [] },
+        { id: 9, emotion: 'threatening', lines: [{ id: '09-01', speaker: '백도현', text: '선택권이 있다고 생각하나?', x: 6, y: 72, w: 44 }], sfx: [{ text: '쿠구구궁!', x: 54, y: 53, gold: true }] },
+        { id: 10, emotion: 'shocked', lines: [{ id: '10-01', speaker: '백도현', kind: 'thought', text: '뭐지? 내 중력이 통하지 않아?', x: 6, y: 73, w: 43 }], sfx: [] },
+        { id: 11, emotion: 'discovery', lines: [{ id: '11-01', speaker: '한서진', kind: 'thought', text: '힘의 방향과 구조가… 전부 보여.', x: 51, y: 74, w: 42 }], sfx: [] },
+        { id: 12, emotion: 'curious', lines: [{ id: '12-01', speaker: '한서진', text: '이런 식으로 사용하는 건가?', x: 55, y: 73, w: 39 }], sfx: [{ text: '우우우웅—', x: 9, y: 53 }] },
+        { id: 13, emotion: 'panicked', lines: [{ id: '13-01', speaker: '백도현', text: '말도 안 돼… 내 능력을 복제했다고?', x: 6, y: 71, w: 49 }], sfx: [{ text: '쾅!', x: 69, y: 53, gold: true }] },
+        { id: 14, emotion: 'cold', lines: [{ id: '14-01', speaker: '한서진', text: '이제 제가 질문해도 되겠습니까?', x: 53, y: 74, w: 42 }], sfx: [] },
+        { id: 15, emotion: 'ominous', lines: [{ id: '15-01', speaker: '한서진', text: '당신이 모았다는 초능력자들.', x: 6, y: 67, w: 52 }, { id: '15-02', speaker: '한서진', text: '전부 얼마나 강하죠?', x: 46, y: 84, w: 46 }], sfx: [] }
+      ];
+
+      function buildMalePanels() {
+        const list = BASE_PANELS.map(p => ({
+          ...p,
+          image: `../demo-male/assets/panels/${String(p.id).padStart(2, '0')}.jpg`
+        }));
+        const narr = (id, text, x = 10, y = 12, w = 80) => ({
+          id,
+          image: '../demo-male/assets/panels/narration-original.png',
+          emotion: 'narration',
+          lines: [{ id, speaker: '한서진', kind: 'narration', text, x, y, w }],
+          sfx: []
+        });
+        list.splice(list.findIndex(p => p.id === 1), 0, narr('n01', '나는 그날도 평범한 하루가 끝날 거라고 생각했다.'));
+        list.splice(list.findIndex(p => p.id === 'n01') + 1, 0, narr('n05', '나는 그날 저녁도 평소처럼 교실에 홀로 남아 있었다. 창밖에는 비가 내렸고, 복도에서는 아무 소리도 들리지 않았다. 모든 것이 익숙해 보였다. 내 손끝에서 낯선 빛이 피어나기 전까지는, 내게 그런 힘이 생길 거라고는 상상조차 하지 못했다.', 8, 9, 84));
+        list.splice(list.findIndex(p => p.id === 1) + 1, 0, narr('n02', '하지만 지금 내 손에는 설명할 수 없는 힘이 흐르고 있었다.'));
+        list.splice(list.findIndex(p => p.id === 11) + 1, 0, narr('n03', '그 순간 나는 알았다. 이 힘은 남의 능력을 이해하고 다시 바꿀 수 있다는 것을.'));
+        list.splice(list.findIndex(p => p.id === 14) + 1, 0, narr('n04', '나는 그가 모은 사람들이 어떤 힘을 지녔는지 직접 확인하고 싶었다.'));
+        return list;
+      }
+
+      function buildFemalePanels() {
+        return BASE_PANELS.map(p => ({
+          ...p,
+          image: `../demo-female/assets/panels/${String(p.id).padStart(2, '0')}${[3, 9].includes(p.id) ? '.jpg' : '-female.png'}`
+        }));
+      }
+
+      const MALE_META = {
+        n01: { tag: '(male, neutral)', f0: 115.7 },
+        n05: { tag: '(male, neutral)', f0: 110.3 },
+        '01-01': { tag: '(male, sad)', f0: 116.2 },
+        n02: { tag: '(male, neutral)', f0: 125.2 },
+        '02-01': { tag: '(male, sad)', f0: 115.7 },
+        '04-01': { tag: '(male, neutral)', f0: 107.1 },
+        '05-01': { tag: '(male, neutral)', f0: 151.9 },
+        '06-01': { tag: '(male, neutral)', f0: 88.1 },
+        '07-01': { tag: '(male, neutral)', f0: 110.6 },
+        '08-01': { tag: '(male, neutral)', f0: 144.1 },
+        '09-01': { tag: '(male, angry)', f0: 130.1 },
+        '10-01': { tag: '(male, angry)', f0: 125.3 },
+        '11-01': { tag: '(male, happy)', f0: 131.9 },
+        n03: { tag: '(male, neutral)', f0: 105.7 },
+        '12-01': { tag: '(male, happy)', f0: 137.9 },
+        '13-01': { tag: '(male, angry)', f0: 158.4 },
+        '14-01': { tag: '(male, angry)', f0: 125.5 },
+        n04: { tag: '(male, neutral)', f0: 112.1 },
+        '15-01': { tag: '(male, neutral)', f0: 105.0 },
+        '15-02': { tag: '(male, angry)', f0: 113.7 }
+      };
+
+      const FEMALE_META = {
+        '01-01': { tag: '(female, sad)', f0: { gem: 242.4, qvl: 241.2, orig: 266.7 } },
+        '02-01': { tag: '(female, sad)', f0: { gem: 276.7, qvl: 313.7, orig: 217.2 } },
+        '04-01': { tag: '(male, neutral)', f0: { gem: 107.1, qvl: 107.1, orig: 80.0 } },
+        '05-01': { tag: '(female, neutral)', f0: { gem: 223.8, qvl: 274.3, orig: 247.4 } },
+        '06-01': { tag: '(male, neutral)', f0: { gem: 88.1, qvl: 88.1, orig: 85.1 } },
+        '07-01': { tag: '(male, neutral)', f0: { gem: 110.6, qvl: 110.6, orig: 85.9 } },
+        '08-01': { tag: '(female, neutral)', f0: { gem: 256.7, qvl: 285.7, orig: 275.9 } },
+        '09-01': { tag: '(male, angry)', f0: { gem: 130.1, qvl: 130.1, orig: 105.3 } },
+        '10-01': { tag: '(male, angry)', f0: { gem: 125.3, qvl: 125.3, orig: 86.6 } },
+        '11-01': { tag: '(female, happy)', f0: { gem: 233.0, qvl: 298.1, orig: 223.3 } },
+        '12-01': { tag: '(female, happy)', f0: { gem: 252.6, qvl: 263.7, orig: 260.9 } },
+        '13-01': { tag: '(male, angry)', f0: { gem: 158.4, qvl: 158.4, orig: 85.4 } },
+        '14-01': { tag: '(female, angry)', f0: { gem: 254.0, qvl: 307.7, orig: 240.0 } },
+        '15-01': { tag: '(female, neutral)', f0: { gem: 269.7, qvl: 272.7, orig: 255.3 } },
+        '15-02': { tag: '(female, angry)', f0: { gem: 234.1, qvl: 265.2, orig: 230.8 } }
+      };
+
+      const EPISODES = {
+        male: {
+          key: 'male',
+          headerLabel: '1화 · 남성판 (20대사)',
+          badge: '1화 · 남성판',
+          thumb: '../demo-male/assets/panels/14.jpg',
+          subline: '<strong>김준수 (Original AI Test Webtoon)</strong> · 액션 · 판타지 · 총 20대사 (내레이션 5 + 대사 15)',
+          postCount: '남성판 20대사 · 20컷',
+          switchLabel: '여성판 감상하기 ▶',
+          otherKey: 'female',
+          panels: buildMalePanels(),
+          models: [
+            { id: 'v3', short: 'LM-Only LoRA (최종)', label: 'LM-Only LoRA (최종)', base: '../demo-male/assets/audio_v3' },
+            { id: 'v42', short: 'v4.2 Baseline', label: 'v4.2 Baseline (기존)', base: '../demo-male/assets/audio_v42' }
+          ],
+          getLineMeta(lineId, modelId) {
+            const m = MALE_META[lineId];
+            if (!m) return '';
+            if (modelId === 'v3') return `${m.tag} · ${m.f0}Hz`;
+            return 'v4.2 Baseline (재참조)';
+          }
+        },
+        female: {
+          key: 'female',
+          headerLabel: '1화 · 여성판 (15대사)',
+          badge: '1화 · 여성판',
+          thumb: '../demo-female/assets/panels/01-female.png',
+          subline: '<strong>김준수 (Original AI Test Webtoon)</strong> · 액션 · 판타지 · 총 15대사 (여성 화자 교차 검증)',
+          postCount: '여성판 15대사 · 15컷',
+          switchLabel: '남성판 감상하기 ▶',
+          otherKey: 'male',
+          panels: buildFemalePanels(),
+          models: [
+            { id: 'gem', short: 'Gemini 24k + LoRA', label: 'Gemini 24kHz + LoRA (최종)', base: '../demo-female/assets/audio_gemini_v3' },
+            { id: 'qvl', short: 'Qwen3-VL 16k + LoRA', label: 'Qwen3-VL 16kHz + LoRA', base: '../demo-female/assets/audio_qwen3vl_v3' },
+            { id: 'orig', short: 'Qwen3 Base (무감정)', label: 'Qwen3 Base (원본 무감정)', base: '../demo-female/assets/audio_orig' }
+          ],
+          getLineMeta(lineId, modelId) {
+            const m = FEMALE_META[lineId];
+            if (!m) return '';
+            const hz = m.f0?.[modelId];
+            const tag = modelId === 'orig' ? '원본 무감정' : m.tag;
+            return hz ? `${tag} · ${hz}Hz` : tag;
+          }
+        }
+      };
+
+      /* ===============================================================
+         STATE & DOM REFS
+      =============================================================== */
+      const els = {
+        canvas: document.getElementById('comicCanvas'),
+        headerEpLabel: document.getElementById('headerEpLabel'),
+        bannerThumb: document.getElementById('bannerThumb'),
+        bannerBadge: document.getElementById('bannerBadge'),
+        bannerSubline: document.getElementById('bannerSubline'),
+        postMetaCount: document.getElementById('postMetaCount'),
+        switchOtherEpBtn: document.getElementById('switchOtherEpBtn'),
+        modelSelect: document.getElementById('modelSelect'),
+        quickModelChips: document.getElementById('quickModelChips'),
+        autoDubBtn: document.getElementById('autoDubBtn'),
+        autoDubLabel: document.getElementById('autoDubLabel'),
+        playFromStartBtn: document.getElementById('playFromStartBtn'),
+        transcriptBox: document.getElementById('transcriptBox'),
+        transcriptList: document.getElementById('transcriptList'),
+        toggleTranscriptBtn: document.getElementById('toggleTranscriptBtn'),
+        openTranscriptTop: document.getElementById('openTranscriptTop'),
+        progressFill: document.getElementById('progressFill'),
+        cutCounter: document.getElementById('cutCounter'),
+        prevLineBtn: document.getElementById('prevLineBtn'),
+        playPauseBtn: document.getElementById('playPauseBtn'),
+        nextLineBtn: document.getElementById('nextLineBtn'),
+        continuousBtn: document.getElementById('continuousBtn'),
+        dockLineText: document.getElementById('dockLineText'),
+        dockLineMeta: document.getElementById('dockLineMeta'),
+        volumeSlider: document.getElementById('volumeSlider'),
+        railTop: document.getElementById('railTop'),
+        railFocus: document.getElementById('railFocus'),
+        railBottom: document.getElementById('railBottom')
+      };
+
+      let currentEpKey = 'male';
+      let currentModelId = 'v3';
+      let flatLines = [];
+      let activeIndex = -1;
+      let currentAudio = null;
+      let playToken = 0;
+      let autoDubEnabled = false;
+      let continuousMode = false;
+      let visitedPanels = new Set();
+      let scrollTimer = null;
+
+      /* ===============================================================
+         AUDIO ENGINE
+      =============================================================== */
+      function getEp() { return EPISODES[currentEpKey]; }
+      function getModel() { return getEp().models.find(m => m.id === currentModelId) || getEp().models[0]; }
+
+      function stopAudio(clearHighlight = true) {
+        playToken++;
+        if (currentAudio) {
+          currentAudio.pause();
+          currentAudio.src = '';
+          currentAudio = null;
+        }
+        if (clearHighlight) {
+          document.querySelectorAll('.dialogue.is-speaking').forEach(el => el.classList.remove('is-speaking'));
+        }
+        els.playPauseBtn.textContent = '▶ 재생';
+      }
+
+      function updateDockIdle() {
+        const m = getModel();
+        els.dockLineText.textContent = '말풍선을 클릭하거나 ▶ 재생을 눌러 감상하세요';
+        els.dockLineMeta.textContent = `READY · ${m.label}`;
+      }
+
+      function scrollBubbleIntoView(bubble) {
+        if (!bubble) return;
+        const rect = bubble.getBoundingClientRect();
+        const padTop = 90;
+        const padBottom = 140;
+        if (rect.top < padTop || rect.bottom > window.innerHeight - padBottom) {
+          const targetY = window.scrollY + rect.top - Math.max(120, window.innerHeight * 0.45);
+          window.scrollTo({ top: Math.max(0, targetY), behavior: 'smooth' });
+        }
+      }
+
+      function playLineByIndex(idx, { scroll = false, autoAdvance = continuousMode } = {}) {
+        if (idx < 0 || idx >= flatLines.length) return;
+        stopAudio(true);
+        const run = playToken;
+        activeIndex = idx;
+        const item = flatLines[idx];
+        const ep = getEp();
+        const model = getModel();
+        const url = `${model.base}/${item.line.id}.wav`;
+        const bubble = document.querySelector(`.dialogue[data-line-id="${item.line.id}"]`);
+
+        if (scroll && bubble) scrollBubbleIntoView(bubble);
+        visitedPanels.add(String(item.panel.id));
+
+        const audio = new Audio(url);
+        audio.volume = Number(els.volumeSlider.value);
+        currentAudio = audio;
+
+        const metaStr = ep.getLineMeta(item.line.id, model.id);
+        els.dockLineText.textContent = `${item.line.speaker}: "${item.line.text}"`;
+        els.dockLineMeta.textContent = `${model.short} · ${item.panel.emotion}${metaStr ? ' → ' + metaStr : ''}`;
+
+        audio.onended = () => {
+          if (run !== playToken) return;
+          bubble?.classList.remove('is-speaking');
+          currentAudio = null;
+
+          // If same panel has another line (e.g. 15-01 -> 15-02), always play it cleanly
+          const nextItem = flatLines[idx + 1];
+          const samePanelNext = nextItem && String(nextItem.panel.id) === String(item.panel.id);
+
+          if (samePanelNext) {
+            setTimeout(() => {
+              if (run === playToken) playLineByIndex(idx + 1, { scroll: false, autoAdvance });
+            }, 220);
+          } else if (autoAdvance && nextItem) {
+            setTimeout(() => {
+              if (run === playToken) playLineByIndex(idx + 1, { scroll: true, autoAdvance: true });
+            }, 420);
+          } else {
+            els.playPauseBtn.textContent = '▶ 재생';
+          }
+        };
+
+        audio.onerror = () => {
+          if (run !== playToken) return;
+          bubble?.classList.remove('is-speaking');
+          currentAudio = null;
+          els.playPauseBtn.textContent = '▶ 재생';
+          els.dockLineMeta.textContent = `오디오 로드 실패 (${url})`;
+        };
+
+        audio.play().then(() => {
+          if (run !== playToken) { audio.pause(); return; }
+          bubble?.classList.add('is-speaking');
+          els.playPauseBtn.textContent = '⏸ 정지';
+        }).catch(() => {
+          if (run !== playToken) return;
+          currentAudio = null;
+          els.playPauseBtn.textContent = '▶ 재생';
+          els.dockLineMeta.textContent = '브라우저 자동재생 제한 — 말풍선이나 ▶ 버튼을 눌러 주세요';
+        });
+      }
+
+      /* ===============================================================
+         RENDER EPISODE
+      =============================================================== */
+      function renderModelSelectors() {
+        const ep = getEp();
+        els.modelSelect.innerHTML = '';
+        els.quickModelChips.innerHTML = '';
+
+        ep.models.forEach(m => {
+          const opt = document.createElement('option');
+          opt.value = m.id;
+          opt.textContent = m.label;
+          if (m.id === currentModelId) opt.selected = true;
+          els.modelSelect.appendChild(opt);
+
+          const chip = document.createElement('button');
+          chip.type = 'button';
+          chip.className = 'nv-ab-chip' + (m.id === currentModelId ? ' active' : '');
+          chip.textContent = m.short;
+          chip.addEventListener('click', () => switchModel(m.id));
+          els.quickModelChips.appendChild(chip);
+        });
+      }
+
+      function switchModel(newModelId) {
+        if (newModelId === currentModelId) return;
+        const wasPlaying = Boolean(currentAudio && !currentAudio.paused);
+        currentModelId = newModelId;
+        renderModelSelectors();
+        if (wasPlaying && activeIndex >= 0) {
+          playLineByIndex(activeIndex, { scroll: false, autoAdvance: continuousMode });
+        } else if (activeIndex >= 0) {
+          const item = flatLines[activeIndex];
+          const metaStr = getEp().getLineMeta(item.line.id, currentModelId);
+          els.dockLineMeta.textContent = `${getModel().short} · ${item.panel.emotion}${metaStr ? ' → ' + metaStr : ''}`;
+        } else {
+          updateDockIdle();
+        }
+      }
+
+      function renderEpisode(epKey, updateUrl = true) {
+        stopAudio(true);
+        currentEpKey = EPISODES[epKey] ? epKey : 'male';
+        const ep = getEp();
+        currentModelId = ep.models[0].id;
+        activeIndex = -1;
+        visitedPanels.clear();
+        flatLines = [];
+
+        // Update header & banner
+        els.headerEpLabel.textContent = ep.headerLabel;
+        els.bannerThumb.src = ep.thumb;
+        els.bannerBadge.textContent = ep.badge;
+        els.bannerSubline.innerHTML = ep.subline;
+        els.postMetaCount.textContent = ep.postCount;
+        els.switchOtherEpBtn.textContent = ep.switchLabel;
+
+        document.querySelectorAll('.nv-ep-tab').forEach(btn => {
+          const isAct = btn.dataset.ep === currentEpKey;
+          btn.classList.toggle('active', isAct);
+          btn.setAttribute('aria-selected', String(isAct));
+        });
+        document.querySelectorAll('.nv-ep-card').forEach(card => {
+          card.classList.toggle('active', card.dataset.epCard === currentEpKey);
+        });
+
+        renderModelSelectors();
+
+        // Render comic cuts
+        els.canvas.innerHTML = '';
+        ep.panels.forEach((panel, pIdx) => {
+          const sec = document.createElement('section');
+          sec.className = 'panel';
+          sec.id = `cut-${String(panel.id).padStart(2, '0')}`;
+          sec.dataset.cut = String(panel.id);
+          sec.dataset.idx = String(pIdx + 1);
+
+          const img = document.createElement('img');
+          img.src = panel.image;
+          img.alt = `${panel.id}컷 그림`;
+          img.loading = pIdx < 3 ? 'eager' : 'lazy';
+          img.decoding = 'async';
+          sec.appendChild(img);
+
+          const cutBadge = document.createElement('span');
+          cutBadge.className = 'panel-cut-tag';
+          cutBadge.textContent = typeof panel.id === 'number'
+            ? `CUT ${String(panel.id).padStart(2, '0')}`
+            : `NARRATION ${panel.id.toUpperCase()}`;
+          sec.appendChild(cutBadge);
+
+          panel.lines.forEach(line => {
+            const lineIdx = flatLines.length;
+            flatLines.push({ panel, line });
+
+            const bubble = document.createElement('div');
+            bubble.className = `dialogue ${line.kind || ''} ${line.x > 45 ? 'right' : ''}`.trim();
+            bubble.dataset.lineId = line.id;
+            bubble.dataset.lineIdx = String(lineIdx);
+            bubble.style.setProperty('--x', `${line.x}%`);
+            bubble.style.setProperty('--y', `${line.y}%`);
+            bubble.style.setProperty('--w', `${line.w}%`);
+            bubble.title = '클릭하여 AI 음성 재생';
+
+            const head = document.createElement('div');
+            head.className = 'dialogue-head';
+
+            const sp = document.createElement('span');
+            sp.className = 'speaker';
+            sp.textContent = line.kind === 'narration'
+              ? `${line.speaker} · 내레이션`
+              : (line.speaker + (line.kind === 'thought' ? ' · 독백' : ''));
+
+            const eq = document.createElement('span');
+            eq.className = 'audio-pill-icon';
+            eq.setAttribute('aria-hidden', 'true');
+            eq.innerHTML = '<i></i><i></i><i></i>';
+
+            head.append(sp, eq);
+
+            const p = document.createElement('p');
+            p.textContent = line.text;
+
+            bubble.append(head, p);
+            bubble.addEventListener('click', () => {
+              playLineByIndex(lineIdx, { scroll: false, autoAdvance: continuousMode });
+            });
+            sec.appendChild(bubble);
+          });
+
+          panel.sfx.forEach(effect => {
+            const sfx = document.createElement('span');
+            sfx.className = `sfx ${effect.gold ? 'gold' : ''}`.trim();
+            sfx.textContent = effect.text;
+            sfx.style.setProperty('--x', `${effect.x}%`);
+            sfx.style.setProperty('--y', `${effect.y}%`);
+            sec.appendChild(sfx);
+          });
+
+          els.canvas.appendChild(sec);
+          if (pIdx < ep.panels.length - 1) {
+            const gap = document.createElement('div');
+            gap.className = 'panel-gap';
+            els.canvas.appendChild(gap);
+          }
+        });
+
+        // End card
+        const endCard = document.createElement('div');
+        endCard.className = 'end-card';
+        endCard.innerHTML = `
+          <div class="end-flare">✦</div>
+          <p>EPISODE 01 · END</p>
+          <h2>규격 외 각성자</h2>
+          <span>EMOTION-AWARE WEBTOON VOICE SYNTHESIS</span>
+        `;
+        els.canvas.appendChild(endCard);
+
+        // Render transcript
+        els.transcriptList.innerHTML = '';
+        flatLines.forEach((item, idx) => {
+          const li = document.createElement('li');
+          li.className = 'nv-transcript-item';
+          const left = document.createElement('span');
+          const b = document.createElement('b');
+          b.textContent = `[${item.line.id}] ${item.line.speaker}`;
+          left.append(b, document.createTextNode(item.line.text));
+          const right = document.createElement('span');
+          right.className = 'nv-transcript-tag';
+          right.textContent = ep.getLineMeta(item.line.id, currentModelId) || item.panel.emotion;
+          li.append(left, right);
+          li.addEventListener('click', () => {
+            playLineByIndex(idx, { scroll: true, autoAdvance: continuousMode });
+          });
+          els.transcriptList.appendChild(li);
+        });
+
+        updateDockIdle();
+        updateScrollProgress();
+
+        if (updateUrl) {
+          try {
+            const url = new URL(window.location.href);
+            url.searchParams.set('ep', currentEpKey);
+            history.replaceState(null, '', url.toString());
+          } catch (_) {}
+        }
+      }
+
+      /* ===============================================================
+         SCROLL PROGRESS & AUTO-DUBBING SYNC
+      =============================================================== */
+      function pickCenterPanel() {
+        const panelEls = [...document.querySelectorAll('.panel')];
+        const center = window.innerHeight * 0.48;
+        let best = null;
+        let bestDist = Infinity;
+        for (const el of panelEls) {
+          const r = el.getBoundingClientRect();
+          if (r.bottom < window.innerHeight * 0.18 || r.top > window.innerHeight * 0.82) continue;
+          const clamped = Math.min(Math.max(center, r.top), r.bottom);
+          const d = Math.abs(clamped - center);
+          if (d < bestDist) { bestDist = d; best = el; }
+        }
+        return best;
+      }
+
+      function syncAutoDub() {
+        if (!autoDubEnabled || continuousMode) return;
+        const target = pickCenterPanel();
+        if (!target) return;
+        const cutId = target.dataset.cut;
+        if (visitedPanels.has(cutId)) return;
+        const firstIdx = flatLines.findIndex(item => String(item.panel.id) === String(cutId));
+        if (firstIdx >= 0) {
+          playLineByIndex(firstIdx, { scroll: false, autoAdvance: false });
+        }
+      }
+
+      function updateScrollProgress() {
+        const rect = els.canvas.getBoundingClientRect();
+        const top = rect.top + window.scrollY;
+        const total = Math.max(1, els.canvas.offsetHeight - window.innerHeight * 0.45);
+        const pct = Math.max(0, Math.min(1, (window.scrollY - top + window.innerHeight * 0.35) / total));
+        els.progressFill.style.width = `${(pct * 100).toFixed(1)}%`;
+
+        const panelEls = [...document.querySelectorAll('.panel')];
+        let cur = 1;
+        const threshold = window.innerHeight * 0.45;
+        for (let i = 0; i < panelEls.length; i++) {
+          if (panelEls[i].getBoundingClientRect().top <= threshold) cur = i + 1;
+          else break;
+        }
+        els.cutCounter.textContent = `${String(cur).padStart(2, '0')} / ${panelEls.length}`;
+      }
+
+      let ticking = false;
+      window.addEventListener('scroll', () => {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(() => {
+            ticking = false;
+            updateScrollProgress();
+          });
+        }
+        if (autoDubEnabled && !continuousMode) {
+          clearTimeout(scrollTimer);
+          scrollTimer = setTimeout(syncAutoDub, 280);
+        }
+      }, { passive: true });
+      window.addEventListener('resize', updateScrollProgress);
+
+      /* ===============================================================
+         UI EVENTS
+      =============================================================== */
+      document.querySelectorAll('.nv-ep-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          renderEpisode(btn.dataset.ep);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+
+      document.querySelectorAll('.nv-ep-card').forEach(card => {
+        card.addEventListener('click', () => {
+          renderEpisode(card.dataset.epCard);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+
+      els.switchOtherEpBtn.addEventListener('click', () => {
+        renderEpisode(getEp().otherKey);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      els.modelSelect.addEventListener('change', () => switchModel(els.modelSelect.value));
+
+      els.autoDubBtn.addEventListener('click', () => {
+        autoDubEnabled = !autoDubEnabled;
+        els.autoDubBtn.setAttribute('aria-pressed', String(autoDubEnabled));
+        els.autoDubLabel.textContent = autoDubEnabled ? '자동 더빙 ON' : '자동 더빙 OFF';
+        if (autoDubEnabled) {
+          visitedPanels.clear();
+          syncAutoDub();
+        } else {
+          stopAudio(true);
+        }
+      });
+
+      els.continuousBtn.addEventListener('click', () => {
+        continuousMode = !continuousMode;
+        els.continuousBtn.setAttribute('aria-pressed', String(continuousMode));
+        els.continuousBtn.classList.toggle('is-on', continuousMode);
+        els.continuousBtn.textContent = continuousMode ? '연속 ON' : '연속';
+      });
+
+      els.playFromStartBtn.addEventListener('click', () => {
+        continuousMode = true;
+        els.continuousBtn.setAttribute('aria-pressed', 'true');
+        els.continuousBtn.classList.add('is-on');
+        els.continuousBtn.textContent = '연속 ON';
+        playLineByIndex(0, { scroll: true, autoAdvance: true });
+      });
+
+      els.playPauseBtn.addEventListener('click', () => {
+        if (currentAudio) {
+          if (currentAudio.paused) {
+            currentAudio.play();
+            els.playPauseBtn.textContent = '⏸ 정지';
+          } else {
+            currentAudio.pause();
+            els.playPauseBtn.textContent = '▶ 재생';
+          }
+          return;
+        }
+        if (activeIndex >= 0) {
+          playLineByIndex(activeIndex, { scroll: true, autoAdvance: continuousMode });
+        } else {
+          // Play first line of currently visible panel, or line 0
+          const centerPanel = pickCenterPanel();
+          const cutId = centerPanel?.dataset.cut;
+          const idx = cutId ? flatLines.findIndex(item => String(item.panel.id) === String(cutId)) : 0;
+          playLineByIndex(idx >= 0 ? idx : 0, { scroll: true, autoAdvance: continuousMode });
+        }
+      });
+
+      els.prevLineBtn.addEventListener('click', () => {
+        const nextIdx = activeIndex > 0 ? activeIndex - 1 : 0;
+        playLineByIndex(nextIdx, { scroll: true, autoAdvance: continuousMode });
+      });
+
+      els.nextLineBtn.addEventListener('click', () => {
+        const nextIdx = activeIndex + 1 < flatLines.length ? activeIndex + 1 : 0;
+        playLineByIndex(nextIdx, { scroll: true, autoAdvance: continuousMode });
+      });
+
+      els.volumeSlider.addEventListener('input', () => {
+        if (currentAudio) currentAudio.volume = Number(els.volumeSlider.value);
+      });
+
+      function toggleTranscript(scrollInto = true) {
+        const open = els.transcriptBox.hidden;
+        els.transcriptBox.hidden = !open;
+        els.toggleTranscriptBtn.textContent = open ? '대사 닫기' : '대사 모아보기';
+        if (open && scrollInto) {
+          els.transcriptBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+      els.toggleTranscriptBtn.addEventListener('click', () => toggleTranscript(false));
+      els.openTranscriptTop.addEventListener('click', () => toggleTranscript(true));
+
+      els.railTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+      els.railBottom.addEventListener('click', () => window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' }));
+      els.railFocus.addEventListener('click', () => {
+        const on = document.body.classList.toggle('focus-mode');
+        els.railFocus.classList.toggle('active', on);
+      });
+
+      /* ===============================================================
+         INIT
+      =============================================================== */
+      const params = new URLSearchParams(window.location.search);
+      const initialEp = params.get('ep') === 'female' ? 'female' : 'male';
+      renderEpisode(initialEp, false);
+    })();
+  </script>
+</body>
+</html>
